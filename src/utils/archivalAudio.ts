@@ -4,6 +4,7 @@ export type EraAudioId =
   | 'hero'
   | 'gestacion'
   | 'primer-peronismo'
+  | 'proscripcion-resistencia'
   | 'proscripcion-retorno'
   | 'nota-transicion'
   | 'ciclo-2003-2015'
@@ -28,6 +29,11 @@ export const ERA_PROFILES: Record<EraAudioId, EraProfile> = {
     trackPath: '/audio/peron-1945.mp3',
   },
   'primer-peronismo': {
+    label: 'Evita · 1951',
+    credit: 'Eva Perón · Renunciamiento, 1951 (Radio Nacional)',
+    trackPath: '/audio/evita-1951.mp3',
+  },
+  'proscripcion-resistencia': {
     label: 'Evita · 1951',
     credit: 'Eva Perón · Renunciamiento, 1951 (Radio Nacional)',
     trackPath: '/audio/evita-1951.mp3',
