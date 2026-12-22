@@ -567,12 +567,38 @@
       grid-template-columns: 1fr;
     }
 
+    .flip-card,
+    .flip-inner {
+      min-height: 340px;
+    }
+
+    .flip-face {
+      padding: 1.15rem;
+    }
+
+    .flip-front blockquote {
+      font-size: 1.02rem;
+    }
+
     .quiz-box {
       padding: 1.25rem 1.1rem;
     }
 
     .quiz-q {
       font-size: 1.2rem;
+    }
+
+    .quiz-opt {
+      min-height: 48px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.88rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .quiz-next-btn {
+      width: 100%;
+      min-height: 44px;
     }
   }
 

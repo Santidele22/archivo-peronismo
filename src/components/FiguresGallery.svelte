@@ -362,12 +362,19 @@
       display: none;
     }
 
+    .controls-right {
+      width: 100%;
+      min-width: 0;
+    }
+
     .era-filter-row {
       flex-wrap: nowrap;
       overflow-x: auto;
-      max-width: 100%;
+      width: calc(100% + 2rem);
+      max-width: none;
+      margin: 0 -1rem;
+      padding: 0 1rem 0.2rem;
       scrollbar-width: none;
-      padding-bottom: 0.2rem;
     }
 
     .era-filter-row::-webkit-scrollbar {
@@ -378,12 +385,29 @@
       white-space: nowrap;
     }
 
+    .filmstrip {
+      width: calc(100% + 2rem);
+      margin: 0 -1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
     .film-card {
-      flex: 0 0 175px;
+      flex: 0 0 168px;
     }
 
     .spotlight-bar {
       padding: 1.15rem;
+    }
+
+    .spotlight-meta {
+      width: 100%;
+    }
+
+    .spot-link {
+      width: 100%;
+      text-align: center;
+      padding: 0.6rem 0.85rem;
     }
   }
 </style>

@@ -397,13 +397,41 @@
   }
 
   @media (max-width: 900px) {
-    .hd-tabs,
+    .hd-tabs {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
     .hs-args {
       grid-template-columns: 1fr;
     }
 
     .hd-stage {
       padding: 1.4rem 1.25rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hd-section {
+      padding: 3.2rem 0;
+    }
+
+    .hd-tab {
+      padding: 0.75rem 0.6rem;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hd-tab strong {
+      font-size: 1.15rem;
+    }
+
+    .ht-sub {
+      display: none;
+    }
+
+    .hd-stage {
+      padding: 1.25rem 1.1rem;
     }
   }
 </style>

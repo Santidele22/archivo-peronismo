@@ -172,6 +172,7 @@
   .drawer-panel {
     width: min(560px, 100vw);
     height: 100vh;
+    height: 100dvh;
     background: #0d121c;
     border-left: 1px solid rgba(247, 243, 235, 0.14);
     display: flex;
@@ -236,6 +237,7 @@
   .drawer-body {
     padding: 1.5rem 1.75rem 2.5rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 1.75rem;
@@ -398,6 +400,26 @@
 
   .drawer-debate li {
     margin-bottom: 0.3rem;
+  }
+
+  @media (max-width: 640px) {
+    .drawer-head {
+      padding: 1.1rem 1.15rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+    }
+
+    .drawer-body {
+      padding: 1.15rem 1.15rem 2rem;
+      gap: 1.35rem;
+    }
   }
 
   @media (max-width: 560px) {

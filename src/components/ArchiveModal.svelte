@@ -39,6 +39,9 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="archive-modal-title"
+    onclick={(e) => {
+      if (e.target === e.currentTarget) closeModal();
+    }}
   >
     <div class="modal-card">
       <div class="modal-head">
@@ -97,7 +100,9 @@
     width: 100%;
     max-width: 960px;
     max-height: 88vh;
+    max-height: 90dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     background: #101722;
     border: 1px solid rgba(108, 180, 232, 0.3);
     border-radius: 14px;
@@ -214,7 +219,13 @@
 
     .modal-card {
       padding: 1.25rem;
-      max-height: 92vh;
+      max-height: 92dvh;
+    }
+
+    .close-btn {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
     }
 
     h2 {

@@ -281,6 +281,7 @@
 
   .sc-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
     margin-bottom: 0.5rem;
@@ -303,6 +304,7 @@
 
   .sc-num {
     color: var(--seg-color);
+    white-space: nowrap;
   }
 
   .slice-card h3 {
@@ -359,6 +361,14 @@
   @media (max-width: 520px) {
     .slices-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .bar-seg {
+      font-size: 0.66rem;
+      padding: 0;
+      min-width: 0;
     }
   }
 </style>

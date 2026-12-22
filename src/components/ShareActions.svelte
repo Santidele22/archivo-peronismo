@@ -101,4 +101,16 @@
     background: rgba(92, 192, 255, 0.14);
     color: #5cc0ff;
   }
+
+  @media (max-width: 480px) {
+    .share-actions {
+      width: 100%;
+    }
+
+    .share-btn {
+      flex: 1;
+      text-align: center;
+      min-height: 40px;
+    }
+  }
 </style>

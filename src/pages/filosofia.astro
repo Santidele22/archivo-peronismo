@@ -259,8 +259,10 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
-      width: 100%;
-      padding-bottom: 0.15rem;
+      width: calc(100% + 2rem);
+      margin: 0 -1rem;
+      padding: 0.15rem 1rem 0.25rem;
+      gap: 0.45rem;
     }
 
     .subpage-anchors::-webkit-scrollbar {
@@ -269,6 +271,15 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
 
     .subpage-anchors a {
       white-space: nowrap;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(247, 243, 235, 0.05);
+      border: 1px solid rgba(247, 243, 235, 0.12);
+    }
+
+    .subpage-anchors a.is-active {
+      border-color: #f0b94a;
+      background: rgba(240, 185, 74, 0.12);
     }
 
     .philo-hero {
@@ -278,6 +289,26 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
 
     .philo-hero-watermark {
       display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .back-link {
+      font-size: 0.72rem;
+    }
+
+    .philo-hero h1 {
+      font-size: clamp(2.15rem, 8vw, 3rem);
+    }
+
+    .philo-hero-actions {
+      flex-direction: column;
+    }
+
+    .philo-hero-actions a {
+      width: 100%;
+      justify-content: center;
+      min-height: 46px;
     }
   }
 </style>

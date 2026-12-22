@@ -1433,6 +1433,41 @@
     }
   }
 
+  @media (max-width: 640px) {
+    .global-toggle {
+      width: 100%;
+    }
+
+    .gt-btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    .gc-top {
+      flex-wrap: wrap;
+    }
+
+    .leaders-pills {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      gap: 0.65rem;
+      width: calc(100% + 2rem);
+      margin: 0 -1rem 1.2rem;
+      padding: 0 1rem 0.25rem;
+    }
+
+    .leaders-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .leader-pill {
+      flex: 0 0 220px;
+      scroll-snap-align: start;
+    }
+  }
+
   @media (max-width: 620px) {
     .concepts-glossary,
     .videos-grid {
@@ -1460,9 +1495,11 @@
     .fb-pills {
       flex-wrap: nowrap;
       overflow-x: auto;
-      max-width: 100%;
+      width: calc(100% + 2rem);
+      max-width: none;
+      margin: 0 -1rem;
+      padding: 0 1rem 0.2rem;
       scrollbar-width: none;
-      padding-bottom: 0.2rem;
     }
 
     .fb-pills::-webkit-scrollbar {
@@ -1475,10 +1512,29 @@
   }
 
   @media (max-width: 560px) {
-    .covers-shelf,
-    .leaders-pills,
+    .covers-shelf {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .cover-card {
+      padding: 0.85rem;
+    }
+
     .readings-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cover-axis {
+      display: none;
+    }
+
+    .bcn-link {
+      white-space: normal;
+      text-align: center;
+      width: 100%;
     }
   }
 </style>

@@ -110,8 +110,9 @@
       flex-wrap: nowrap;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      width: 100%;
-      padding-bottom: 0.25rem;
+      width: calc(100% + 2rem);
+      margin: 0 -1rem;
+      padding: 0 1rem 0.3rem;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
@@ -122,6 +123,13 @@
 
     .qb-pill {
       flex: 0 0 auto;
+      max-width: 265px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      line-height: 1.35;
       scroll-snap-align: start;
     }
   }

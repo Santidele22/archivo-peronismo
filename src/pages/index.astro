@@ -225,6 +225,13 @@ const navChapters = CHAPTERS.map((c) => ({
                       class="story-beat"
                       data-photo-index={mIdx}
                     >
+                      <figure class="beat-mobile-photo">
+                        <img src={m.photo.src} alt={m.photo.alt} loading="lazy" />
+                        <figcaption>
+                          <strong>{m.photo.caption}</strong>
+                          <span>{m.photo.credit}</span>
+                        </figcaption>
+                      </figure>
                       <span class="beat-year">{m.year}</span>
                       <h3>{m.title}</h3>
                       <p>{m.detail}</p>

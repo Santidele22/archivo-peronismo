@@ -74,6 +74,10 @@
   });
 </script>
 
+{#if menuOpen}
+  <div class="mobile-backdrop" role="presentation" onclick={() => (menuOpen = false)}></div>
+{/if}
+
 <header class="top-nav">
   <div class="nav-progress" style="width: {scrollProgress}%"></div>
   <div class="nav-inner">
@@ -279,14 +283,18 @@
     display: none;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 34px;
+    width: 40px;
+    height: 38px;
     border-radius: 6px;
     border: 1px solid rgba(243, 237, 226, 0.2);
     background: rgba(243, 237, 226, 0.06);
     color: #f3ede2;
     font-size: 1rem;
     cursor: pointer;
+  }
+
+  .mobile-backdrop {
+    display: none;
   }
 
   .mobile-drawer {
@@ -296,12 +304,16 @@
     padding: 0.75rem 1.5rem 1rem;
     border-top: 1px solid rgba(243, 237, 226, 0.1);
     background: rgba(8, 11, 16, 0.96);
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .mobile-link {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    min-height: 44px;
     padding: 0.55rem 0.75rem;
     border-radius: 8px;
     text-decoration: none;
@@ -359,6 +371,15 @@
       display: inline-flex;
     }
 
+    .mobile-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      background: rgba(5, 8, 13, 0.62);
+      backdrop-filter: blur(3px);
+    }
+
     .mobile-drawer {
       display: flex;
     }
@@ -382,6 +403,10 @@
     .archive-btn {
       font-size: 0.7rem;
       padding: 0.36rem 0.65rem;
+    }
+
+    .floating-indicator {
+      display: none;
     }
 
     .ind-years {
