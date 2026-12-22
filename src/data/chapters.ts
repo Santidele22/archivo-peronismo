@@ -1,0 +1,1161 @@
+import { withBase } from '../utils/paths';
+
+export interface MilestonePhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+}
+
+export interface Milestone {
+  year: string;
+  title: string;
+  detail: string;
+  photo: MilestonePhoto;
+  founded?: string[];
+}
+
+export interface KeyQuote {
+  label: string;
+  text: string;
+  source: string;
+}
+
+export interface PrimarySource {
+  title: string;
+  repository: string;
+  format: 'Audiovisual' | 'Documento' | 'Sonoro' | 'Educativo';
+  description: string;
+  url: string;
+}
+
+export interface Perspective {
+  id: 'doctrinaria' | 'liberal' | 'izquierda';
+  label: string;
+  attribution: string;
+  summary: string;
+  points: string[];
+}
+
+export interface HeroImage {
+  src: string;
+  alt: string;
+  credit: string;
+  objectPosition?: string;
+}
+
+export interface PortraitCard {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  speed: number;
+}
+
+export interface Chapter {
+  id: string;
+  catalogCode: string;
+  eraLabel: string;
+  years: string;
+  displayYear: string;
+  title: string;
+  hook: string;
+  accentHex: string;
+  heroImage: HeroImage;
+  portraits: PortraitCard[];
+  editorialNote?: string;
+  milestones: Milestone[];
+  primaryQuote: KeyQuote;
+  keyQuotes?: KeyQuote[];
+  sources: PrimarySource[];
+  perspectives: Perspective[];
+}
+
+export interface ArchivePortal {
+  id: string;
+  name: string;
+  institution: string;
+  focus: string;
+  materials: string[];
+  url: string;
+}
+
+export interface HeroPortrait {
+  name: string;
+  years: string;
+  src: string;
+  alt: string;
+  credit: string;
+  speed: number;
+  targetChapter: string;
+}
+
+export interface HistoricalFigure {
+  id: string;
+  name: string;
+  role: string;
+  years: string;
+  eraId: '1930-1955' | '1955-1976' | '1983-2002' | '2003-2015';
+  eraLabel: string;
+  bio: string;
+  src: string;
+  credit: string;
+  chapterHref: string;
+}
+
+export const HISTORICAL_FIGURES: HistoricalFigure[] = [
+  {
+    id: 'juan-peron',
+    name: 'Juan Domingo Perón',
+    role: 'Fundador del Justicialismo · Tres veces Presidente',
+    years: '1895 — 1974',
+    eraId: '1930-1955',
+    eraLabel: '1930–1955',
+    bio: 'Desde la Secretaría de Trabajo y Previsión (1943) articuló con los sindicatos e impulsó la legislación laboral y las tres presidencias justicialistas.',
+    src: withBase('/images/juan-peron.jpg'),
+    credit: 'AGN · Wikimedia Commons',
+    chapterHref: '#gestacion',
+  },
+  {
+    id: 'eva-peron',
+    name: 'Eva Perón',
+    role: 'Impulsora del Voto Femenino · Fundación Eva Perón',
+    years: '1919 — 1952',
+    eraId: '1930-1955',
+    eraLabel: '1930–1955',
+    bio: 'Encabezó la sanción de la Ley 13.010 de sufragio femenino, fundó el Partido Peronista Femenino y dirigió la red de asistencia social de la Fundación.',
+    src: withBase('/images/eva-peron.jpg'),
+    credit: 'AGN · Wikimedia Commons',
+    chapterHref: '#primer-peronismo',
+  },
+  {
+    id: 'ramon-carrillo',
+    name: 'Ramón Carrillo',
+    role: 'Primer Ministro de Salud Pública de la Nación',
+    years: '1906 — 1956',
+    eraId: '1930-1955',
+    eraLabel: '1930–1955',
+    bio: 'Neurocirujano y sanitarista, duplicó las camas hospitalarias del país y erradicó endemias mediante campañas de medicina preventiva.',
+    src: withBase('/images/ramon-carrillo.jpg'),
+    credit: 'AGN · Wikimedia Commons',
+    chapterHref: '#primer-peronismo',
+  },
+  {
+    id: 'arturo-jauretche',
+    name: 'Arturo Jauretche',
+    role: 'Ensayista · Cofundador de FORJA',
+    years: '1901 — 1974',
+    eraId: '1930-1955',
+    eraLabel: '1930–1955',
+    bio: 'Pensador nacional y autor de «El medio pelo en la sociedad argentina»; desde FORJA aportó bases teóricas previas al 17 de Octubre.',
+    src: withBase('/images/arturo-jauretche.jpg'),
+    credit: 'AGN · Wikimedia Commons',
+    chapterHref: '#gestacion',
+  },
+  {
+    id: 'john-william-cooke',
+    name: 'John William Cooke',
+    role: 'Delegado de Perón · Referente de la Resistencia',
+    years: '1919 — 1968',
+    eraId: '1955-1976',
+    eraLabel: '1955–1976',
+    bio: 'Diputado nacional y representante personal de Perón tras el golpe de 1955, organizó la resistencia clandestina y el ala revolucionaria del movimiento.',
+    src: withBase('/images/john-william-cooke.jpg'),
+    credit: 'Wikimedia Commons',
+    chapterHref: '#proscripcion-retorno',
+  },
+  {
+    id: 'hector-campora',
+    name: 'Héctor J. Cámpora',
+    role: 'Presidente de la Nación (1973)',
+    years: '1909 — 1980',
+    eraId: '1955-1976',
+    eraLabel: '1955–1976',
+    bio: 'Triunfó en marzo de 1973 poniendo fin a 18 años de proscripción y abrió paso al retorno definitivo de Perón a la presidencia.',
+    src: withBase('/images/hector-campora.png'),
+    credit: 'AGN · Wikimedia Commons',
+    chapterHref: '#proscripcion-retorno',
+  },
+  {
+    id: 'jose-ignacio-rucci',
+    name: 'José Ignacio Rucci',
+    role: 'Secretario General de la CGT (1970–1973)',
+    years: '1924 — 1973',
+    eraId: '1955-1976',
+    eraLabel: '1955–1976',
+    bio: 'Dirigente metalúrgico clave en el regreso de Perón y en la firma del Pacto Social de 1973; fue asesinado en septiembre de ese año.',
+    src: withBase('/images/jose-ignacio-rucci.jpg'),
+    credit: 'Wikimedia Commons',
+    chapterHref: '#proscripcion-retorno',
+  },
+  {
+    id: 'saul-ubaldini',
+    name: 'Saúl Ubaldini',
+    role: 'Secretario General de la CGT · Resistencia Sindical',
+    years: '1936 — 2006',
+    eraId: '1983-2002',
+    eraLabel: '1983–2002',
+    bio: 'Dirigente cervecero que encabezó las movilizaciones obreras contra la dictadura en 1982 y lideró trece paros generales durante los años ochenta.',
+    src: withBase('/images/saul-ubaldini.png'),
+    credit: 'Wikimedia Commons',
+    chapterHref: '#nota-transicion',
+  },
+  {
+    id: 'antonio-cafiero',
+    name: 'Antonio Cafiero',
+    role: 'Gobernador de Buenos Aires · Renovación Peronista',
+    years: '1922 — 2014',
+    eraId: '1983-2002',
+    eraLabel: '1983–2002',
+    bio: 'Ministro de Comercio en el primer peronismo y referente de la Renovación Peronista que democratizó las internas del partido tras 1983.',
+    src: withBase('/images/antonio-cafiero.jpg'),
+    credit: 'Wikimedia Commons',
+    chapterHref: '#nota-transicion',
+  },
+  {
+    id: 'nestor-kirchner',
+    name: 'Néstor Kirchner',
+    role: 'Presidente de la Nación (2003–2007)',
+    years: '1950 — 2010',
+    eraId: '2003-2015',
+    eraLabel: '2003–2015',
+    bio: 'Asumió tras la crisis de 2001, impulsó la cancelación de la deuda con el FMI, la reapertura de paritarias y los juicios de lesa humanidad.',
+    src: withBase('/images/nestor-kirchner.jpg'),
+    credit: 'Casa Rosada · Wikimedia Commons',
+    chapterHref: '#ciclo-2003-2015',
+  },
+  {
+    id: 'cristina-kirchner',
+    name: 'Cristina Fernández de Kirchner',
+    role: 'Presidenta de la Nación (2007–2015)',
+    years: '1953 — Presente',
+    eraId: '2003-2015',
+    eraLabel: '2003–2015',
+    bio: 'Dos veces electa presidenta; encabezó la estatización previsional, la creación de la AUH, el 51% de YPF y leyes de ampliación de derechos civiles.',
+    src: withBase('/images/cristina-kirchner.jpg'),
+    credit: 'Casa Rosada · Wikimedia Commons',
+    chapterHref: '#ciclo-2003-2015',
+  },
+];
+
+export const HERO_PORTRAITS: HeroPortrait[] = [
+  {
+    name: 'Juan D. Perón',
+    years: '1945 · 1955 · 1973',
+    src: withBase('/images/juan-peron.jpg'),
+    alt: 'Retrato de Juan Domingo Perón',
+    credit: 'AGN / Wikimedia Commons',
+    speed: -38,
+    targetChapter: '#gestacion',
+  },
+  {
+    name: 'Eva Perón',
+    years: '1946 — 1952',
+    src: withBase('/images/eva-peron.jpg'),
+    alt: 'Retrato de Eva Perón',
+    credit: 'AGN / Wikimedia Commons',
+    speed: 32,
+    targetChapter: '#primer-peronismo',
+  },
+  {
+    name: 'Néstor Kirchner',
+    years: '2003 — 2007',
+    src: withBase('/images/nestor-kirchner.jpg'),
+    alt: 'Retrato oficial de Néstor Kirchner',
+    credit: 'Casa Rosada / Wikimedia Commons',
+    speed: -28,
+    targetChapter: '#ciclo-2003-2015',
+  },
+  {
+    name: 'Cristina Fernández',
+    years: '2007 — 2015',
+    src: withBase('/images/cristina-kirchner.jpg'),
+    alt: 'Cristina Fernández de Kirchner en mensaje oficial (2010)',
+    credit: 'Casa Rosada / Wikimedia Commons',
+    speed: 40,
+    targetChapter: '#ciclo-2003-2015',
+  },
+];
+
+export const ARCHIVE_PORTALS: ArchivePortal[] = [
+  {
+    id: 'archivo-rta',
+    name: 'Archivo Histórico de RTA (Archivo Prisma)',
+    institution: 'Radio y Televisión Argentina (Canal 7 y Radio Nacional)',
+    focus: 'Registros audiovisuales, sonoros y noticiarios cinematográficos de época.',
+    materials: [
+      'Discursos originales de Juan Domingo Perón y Eva Perón',
+      'Noticiarios Sucesos Argentinos y Emelco (1945–1955)',
+      'Cadenas nacionales, actos del 17 de Octubre y regresos del exilio',
+    ],
+    url: 'https://www.archivorta.com.ar',
+  },
+  {
+    id: 'agn-portal',
+    name: 'Archivo General de la Nación (AGN)',
+    institution: 'Ministerio del Interior de la Nación',
+    focus: 'Documentos escritos, fondos fotográficos y rollos fílmicos originales.',
+    materials: [
+      'Rollos fílmicos de los primeros gobiernos peronistas',
+      'Negativos de la Secretaría de Trabajo y Previsión y Fundación Eva Perón',
+      'Expedientes administrativos y actas oficiales del Estado',
+    ],
+    url: 'https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion',
+  },
+  {
+    id: 'agn-youtube',
+    name: 'AGN Argentina (Canal Oficial)',
+    institution: 'Archivo General de la Nación',
+    focus: 'Material fílmico digitalizado y ciclos documentales históricos.',
+    materials: [
+      'Series documentales históricas en colaboración con Canal Encuentro',
+      'Registros fílmicos restaurados de actos y obras públicas',
+      'Conversatorios historiográficos con especialistas',
+    ],
+    url: 'https://www.youtube.com/@AGNArgentina',
+  },
+  {
+    id: 'canal-encuentro',
+    name: 'Canal Encuentro & Educ.ar',
+    institution: 'Educación y Medios Públicos',
+    focus: 'Series documentales contextualizadas y secuencias didácticas.',
+    materials: [
+      'Ciclo documental Ver la Historia y especiales sobre 1943–1955',
+      'Análisis de políticas laborales, voto femenino y procesos económicos',
+      'Material pedagógico sobre la historia argentina reciente hasta 2015',
+    ],
+    url: 'https://www.educ.ar',
+  },
+  {
+    id: 'encuentro-youtube',
+    name: 'Canal Encuentro (Archivo Audiovisual)',
+    institution: 'Canal Encuentro',
+    focus: 'Documentales completos sobre historia política y social argentina.',
+    materials: [
+      'Capítulos históricos sobre el primer peronismo y la proscripción',
+      'Documentales sobre movimientos obreros y transformaciones del siglo XX',
+      'Entrevistas a historiadores e investigadores argentinos',
+    ],
+    url: 'https://www.youtube.com/@canalencuentro',
+  },
+  {
+    id: 'bcn',
+    name: 'Biblioteca del Congreso de la Nación (BCN)',
+    institution: 'Congreso de la Nación Argentina',
+    focus: 'Obras Completas, estudios críticos y reediciones patrimoniales.',
+    materials: [
+      'La Comunidad Organizada (1949) y Conducción Política (1951)',
+      'La Hora de los Pueblos (1968) con apéndices documentales',
+      'Modelo Argentino para el Proyecto Nacional (1974)',
+    ],
+    url: 'https://bcn.gob.ar',
+  },
+  {
+    id: 'infoleg',
+    name: 'InfoLEG — Información Legislativa',
+    institution: 'Ministerio de Justicia de la Nación',
+    focus: 'Textos oficiales de leyes, decretos y reformas constitucionales.',
+    materials: [
+      'Normativa laboral y previsional sancionada desde 1944 en adelante',
+      'Ley 13.010 de Sufragio Femenino (1947)',
+      'Leyes y decretos económicos, sociales y de derechos civiles (2003–2015)',
+    ],
+    url: 'https://www.argentina.gob.ar/normativa',
+  },
+  {
+    id: 'el-historiador',
+    name: 'El Historiador (Felipe Pigna)',
+    institution: 'Portal de Divulgación Histórica',
+    focus: 'Artículos documentales, fuentes de época y análisis sobre el peronismo y la historia argentina.',
+    materials: [
+      'Sección «Ascenso y auge del peronismo (1943–1955)» y «El bombardeo de 1955»',
+      'Fragmentos de «Los mitos de la historia argentina» (Tomos 3, 4 y 5) y «Evita»',
+      'Documentos primarios sobre el 17 de Octubre, Braden o Perón y la proscripción',
+    ],
+    url: 'https://www.elhistoriador.com.ar',
+  },
+];
+
+export const CHAPTERS: Chapter[] = [
+  {
+    id: 'gestacion',
+    catalogCode: 'ACTO 01',
+    eraLabel: 'La Gestación',
+    years: '1930 — 1945',
+    displayYear: '1945',
+    title: 'Cuando laburar no te garantizaba nada',
+    hook: 'Antes de 1945 no había aguinaldo, vacaciones pagas ni descanso asegurado. Hasta que las fábricas del conurbano salieron a la calle.',
+    accentHex: '#f0b94a',
+    heroImage: {
+      src: withBase('/images/octubre-1945.jpg'),
+      alt: 'Trabajadores en la fuente de Plaza de Mayo el 17 de octubre de 1945',
+      credit: 'Archivo General de la Nación (AGN) · Wikimedia Commons',
+      objectPosition: 'center 42%',
+    },
+    portraits: [
+      {
+        src: withBase('/images/juan-peron.jpg'),
+        alt: 'Juan Domingo Perón en los años cuarenta',
+        caption: 'Juan D. Perón · Secretaría de Trabajo y Previsión',
+        credit: 'AGN · Wikimedia Commons',
+        speed: -48,
+      },
+      {
+        src: withBase('/images/octubre-1945.jpg'),
+        alt: '17 de octubre de 1945 en Plaza de Mayo',
+        caption: '17 de Octubre · Movilización obrera en Plaza de Mayo',
+        credit: 'AGN · Wikimedia Commons',
+        speed: 36,
+      },
+      {
+        src: withBase('/images/arturo-jauretche.jpg'),
+        alt: 'Retrato de Arturo Jauretche',
+        caption: 'Arturo Jauretche · FORJA y pensamiento nacional',
+        credit: 'AGN · Wikimedia Commons',
+        speed: -34,
+      },
+    ],
+    milestones: [
+      {
+        year: '1935–1942',
+        title: 'FORJA y el pensamiento nacional',
+        detail: 'Mientras el país se caía en la Década Infame, Arturo Jauretche y FORJA empezaron a decir en voz alta lo que nadie quería ver: sin industria ni soberanía económica, la democracia era una cáscara.',
+        photo: {
+          src: withBase('/images/arturo-jauretche.jpg'),
+          alt: 'Retrato de Arturo Jauretche',
+          caption: 'Arturo Jauretche · FORJA y pensamiento nacional',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['FORJA', 'Crítica al modelo agroexportador'],
+      },
+      {
+        year: '1943–1944',
+        title: 'Secretaría de Trabajo y Derechos Laborales',
+        detail: 'Si hoy cobrás aguinaldo, tenés vacaciones pagas o convenio colectivo, nació acá: desde Trabajo y Previsión se sentó a los gremios a la mesa y se volvió ley lo que antes era un favor del patrón.',
+        photo: {
+          src: withBase('/images/juan-peron.jpg'),
+          alt: 'Juan Domingo Perón en los años cuarenta',
+          caption: 'Juan D. Perón · Secretaría de Trabajo y Previsión',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: [
+          'Secretaría de Trabajo y Previsión',
+          'Estatuto del Peón Rural',
+          'Tribunales Laborales',
+          'Aguinaldo y vacaciones pagas',
+        ],
+      },
+      {
+        year: '17 OCT 1945',
+        title: 'El 17 de Octubre en Plaza de Mayo',
+        detail: 'Cuando detuvieron a Perón y quisieron frenar esos derechos, miles de laburantes caminaron kilómetros desde el conurbano hasta Plaza de Mayo. Ese día la gente común dejó de mirar la política desde afuera.',
+        photo: {
+          src: withBase('/images/octubre-1945.jpg'),
+          alt: '17 de octubre de 1945 en Plaza de Mayo',
+          caption: '17 de Octubre · Movilización obrera en Plaza de Mayo',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Movilización obrera', 'Nacimiento del movimiento'],
+      },
+      {
+        year: 'FEB 1946',
+        title: 'Elecciones de 1946: «Braden o Perón»',
+        detail: 'Tras años de fraude en la Década Infame, la campaña de 1946 tuvo un actor inesperado: el embajador de EE.UU., Spruille Braden, hizo campaña abierta contra Perón. El peronismo convirtió esa presión externa en la consigna «Braden o Perón» y ganó en las urnas.',
+        photo: {
+          src: withBase('/images/juan-peron.jpg'),
+          alt: 'Juan Domingo Perón en 1946',
+          caption: 'Febrero de 1946 · Elecciones libres y consigna «Braden o Perón»',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Elecciones libres 1946', 'Consigna «Braden o Perón»'],
+      },
+    ],
+    primaryQuote: {
+      label: 'Discurso del 17 de octubre de 1945',
+      text: '«Trabajadores: únanse; sean hoy más hermanos que nunca. Sobre la hermandad de los que trabajan ha de levantarse en esta hermosa tierra la unidad de todos los argentinos.»',
+      source: 'Plaza de Mayo, 1945 — Archivo Histórico de RTA / AGN',
+    },
+    sources: [
+      {
+        title: 'Noticiarios y audio del 17 de Octubre',
+        repository: 'Archivo RTA',
+        format: 'Audiovisual',
+        description: 'Registros fílmicos de época y discurso nocturno desde Casa Rosada.',
+        url: 'https://www.archivorta.com.ar',
+      },
+      {
+        title: 'Fondos de la Secretaría de Trabajo',
+        repository: 'AGN',
+        format: 'Documento',
+        description: 'Negativos y actas de convenios colectivos (1943–1945).',
+        url: 'https://www.argentina.gob.ar/interior/archivo-general-de-la-nacion',
+      },
+    ],
+    perspectives: [
+      {
+        id: 'doctrinaria',
+        label: 'Nacional-popular',
+        attribution: 'Historiografía afín y archivo sindical (El Historiador)',
+        summary: 'Ve en 1943–1945 la incorporación ciudadana y social de los trabajadores excluidos durante la Década Infame.',
+        points: [
+          'El 17 de octubre marcó la autonomía política del movimiento obrero.',
+          'La Secretaría de Trabajo convirtió reclamos históricos en derechos por ley.',
+        ],
+      },
+      {
+        id: 'liberal',
+        label: 'Crítica liberal',
+        attribution: 'Oposición política de época y análisis republicanos',
+        summary: 'Señala el origen militar del ascenso de Perón y el uso del aparato estatal para construir hegemonía.',
+        points: [
+          'Cuestionamiento a la concentración de poder desde un régimen de facto.',
+          'Crítica a la cooptación estatal de sindicatos y libertades públicas.',
+        ],
+      },
+      {
+        id: 'izquierda',
+        label: 'Crítica marxista',
+        attribution: 'Corrientes socialistas y análisis marxistas clásicos',
+        summary: 'Interpreta la alianza como conciliación de clases bajo tutela estatal sin abolir el capitalismo.',
+        points: [
+          'Caracterización como bonapartismo o arbitraje estatal entre capital y trabajo.',
+          'Desplazamiento de las conducciones sindicales clasistas previas a 1943.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'primer-peronismo',
+    catalogCode: 'ACTO 02',
+    eraLabel: 'El Primer Peronismo',
+    years: '1946 — 1955',
+    displayYear: '1946—55',
+    title: 'Lo que hoy das por sentado se construyó acá',
+    hook: 'Hospitales públicos, voto femenino, universidad gratuita y la UTN. Diez años que cambiaron la vida cotidiana hasta el golpe de 1955.',
+    accentHex: '#5cc0ff',
+    heroImage: {
+      src: withBase('/images/eva-y-juan.jpg'),
+      alt: 'Eva Perón y Juan Domingo Perón saludando',
+      credit: 'Archivo General de la Nación (AGN) · Wikimedia Commons',
+      objectPosition: 'center 25%',
+    },
+    portraits: [
+      {
+        src: withBase('/images/eva-peron.jpg'),
+        alt: 'Eva Perón en retrato de época',
+        caption: 'Eva Perón · Sufragio Femenino y Fundación Eva Perón',
+        credit: 'AGN · Wikimedia Commons',
+        speed: -52,
+      },
+      {
+        src: withBase('/images/ramon-carrillo.jpg'),
+        alt: 'Retrato de Ramón Carrillo',
+        caption: 'Ramón Carrillo · Primer Ministro de Salud Pública',
+        credit: 'AGN · Wikimedia Commons',
+        speed: 38,
+      },
+      {
+        src: withBase('/images/eva-y-juan.jpg'),
+        alt: 'Juan Domingo Perón y Eva Perón juntos',
+        caption: 'Perón y Evita · Las Tres Banderas y el 17 de Octubre de 1950',
+        credit: 'AGN · Wikimedia Commons',
+        speed: -36,
+      },
+    ],
+    milestones: [
+      {
+        year: '1946–1954',
+        title: 'Salud Pública y Red Hospitalaria',
+        detail: 'Ramón Carrillo entendió algo simple: la medicina sin acceso es privilegio. Creó el primer Ministerio de Salud Pública, duplicó las camas del país y barrió epidemias que mataban en silencio.',
+        photo: {
+          src: withBase('/images/ramon-carrillo.jpg'),
+          alt: 'Retrato de Ramón Carrillo',
+          caption: 'Ramón Carrillo · Primer Ministro de Salud Pública',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: [
+          'Ministerio de Salud Pública',
+          'Red Hospitalaria Nacional',
+          'Erradicación del paludismo',
+        ],
+      },
+      {
+        year: '1947–1951',
+        title: 'Voto Femenino y Fundación Eva Perón',
+        detail: 'Hasta 1947 la mitad del país no podía votar. Evita empujó la Ley 13.010 de sufragio femenino y armó una red de hospitales, escuelas y hogares que llegó adonde el Estado nunca había entrado.',
+        photo: {
+          src: withBase('/images/eva-peron.jpg'),
+          alt: 'Eva Perón en retrato de época',
+          caption: 'Eva Perón · Sufragio Femenino y Fundación Eva Perón',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: [
+          'Ley 13.010 de Voto Femenino',
+          'Fundación Eva Perón',
+          'Partido Peronista Femenino',
+        ],
+      },
+      {
+        year: '1948–1949',
+        title: 'Educación Gratuita, UTN y Constitución del 49',
+        detail: 'Si hoy podés estudiar en una universidad pública sin pagar cuota o cursar en la UTN, es por el decreto de gratuidad de 1949: los hijos de los laburantes entraron por primera vez a las aulas.',
+        photo: {
+          src: withBase('/images/eva-y-juan.jpg'),
+          alt: 'Juan Domingo Perón y Eva Perón juntos',
+          caption: 'Perón y Evita · Derechos sociales y educación técnica',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: [
+          'Universidad Obrera (hoy UTN)',
+          'Gratuidad Universitaria (1949)',
+          'Constitución de 1949',
+        ],
+      },
+      {
+        year: '1946–1955',
+        title: 'Industria, Energía y Transporte Nacional',
+        detail: 'Con los Planes Quinquenales la Argentina pasó de exportar solo granos a fabricar trenes, aviones, gasoductos y autos propios. Esa apuesta industrial terminó interrumpida por el golpe militar de 1955.',
+        photo: {
+          src: withBase('/images/juan-peron.jpg'),
+          alt: 'Retrato de Juan Domingo Perón',
+          caption: 'Juan D. Perón · Planes Quinquenales e industria nacional',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: [
+          'Aerolíneas Argentinas (1950)',
+          'Gas del Estado y Gasoducto del Sur',
+          'IAME (Córdoba)',
+          'Ferrocarriles Argentinos',
+        ],
+      },
+      {
+        year: 'JUN–SEP 1955',
+        title: 'Bombardeo a Plaza de Mayo y golpe de 1955',
+        detail: 'El 16 de junio de 1955, aviones de la Marina y la Fuerza Aérea bombardearon Plaza de Mayo contra población civil para intentar matar a Perón, dejando más de 300 muertos. Como documenta Felipe Pigna en «Los mitos 4», fue la antesala violenta del golpe de septiembre.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Vista de Plaza de Mayo y Casa Rosada',
+          caption: '16 de junio de 1955 · Bombardeo a Plaza de Mayo y golpe posterior',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['16 de junio de 1955', 'Golpe militar de septiembre', 'Inicio de la proscripción'],
+      },
+    ],
+    primaryQuote: {
+      label: 'Verdad Nº 18 — Plaza de Mayo, 17 de octubre de 1950',
+      text: '«Queremos una Argentina socialmente justa, económicamente libre y políticamente soberana.»',
+      source: 'Las Veinte Verdades del Justicialismo — El Historiador / Archivo documental',
+    },
+    keyQuotes: [
+      {
+        label: 'Verdad Nº 1',
+        text: '«La verdadera democracia es aquella donde el gobierno hace lo que el pueblo quiere y defiende un solo interés: el del pueblo.»',
+        source: '1950',
+      },
+      {
+        label: 'Verdad Nº 4',
+        text: '«No existe para el Peronismo más que una sola clase de hombres: los que trabajan.»',
+        source: '1950',
+      },
+      {
+        label: 'Verdad Nº 8',
+        text: '«Primero la Patria, después el Movimiento y luego los Hombres.»',
+        source: '1950',
+      },
+      {
+        label: 'Verdad Nº 20',
+        text: '«Somos lo que las veinte verdades peronistas dicen.»',
+        source: '1950',
+      },
+    ],
+    sources: [
+      {
+        title: 'Discursos de Perón y Eva Perón (1946–1955)',
+        repository: 'AGN Argentina',
+        format: 'Audiovisual',
+        description: 'Rollos fílmicos restaurados de actos del 1º de Mayo y voto femenino.',
+        url: 'https://www.youtube.com/@AGNArgentina',
+      },
+      {
+        title: 'Ley 13.010 y legislación social',
+        repository: 'InfoLEG',
+        format: 'Documento',
+        description: 'Normativa laboral, previsional y derechos políticos del período.',
+        url: 'https://www.argentina.gob.ar/normativa',
+      },
+    ],
+    perspectives: [
+      {
+        id: 'doctrinaria',
+        label: 'Lectura social',
+        attribution: 'Tradición justicialista e historiografía social',
+        summary: 'Destaca la redistribución del ingreso, la expansión de salud y educación técnica y la ampliación ciudadana.',
+        points: [
+          'Las tres banderas redefinieron el contrato social argentino.',
+          'Inclusión irreversible de las mujeres y los trabajadores rurales.',
+        ],
+      },
+      {
+        id: 'liberal',
+        label: 'Crítica institucional',
+        attribution: 'Historiografía liberal y análisis económicos críticos',
+        summary: 'Cuestiona el personalismo, el control de prensa y universidades, y las distorsiones del IAPI.',
+        points: [
+          'Presiones sobre la Corte Suprema, partidos opositores y medios independientes.',
+          'Adoctrinamiento en textos escolares y conflicto con universidades y la Iglesia (documentado también en El Historiador).',
+          'Emisión monetaria y estancamiento exportador hacia 1950–1952.',
+        ],
+      },
+      {
+        id: 'izquierda',
+        label: 'Desde la izquierda',
+        attribution: 'Análisis marxistas y revisionismo crítico',
+        summary: 'Reconoce mejoras materiales pero señala que la verticalidad partidaria limitó la autonomía obrera.',
+        points: [
+          'Armonización capital-trabajo sin alterar la gran propiedad privada.',
+          'Conflictos con huelgas autónomas durante el ajuste de 1950–1952.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'proscripcion-retorno',
+    catalogCode: 'ACTO 03',
+    eraLabel: 'Proscripción y Retorno',
+    years: '1955 — 1976',
+    displayYear: '1973',
+    title: 'Prohibido por decreto, sostenido por la gente',
+    hook: 'Dieciocho años sin poder votar al peronismo ni nombrar a Perón. Pero cuando algo echa raíces en los barrios y fábricas, vuelve.',
+    accentHex: '#e07a5f',
+    heroImage: {
+      src: withBase('/images/peron-1973.png'),
+      alt: 'Asunción presidencial de Juan Domingo Perón en 1973',
+      credit: 'Archivo General de la Nación · Wikimedia Commons',
+      objectPosition: 'center 30%',
+    },
+    portraits: [
+      {
+        src: withBase('/images/john-william-cooke.jpg'),
+        alt: 'Retrato de John William Cooke',
+        caption: 'John William Cooke · Delegado de la Resistencia Peronista',
+        credit: 'Wikimedia Commons',
+        speed: -44,
+      },
+      {
+        src: withBase('/images/peron-1973.png'),
+        alt: 'Juan Domingo Perón asumiendo su tercera presidencia en 1973',
+        caption: '12 de octubre de 1973 · Tercera presidencia de Perón',
+        credit: 'AGN · Wikimedia Commons',
+        speed: 38,
+      },
+      {
+        src: withBase('/images/jose-ignacio-rucci.jpg'),
+        alt: 'José Ignacio Rucci en 1972',
+        caption: 'José Ignacio Rucci · Secretario General de la CGT',
+        credit: 'Wikimedia Commons',
+        speed: -36,
+      },
+    ],
+    milestones: [
+      {
+        year: '1955–1968',
+        title: 'Proscripción y Resistencia Peronista',
+        detail: 'Tras el golpe de 1955, el Decreto 4161 prohibió hasta pronunciar el nombre de Perón. En esa clandestinidad, John William Cooke y miles de delegados fabriles sostuvieron la organización desde abajo.',
+        photo: {
+          src: withBase('/images/john-william-cooke.jpg'),
+          alt: 'Retrato de John William Cooke',
+          caption: 'John William Cooke · Delegado de la Resistencia Peronista',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Resistencia Peronista', 'Organización clandestina sindical'],
+      },
+      {
+        year: 'MAR 1973',
+        title: 'Fin de 18 años de proscripción',
+        detail: 'Después de casi dos décadas de prohibición y elecciones tuteladas, Héctor J. Cámpora gana en marzo de 1973 y abre la puerta para que la mayoría vuelva a elegir sin proscripciones.',
+        photo: {
+          src: withBase('/images/hector-campora.png'),
+          alt: 'Retrato de Héctor José Cámpora',
+          caption: 'Héctor J. Cámpora · Presidente de la Nación (1973)',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Triunfo del FREJULI', 'Retorno a la legalidad'],
+      },
+      {
+        year: '1973',
+        title: 'CGT y el Pacto Social',
+        detail: 'Con José Ignacio Rucci en la CGT se firma el Pacto Social: un intento histórico de sentar a trabajadores, empresarios y Estado para bajar la inflación sin destruir el salario.',
+        photo: {
+          src: withBase('/images/jose-ignacio-rucci.jpg'),
+          alt: 'José Ignacio Rucci en 1972',
+          caption: 'José Ignacio Rucci · Secretario General de la CGT',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Pacto Social (1973)', 'Acuerdo de precios y salarios'],
+      },
+      {
+        year: '1973–1974',
+        title: 'Tercera Presidencia y Proyecto Nacional',
+        detail: 'Perón vuelve a ganar con el 62% de los votos, impulsa la Ley de Contrato de Trabajo y deja el Modelo Argentino como hoja de ruta. Su muerte en 1974 dejó al país frente a una crisis interna sin resolver.',
+        photo: {
+          src: withBase('/images/peron-1973.png'),
+          alt: 'Juan Domingo Perón asumiendo su tercera presidencia en 1973',
+          caption: '12 de octubre de 1973 · Tercera presidencia de Perón',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Modelo Argentino (1974)', 'Ley de Contrato de Trabajo'],
+      },
+    ],
+    primaryQuote: {
+      label: 'Mensaje ante el Congreso Nacional — 1º de mayo de 1974',
+      text: '«El Modelo Argentino precisa la naturaleza de la democracia a la cual aspiramos, concibiendo a nuestra Argentina como una democracia social.»',
+      source: 'Proyecto Nacional, 1974 — Archivo Histórico de RTA',
+    },
+    sources: [
+      {
+        title: 'Regreso de 1973 y discursos de 1974',
+        repository: 'Archivo RTA',
+        format: 'Audiovisual',
+        description: 'Coberturas de Canal 7 sobre el retorno, el Pacto Social y el 12 de junio de 1974.',
+        url: 'https://www.archivorta.com.ar',
+      },
+      {
+        title: 'Documentales sobre Resistencia y Cordobazo',
+        repository: 'Canal Encuentro',
+        format: 'Educativo',
+        description: 'Ciclos históricos sobre proscripción y movimiento obrero.',
+        url: 'https://www.youtube.com/@canalencuentro',
+      },
+    ],
+    perspectives: [
+      {
+        id: 'doctrinaria',
+        label: 'Resistencia popular',
+        attribution: 'Historiografía peronista y memorias sindicales',
+        summary: 'Destaca que la proscripción fortaleció la identidad popular y consolidó al sindicalismo como columna vertebral.',
+        points: [
+          'Sin el peronismo, el sistema político careció de legitimidad estable.',
+          'El Pacto Social buscó reconstruir un acuerdo entre Estado, industria y trabajo.',
+        ],
+      },
+      {
+        id: 'liberal',
+        label: 'Crítica institucional',
+        attribution: 'Politología e historiografía crítica del período',
+        summary: 'Señala que las contradicciones internas entre derecha sindical y organizaciones armadas desbordaron el Estado.',
+        points: [
+          'Disputa por la sucesión agravada por falta de institucionalidad interna.',
+          'Crisis inflacionaria de 1975 ("Rodrigazo") y violencia parapolicial.',
+        ],
+      },
+      {
+        id: 'izquierda',
+        label: 'Izquierda y ruptura',
+        attribution: 'Debates historiográficos de los años 60 y 70',
+        summary: 'Analiza el choque entre la "patria socialista" juvenil y la conducción ortodoxa respaldada por Perón.',
+        points: [
+          'Ruptura abierta en Plaza de Mayo el 1º de mayo de 1974.',
+          'Límites del nacionalismo burgués frente a proyectos socialistas.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'nota-transicion',
+    catalogCode: 'ACTO 04',
+    eraLabel: 'El Giro de los 90',
+    years: '1983 — 2002',
+    displayYear: '1983—02',
+    title: '¿Cómo el mismo partido hizo lo opuesto?',
+    hook: 'De la resistencia sindical en los 80 a las privatizaciones de los 90 y el estallido de 2001: la contradicción que todavía se discute.',
+    accentHex: '#94a3b8',
+    heroImage: {
+      src: withBase('/images/plaza-de-mayo.jpg'),
+      alt: 'Vista histórica de Plaza de Mayo y Casa Rosada',
+      credit: 'Wikimedia Commons',
+      objectPosition: 'center 50%',
+    },
+    portraits: [
+      {
+        src: withBase('/images/saul-ubaldini.png'),
+        alt: 'Retrato de Saúl Ubaldini',
+        caption: 'Saúl Ubaldini · Conducción de la CGT en dictadura y democracia',
+        credit: 'Wikimedia Commons',
+        speed: -42,
+      },
+      {
+        src: withBase('/images/antonio-cafiero.jpg'),
+        alt: 'Antonio Cafiero, Gobernador de Buenos Aires',
+        caption: 'Antonio Cafiero · Referente de la Renovación Peronista',
+        credit: 'Wikimedia Commons',
+        speed: 38,
+      },
+    ],
+    editorialNote:
+      'Criterio del autor: este documental omite un capítulo dedicado a Carlos Menem (1989–1999) por considerar que sus reformas de mercado no forman parte de la doctrina justicialista. Se deja registro del debate académico para preservar la continuidad hasta 2003.',
+    milestones: [
+      {
+        year: '1982–1989',
+        title: 'CGT y lucha sindical en los 80',
+        detail: 'En plena salida de la dictadura, Saúl Ubaldini puso el cuerpo en la calle bajo la consigna «Paz, Pan y Trabajo» y encabezó trece paros generales para defender el salario y las paritarias.',
+        photo: {
+          src: withBase('/images/saul-ubaldini.png'),
+          alt: 'Retrato de Saúl Ubaldini',
+          caption: 'Saúl Ubaldini · Conducción de la CGT en dictadura y democracia',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Marchas Paz, Pan y Trabajo', 'Defensa de paritarias y salario'],
+      },
+      {
+        year: '1985–1989',
+        title: 'La Renovación Peronista',
+        detail: 'Antonio Cafiero impulsó el voto directo de los afiliados y democratizó el partido por dentro, demostrando que el peronismo también sabía renovarse en democracia.',
+        photo: {
+          src: withBase('/images/antonio-cafiero.jpg'),
+          alt: 'Antonio Cafiero, Gobernador de Buenos Aires',
+          caption: 'Antonio Cafiero · Referente de la Renovación Peronista',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Elecciones internas directas', 'Renovación institucional del PJ'],
+      },
+      {
+        year: '1989–2001',
+        title: 'El giro de los 90 y el estallido de 2001',
+        detail: 'La gran pregunta que hace cualquiera que critica al peronismo: en los 90 el PJ privatizó las mismas empresas que había creado en los 40. Este archivo no lo esconde: deja abiertas las tres lecturas sobre esa ruptura que desembocó en 2001.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Vista histórica de Plaza de Mayo y Casa Rosada',
+          caption: 'Plaza de Mayo · Transición hacia el siglo XXI',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Ruptura con el primer peronismo', 'Debate historiográfico abierto'],
+      },
+    ],
+    primaryQuote: {
+      label: 'Síntesis politológica',
+      text: '«El peronismo demostró ser una cultura política de enorme plasticidad pragmática, capaz de albergar programas antagónicos bajo una misma estructura territorial.»',
+      source: 'Lectura comparada de Marcelo Cavarozzi y Liliana De Riz',
+    },
+    sources: [
+      {
+        title: 'Archivo de la transición democrática y 2001',
+        repository: 'Archivo RTA',
+        format: 'Audiovisual',
+        description: 'Coberturas públicas desde 1983 hasta la crisis de diciembre de 2001.',
+        url: 'https://www.archivorta.com.ar',
+      },
+      {
+        title: 'Secuencias sobre historia reciente',
+        repository: 'Educ.ar',
+        format: 'Educativo',
+        description: 'Material pedagógico sobre reforma del Estado y crisis social.',
+        url: 'https://www.educ.ar',
+      },
+    ],
+    perspectives: [
+      {
+        id: 'doctrinaria',
+        label: 'Ruptura doctrinaria',
+        attribution: 'Peronismo ortodoxo, sindicalismo disidente y progresismo',
+        summary: 'Considera las privatizaciones y la desregulación laboral una ruptura con las tres banderas históricas.',
+        points: [
+          'Desmantelamiento de empresas creadas en el primer peronismo.',
+          'Desempleo estructural y fragmentación obrera.',
+        ],
+      },
+      {
+        id: 'liberal',
+        label: 'Mutación pragmática',
+        attribution: 'Marcelo Cavarozzi y Liliana De Riz',
+        summary: 'Explica los 90 como adaptación pragmática de la maquinaria partidaria frente a la hiperinflación de 1989.',
+        points: [
+          'Sostén electoral en sectores populares y gobernadores provinciales.',
+          'Continuidad del liderazgo presidencial fuerte y redes del PJ.',
+        ],
+      },
+      {
+        id: 'izquierda',
+        label: 'Ciclo neoliberal',
+        attribution: 'Sociología crítica y movimientos territoriales',
+        summary: 'Analiza la década como desarticulación del Estado de Bienestar cuya resistencia confluyó en 2001.',
+        points: [
+          'Emergencia de organizaciones territoriales fuera de los sindicatos clásicos.',
+          'Cuestionamiento al endeudamiento y la precarización acumulada.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'ciclo-2003-2015',
+    catalogCode: 'ACTO 05',
+    eraLabel: 'Ciclo 2003–2015',
+    years: '2003 — 2015',
+    displayYear: '2003—15',
+    title: 'Néstor, Cristina y la pelea por el siglo XXI',
+    hook: 'Del país quebrado de 2001 a satélites propios, universidades nuevas y paritarias — sin esconder la inflación, el cepo y el debate que divide aguas hoy.',
+    accentHex: '#5cc0ff',
+    heroImage: {
+      src: withBase('/images/plaza-de-mayo.jpg'),
+      alt: 'Plaza de Mayo y Casa Rosada en el ciclo 2003-2015',
+      credit: 'Wikimedia Commons',
+      objectPosition: 'center 62%',
+    },
+    portraits: [
+      {
+        src: withBase('/images/nestor-kirchner.jpg'),
+        alt: 'Néstor Kirchner en retrato presidencial oficial',
+        caption: 'Néstor Kirchner · Presidencia 2003–2007',
+        credit: 'Casa Rosada · Wikimedia Commons',
+        speed: -50,
+      },
+      {
+        src: withBase('/images/cristina-kirchner.jpg'),
+        alt: 'Cristina Fernández de Kirchner en cadena nacional de 2010',
+        caption: 'Cristina Fernández de Kirchner · Presidencias 2007–2015',
+        credit: 'Casa Rosada · Wikimedia Commons',
+        speed: 48,
+      },
+    ],
+    milestones: [
+      {
+        year: '2003–2006',
+        title: 'Salida de 2001, Desendeudamiento y Paritarias',
+        detail: 'En 2003 la Argentina venía de su peor colapso económico. Se reestructuró la deuda, se le pagó al FMI para recuperar margen de decisión y volvieron las paritarias libres para que el salario discutiera de igual a igual.',
+        photo: {
+          src: withBase('/images/nestor-kirchner.jpg'),
+          alt: 'Néstor Kirchner en retrato presidencial oficial',
+          caption: 'Néstor Kirchner · Presidencia 2003–2007',
+          credit: 'Casa Rosada · Wikimedia Commons',
+        },
+        founded: [
+          'Canje de deuda 2005',
+          'Pago total al FMI (2006)',
+          'Paritarias libres',
+          'Recuperación del empleo',
+        ],
+      },
+      {
+        year: '2003–2007',
+        title: 'Memoria, Verdad, Justicia y Corte Suprema',
+        detail: 'Se renovó la Corte Suprema con audiencias públicas, cayeron las leyes de impunidad y el Estado volvió a juzgar los crímenes de la dictadura: la memoria dejó de ser un reclamo solitario para volverse política pública.',
+        photo: {
+          src: withBase('/images/nestor-kirchner.jpg'),
+          alt: 'Néstor Kirchner en retrato presidencial oficial',
+          caption: 'Néstor Kirchner · Derechos Humanos e instituciones',
+          credit: 'Casa Rosada · Wikimedia Commons',
+        },
+        founded: [
+          'Espacio Memoria (ex ESMA)',
+          'Juicios de Lesa Humanidad',
+          'Renovación de la Corte Suprema',
+        ],
+      },
+      {
+        year: '2008–2009',
+        title: 'AUH, Jubilaciones Públicas y Aerolíneas',
+        detail: 'La AUH garantizó un piso de ingresos para millones de chicos, se recuperó el sistema previsional público para jubilar a quienes trabajaron toda su vida sin aportes y se creó el Ministerio de Ciencia.',
+        photo: {
+          src: withBase('/images/cristina-kirchner.jpg'),
+          alt: 'Cristina Fernández de Kirchner en cadena nacional de 2010',
+          caption: 'Cristina Fernández de Kirchner · Presidencias 2007–2015',
+          credit: 'Casa Rosada · Wikimedia Commons',
+        },
+        founded: [
+          'Asignación Universal por Hijo (AUH)',
+          'Fin de las AFJP (SIPA) y moratorias',
+          'Recuperación de Aerolíneas',
+          'Ministerio de Ciencia y Tecnología',
+        ],
+      },
+      {
+        year: '2010–2015',
+        title: 'ARSAT, Conectar Igualdad, YPF y Derechos Civiles',
+        detail: 'Argentina puso dos satélites propios en órbita, repartió netbooks en escuelas públicas, abrió universidades en el conurbano, recuperó el 51% de YPF y aprobó el Matrimonio Igualitario y la Identidad de Género.',
+        photo: {
+          src: withBase('/images/cristina-kirchner.jpg'),
+          alt: 'Cristina Fernández de Kirchner en mensaje oficial',
+          caption: 'Ciclo 2010–2015 · Ciencia, energía y derechos civiles',
+          credit: 'Casa Rosada · Wikimedia Commons',
+        },
+        founded: [
+          'Satélites ARSAT-1 y ARSAT-2',
+          'Conectar Igualdad',
+          '51% de YPF y nuevas universidades',
+          'Matrimonio Igualitario e Identidad de Género',
+        ],
+      },
+      {
+        year: '2011–2015',
+        title: 'Tensiones económicas y balance en disputa',
+        detail: 'Pero el ciclo también dejó deudas reales que explican muchas críticas de hoy: inflación persistente, cepo cambiario, déficit energético e intervención del INDEC. Entender esa tensión completa es clave para no comprar ningún relato cerrado.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Vista histórica de Plaza de Mayo y Casa Rosada',
+          caption: 'Plaza de Mayo · Balance económico e institucional 2003–2015',
+          credit: 'Wikimedia Commons',
+        },
+        founded: [
+          'Inflación y cepo cambiario',
+          'Litigio con fondos buitre',
+          'Debate historiográfico abierto',
+        ],
+      },
+    ],
+    primaryQuote: {
+      label: 'Discurso de asunción — 25 de mayo de 2003',
+      text: '«Vengo a proponerles un sueño: reconstruir nuestra propia identidad como pueblo y como Nación; vengo a proponerles un sueño que es la construcción de la verdad y la justicia.»',
+      source: 'Asamblea Legislativa, 2003 — Archivo Histórico de RTA / Casa Rosada',
+    },
+    sources: [
+      {
+        title: 'Mensajes ante la Asamblea (2003–2015)',
+        repository: 'Archivo RTA',
+        format: 'Audiovisual',
+        description: 'Discursos oficiales de Néstor y Cristina Kirchner en medios públicos.',
+        url: 'https://www.archivorta.com.ar',
+      },
+      {
+        title: 'Leyes de AUH, YPF y derechos civiles',
+        repository: 'InfoLEG',
+        format: 'Documento',
+        description: 'Textos sancionados por el Congreso Nacional entre 2003 y 2015.',
+        url: 'https://www.argentina.gob.ar/normativa',
+      },
+    ],
+    perspectives: [
+      {
+        id: 'doctrinaria',
+        label: 'Década ganada',
+        attribution: 'Intelectuales afines y relato oficial del ciclo kirchnerista',
+        summary: 'Plantea el cierre del neoliberalismo vía recuperación del Estado, empleo registrado, paritarias, inclusión previsional y ampliación de derechos.',
+        points: [
+          'Descenso de pobreza e indigencia frente al pico de 2002 y recomposición del salario real vía paritarias.',
+          'Política de memoria, verdad y justicia, nuevas universidades, ARSAT, AUH y derechos civiles.',
+          'Desendeudamiento externo y recuperación de empresas y fondos estratégicos (YPF, Aerolíneas, SIPA).',
+        ],
+      },
+      {
+        id: 'liberal',
+        label: 'Balance crítico',
+        attribution: '¿Década ganada? (Carlos Gervasoni y Enrique Peruzzotti, eds.)',
+        summary: 'Atribuye el auge inicial al boom de precios de la soja y señala inflación crónica, cepo cambiario, intervención del INDEC y debilidad institucional.',
+        points: [
+          'Inflación persistente, cepo cambiario, estancamiento del empleo privado y déficit energético.',
+          'Intervención del INDEC y deterioro de infraestructura ferroviaria y de transporte.',
+          'Hiperpresidencialismo, discrecionalidad fiscal y tensiones con la división de poderes.',
+        ],
+      },
+      {
+        id: 'izquierda',
+        label: 'Crítica de izquierda',
+        attribution: 'Análisis marxistas y sociología del trabajo',
+        summary: 'Reconoce mejoras frente a los 90 pero señala continuidad del extractivismo y cerca de un tercio de informalidad laboral al cierre del ciclo.',
+        points: [
+          'Dependencia de la renta agraria (soja) y megaminería sin cambio estructural profundo.',
+          'Persistencia de la precarización laboral no registrada hacia 2015.',
+          'Límites del neodesarrollismo para revertir la concentración económica.',
+        ],
+      },
+    ],
+  },
+];

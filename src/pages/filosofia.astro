@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/paths';
+import ArchivalCanvas from '../components/ArchivalCanvas.svelte';
+import PhilosophyDeepDive from '../components/PhilosophyDeepDive.svelte';
+import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
+---
+
+<Layout
+  title="Filosofía, Libros y Videoteca Doctrinaria | Archivo Peronismo"
+  description="Profundización en la filosofía política de Juan Domingo Perón (La Comunidad Organizada, Conducción Política, La Hora de los Pueblos, Modelo Argentino) y videoteca con Perón, Evita, Néstor, Cristina y Felipe Pigna."
+>
+  <ArchivalCanvas client:load />
+
+  <header class="subpage-nav">
+    <div class="subpage-nav-inner">
+      <a href={withBase('/')} class="back-link">← Volver a la Línea Histórica</a>
+
+      <nav class="subpage-anchors" aria-label="Secciones de filosofía">
+        <a href="#libros">Libros</a>
+        <a href="#conceptos">Conceptos</a>
+        <a href="#debates-lideres">Debates</a>
+        <a href="#videoteca">Videoteca</a>
+        <a href="#debate-actual">Debate hoy</a>
+        <a href="#interactivo">Tarjetas y Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content-layer">
+    <section class="philo-hero">
+      <div class="philo-hero-bg" aria-hidden="true">
+        <img src={withBase('/images/eva-y-juan.jpg')} alt="" />
+        <div class="philo-hero-scrim"></div>
+      </div>
+      <div class="philo-hero-watermark" aria-hidden="true">1949—1974</div>
+
+      <div class="container philo-hero-inner">
+        <div class="catalog-pill">
+          <span class="catalog-dot" aria-hidden="true"></span>
+          <span>Sección Especial · Filosofía & Videoteca</span>
+        </div>
+        <h1>
+          La Doctrina
+          <span>en sus Fuentes</span>
+        </h1>
+        <p class="philo-hero-lead">
+          Más allá de los slogans: leé qué escribieron, mirá los registros originales de archivo y
+          contrastá las críticas que siguen abiertas.
+        </p>
+        <div class="philo-hero-actions">
+          <a href="#libros" class="btn-primary">Explorar los 4 libros ↓</a>
+          <a href="#interactivo" class="btn-secondary">Tarjetas y Desafío Histórico</a>
+        </div>
+      </div>
+    </section>
+
+    <PhilosophyDeepDive client:load />
+
+    <DoctrineChallenge client:visible />
+  </main>
+
+  <footer class="site-footer content-layer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Archivo Filosófico y Videoteca</h3>
+          <p>
+            Fuentes bibliográficas editadas por la Biblioteca del Congreso de la Nación (<code>bcn.gob.ar</code>)
+            y material audiovisual público de Archivo RTA, AGN y Canal Encuentro.
+          </p>
+        </div>
+        <div>
+          <h3>Navegación</h3>
+          <ul>
+            <li><a href={withBase('/')} style="color: #5cc0ff;">← Volver a la Línea Histórica (1930–2015)</a></li>
+            <li><a href={withBase('/#protagonistas')} style="color: #5cc0ff;">Galería de Protagonistas</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navLinks = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('.subpage-anchors a')
+    );
+    const sections = navLinks
+      .map((a) => {
+        const id = a.getAttribute('href')?.slice(1);
+        return id ? document.getElementById(id) : null;
+      })
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const id = entry.target.id;
+            navLinks.forEach((link) => {
+              link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+  </script>
+</Layout>
+
+<style>
+  .subpage-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: rgba(8, 11, 16, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+  }
+
+  .subpage-nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.78rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .back-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #5cc0ff;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .subpage-anchors {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+
+  .subpage-anchors a {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #c2cbd8;
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  .subpage-anchors a:hover,
+  .subpage-anchors a.is-active {
+    color: #f0b94a;
+  }
+
+  .philo-hero {
+    position: relative;
+    min-height: 72vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 7.5rem 0 4rem;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+  }
+
+  .philo-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .philo-hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    filter: grayscale(40%) contrast(1.1) brightness(0.45);
+  }
+
+  .philo-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(8, 11, 16, 0.94) 0%, rgba(8, 11, 16, 0.74) 55%, rgba(8, 11, 16, 0.42) 100%),
+      linear-gradient(180deg, rgba(8, 11, 16, 0.55) 0%, rgba(8, 11, 16, 0.25) 45%, rgba(8, 11, 16, 0.96) 100%);
+  }
+
+  .philo-hero-watermark {
+    position: absolute;
+    right: -0.04em;
+    bottom: 0.02em;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(5.5rem, 16vw, 13rem);
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    color: rgba(247, 243, 235, 0.045);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .philo-hero-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .philo-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.8vw, 4.6rem);
+    line-height: 1.02;
+    margin: 0 0 1rem;
+    color: #f7f3eb;
+  }
+
+  .philo-hero h1 span {
+    display: block;
+    color: #5cc0ff;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .philo-hero-lead {
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.6vw, 1.24rem);
+    color: #c2cbd8;
+    max-width: 58ch;
+    margin: 0 0 1.75rem;
+  }
+
+  .philo-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 720px) {
+    .subpage-nav-inner {
+      padding: 0.65rem 1rem;
+      gap: 0.5rem;
+    }
+
+    .subpage-anchors {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      width: 100%;
+      padding-bottom: 0.15rem;
+    }
+
+    .subpage-anchors::-webkit-scrollbar {
+      display: none;
+    }
+
+    .subpage-anchors a {
+      white-space: nowrap;
+    }
+
+    .philo-hero {
+      min-height: 62vh;
+      padding: 7.5rem 0 2.75rem;
+    }
+
+    .philo-hero-watermark {
+      display: none;
+    }
+  }
+</style>

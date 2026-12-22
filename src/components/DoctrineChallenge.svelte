@@ -1,0 +1,575 @@
+<script lang="ts">
+  import { DOCTRINE_FLASHCARDS, HISTORY_QUIZ } from '../data/philosophy';
+
+  let activeMode = $state<'flashcards' | 'quiz'>('flashcards');
+  let flippedMap = $state<Record<string, boolean>>({});
+
+  // Quiz state
+  let currentStep = $state(0);
+  let selectedOption = $state<number | null>(null);
+  let score = $state(0);
+  let finished = $state(false);
+
+  const currentQuestion = $derived(HISTORY_QUIZ[currentStep] ?? HISTORY_QUIZ[0]);
+  const quizProgress = $derived(
+    finished ? 100 : Math.round(((currentStep + (selectedOption !== null ? 1 : 0)) / HISTORY_QUIZ.length) * 100)
+  );
+
+  function toggleCard(id: string) {
+    flippedMap = {
+      ...flippedMap,
+      [id]: !flippedMap[id],
+    };
+  }
+
+  function chooseOption(idx: number) {
+    if (selectedOption !== null) return;
+    selectedOption = idx;
+    if (idx === currentQuestion.correctIndex) {
+      score += 1;
+    }
+  }
+
+  function nextQuestion() {
+    if (currentStep + 1 < HISTORY_QUIZ.length) {
+      currentStep += 1;
+      selectedOption = null;
+    } else {
+      finished = true;
+    }
+  }
+
+  function restartQuiz() {
+    currentStep = 0;
+    selectedOption = null;
+    score = 0;
+    finished = false;
+  }
+</script>
+
+<section id="interactivo" class="challenge-section">
+  <div class="container">
+    <header class="ch-head">
+      <div>
+        <span class="ch-eyebrow">06 · Aprendizaje Dinámico</span>
+        <h2>Tarjetas Interactivas y Desafío Histórico</h2>
+        <p class="ch-sub">
+          Tocá cada tarjeta para ver el significado doctrinario y su contexto crítico, o poné a prueba
+          lo que sabés con el desafío de {HISTORY_QUIZ.length} preguntas.
+        </p>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="Modo de aprendizaje">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeMode === 'flashcards'}
+          class="mode-btn"
+          class:active={activeMode === 'flashcards'}
+          onclick={() => (activeMode = 'flashcards')}
+        >
+          Tarjetas ({DOCTRINE_FLASHCARDS.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeMode === 'quiz'}
+          class="mode-btn"
+          class:active={activeMode === 'quiz'}
+          onclick={() => (activeMode = 'quiz')}
+        >
+          Desafío Histórico ({HISTORY_QUIZ.length})
+        </button>
+      </div>
+    </header>
+
+    {#if activeMode === 'flashcards'}
+      <div class="flashcards-grid" role="tabpanel">
+        {#each DOCTRINE_FLASHCARDS as card (card.id)}
+          {@const isFlipped = Boolean(flippedMap[card.id])}
+          <button
+            type="button"
+            class="flip-card"
+            class:flipped={isFlipped}
+            aria-pressed={isFlipped}
+            onclick={() => toggleCard(card.id)}
+          >
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="ff-top">
+                  <span class="ff-tag">{card.tag}</span>
+                  <span class="ff-year">{card.year}</span>
+                </div>
+                <blockquote>{card.quote}</blockquote>
+                <div class="ff-bottom">
+                  <span class="ff-author">{card.author}</span>
+                  <span class="ff-hint">Tocá para girar ↻</span>
+                </div>
+              </div>
+
+              <div class="flip-face flip-back">
+                <div class="fb-block">
+                  <span class="fb-label">Qué planteaba en la doctrina</span>
+                  <p>{card.meaning}</p>
+                </div>
+                <div class="fb-block critic">
+                  <span class="fb-label">Lectura crítica y contexto</span>
+                  <p>{card.criticalNote}</p>
+                </div>
+                <span class="ff-hint">Volver al frente ↺</span>
+              </div>
+            </div>
+          </button>
+        {/each}
+      </div>
+    {:else}
+      <div class="quiz-box" role="tabpanel">
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" style={`width: ${quizProgress}%`}></div>
+        </div>
+
+        {#if !finished}
+          <div class="quiz-meta">
+            <span>Pregunta {currentStep + 1} de {HISTORY_QUIZ.length}</span>
+            <span>Aciertos: {score}</span>
+          </div>
+
+          <h3 class="quiz-q">{currentQuestion.question}</h3>
+
+          <div class="quiz-options">
+            {#each currentQuestion.options as opt, idx}
+              {@const isSelected = selectedOption === idx}
+              {@const isCorrect = idx === currentQuestion.correctIndex}
+              <button
+                type="button"
+                class="quiz-opt"
+                class:correct={selectedOption !== null && isCorrect}
+                class:wrong={selectedOption !== null && isSelected && !isCorrect}
+                disabled={selectedOption !== null}
+                onclick={() => chooseOption(idx)}
+              >
+                <span class="opt-letter">{String.fromCharCode(65 + idx)}</span>
+                <span>{opt}</span>
+              </button>
+            {/each}
+          </div>
+
+          {#if selectedOption !== null}
+            <div class="quiz-feedback">
+              <p>{currentQuestion.explanation}</p>
+              <span class="qf-src">Fuente: {currentQuestion.source}</span>
+              <button type="button" class="quiz-next-btn" onclick={nextQuestion}>
+                {currentStep + 1 < HISTORY_QUIZ.length ? 'Siguiente pregunta →' : 'Ver resultado →'}
+              </button>
+            </div>
+          {/if}
+        {:else}
+          <div class="quiz-result">
+            <span class="qr-badge">Desafío completado</span>
+            <h3>{score} de {HISTORY_QUIZ.length} respuestas correctas</h3>
+            <p>
+              Podés repasar los cuatro libros fundamentales, los debates de referentes o volver a intentar el desafío.
+            </p>
+            <button type="button" class="quiz-next-btn" onclick={restartQuiz}>
+              Reiniciar desafío ↺
+            </button>
+          </div>
+        {/if}
+      </div>
+    {/if}
+  </div>
+</section>
+
+<style>
+  .challenge-section {
+    padding: 4.8rem 0 5.5rem;
+    border-top: 1px solid rgba(247, 243, 235, 0.12);
+    background: rgba(8, 11, 16, 0.9);
+    scroll-margin-top: 4.5rem;
+  }
+
+  .ch-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .ch-eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #f0b94a;
+    margin-bottom: 0.35rem;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    margin: 0 0 0.45rem;
+    color: #f7f3eb;
+    line-height: 1.08;
+  }
+
+  .ch-sub {
+    font-family: var(--font-serif);
+    color: #c2cbd8;
+    font-size: 1rem;
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .mode-switch {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .mode-btn {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    padding: 0.52rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(247, 243, 235, 0.16);
+    background: rgba(13, 18, 28, 0.85);
+    color: #c2cbd8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-btn.active {
+    background: #5cc0ff;
+    color: #060a10;
+    border-color: #5cc0ff;
+    font-weight: 600;
+  }
+
+  /* 3D Flip Flashcards */
+  .flashcards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .flip-card {
+    perspective: 1100px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    min-height: 310px;
+  }
+
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 310px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: rgba(13, 18, 28, 0.94);
+    border: 1px solid rgba(247, 243, 235, 0.14);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .flip-front:hover {
+    border-color: rgba(92, 192, 255, 0.45);
+  }
+
+  .flip-back {
+    transform: rotateY(180deg);
+    background: rgba(15, 22, 34, 0.98);
+    border-color: rgba(92, 192, 255, 0.42);
+    gap: 0.7rem;
+    overflow-y: auto;
+  }
+
+  .ff-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .ff-tag {
+    color: #5cc0ff;
+    text-transform: uppercase;
+  }
+
+  .ff-year {
+    color: #f0b94a;
+  }
+
+  .flip-front blockquote {
+    margin: 0.6rem 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.42;
+    color: #f7f3eb;
+  }
+
+  .ff-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(247, 243, 235, 0.08);
+  }
+
+  .ff-author {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #c2cbd8;
+  }
+
+  .ff-hint {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #8492a6;
+  }
+
+  .fb-block {
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    background: rgba(92, 192, 255, 0.08);
+    border-left: 2px solid #5cc0ff;
+  }
+
+  .fb-block.critic {
+    background: rgba(240, 185, 74, 0.08);
+    border-left-color: #f0b94a;
+  }
+
+  .fb-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    color: #f7f3eb;
+    margin-bottom: 0.2rem;
+  }
+
+  .fb-block p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #c2cbd8;
+    line-height: 1.4;
+  }
+
+  /* Interactive Quiz */
+  .quiz-box {
+    max-width: 780px;
+    padding: 1.8rem 2rem;
+    border-radius: 14px;
+    background: rgba(13, 18, 28, 0.94);
+    border: 1px solid rgba(247, 243, 235, 0.14);
+  }
+
+  .quiz-progress-track {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(247, 243, 235, 0.1);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f0b94a, #5cc0ff);
+    transition: width 0.25s ease;
+  }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #8492a6;
+    margin-bottom: 0.75rem;
+  }
+
+  .quiz-q {
+    font-family: var(--font-display);
+    font-size: 1.42rem;
+    margin: 0 0 1.25rem;
+    color: #f7f3eb;
+    line-height: 1.25;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(247, 243, 235, 0.14);
+    background: rgba(247, 243, 235, 0.03);
+    color: #f7f3eb;
+    text-align: left;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .quiz-opt:hover:not(:disabled) {
+    border-color: #5cc0ff;
+    background: rgba(92, 192, 255, 0.1);
+  }
+
+  .quiz-opt.correct {
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.14);
+  }
+
+  .quiz-opt.wrong {
+    border-color: #f87171;
+    background: rgba(248, 113, 113, 0.14);
+  }
+
+  .opt-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(247, 243, 235, 0.08);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #f0b94a;
+    flex-shrink: 0;
+  }
+
+  .quiz-feedback {
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border-radius: 10px;
+    background: rgba(92, 192, 255, 0.08);
+    border-left: 3px solid #5cc0ff;
+  }
+
+  .quiz-feedback p {
+    margin: 0 0 0.4rem;
+    font-size: 0.92rem;
+    color: #f7f3eb;
+  }
+
+  .qf-src {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #8492a6;
+    margin-bottom: 0.85rem;
+  }
+
+  .quiz-next-btn {
+    padding: 0.65rem 1.15rem;
+    border-radius: 6px;
+    border: none;
+    background: #5cc0ff;
+    color: #060a10;
+    font-weight: 700;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  .quiz-result {
+    text-align: center;
+    padding: 1.5rem 0;
+  }
+
+  .qr-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #f0b94a;
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-result h3 {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    margin: 0 0 0.5rem;
+    color: #f7f3eb;
+  }
+
+  .quiz-result p {
+    color: #c2cbd8;
+    margin: 0 0 1.25rem;
+  }
+
+  @media (max-width: 960px) {
+    .flashcards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .challenge-section {
+      padding: 3.2rem 0 4rem;
+      scroll-margin-top: 6rem;
+    }
+
+    .mode-switch {
+      width: 100%;
+    }
+
+    .mode-btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    .flashcards-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .quiz-box {
+      padding: 1.25rem 1.1rem;
+    }
+
+    .quiz-q {
+      font-size: 1.2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+      transition: none;
+    }
+
+    .flip-card.flipped .flip-front {
+      display: none;
+    }
+
+    .flip-card.flipped .flip-back {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,430 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/paths';
+import ArchivalCanvas from '../components/ArchivalCanvas.svelte';
+import ScrollChoreography from '../components/ScrollChoreography.svelte';
+import TimelineNav from '../components/TimelineNav.svelte';
+import ArchiveModal from '../components/ArchiveModal.svelte';
+import ChapterDrawer from '../components/ChapterDrawer.svelte';
+import QuestionsBar from '../components/QuestionsBar.svelte';
+import ImpactStrip from '../components/ImpactStrip.svelte';
+import CinemaIntro from '../components/CinemaIntro.svelte';
+import HorizontalReel from '../components/HorizontalReel.svelte';
+import FiguresGallery from '../components/FiguresGallery.svelte';
+import SeventyYearsMyth from '../components/SeventyYearsMyth.svelte';
+import HappiestDaysSection from '../components/HappiestDaysSection.svelte';
+
+const interludes: Record<string, { timecode: string; headline: string; sub: string; img: string; alt: string }> = {
+  'primer-peronismo': {
+    timecode: 'ACTO II // 1946—1955',
+    headline: 'CUANDO EL LABURO VALIÓ',
+    sub: 'Nadie regaló las vacaciones pagas, el voto femenino ni la universidad gratuita: hubo que conquistarlos.',
+    img: withBase('/images/eva-peron.jpg'),
+    alt: 'Retrato de Eva Perón',
+  },
+  'proscripcion-retorno': {
+    timecode: 'ACTO III // 1955—1973',
+    headline: '18 AÑOS PROHIBIDO',
+    sub: 'Prohibieron hasta decir su nombre. Pero una idea que vive en la calle no se borra por decreto.',
+    img: withBase('/images/john-william-cooke.jpg'),
+    alt: 'John William Cooke, referente de la Resistencia Peronista',
+  },
+  'ciclo-2003-2015': {
+    timecode: 'ACTO IV // 2003—2015',
+    headline: 'VOLVER A PONERSE DE PIE',
+    sub: 'Del estallido de 2001 a una generación que volvió a discutir ciencia, trabajo y futuro — con sus aciertos y sus deudas.',
+    img: withBase('/images/nestor-kirchner.jpg'),
+    alt: 'Retrato de Néstor Kirchner',
+  },
+};
+import { CHAPTERS, ARCHIVE_PORTALS, HISTORICAL_FIGURES } from '../data/chapters';
+
+const navChapters = CHAPTERS.map((c) => ({
+  id: c.id,
+  catalogCode: c.catalogCode,
+  eraLabel: c.eraLabel,
+  years: c.years,
+  accentHex: c.accentHex,
+}));
+---
+
+<Layout>
+  <CinemaIntro client:load />
+  <ArchivalCanvas client:load />
+  <ScrollChoreography client:load />
+  <TimelineNav client:load chapters={navChapters} />
+  <ArchiveModal client:load portals={ARCHIVE_PORTALS} />
+  <ChapterDrawer client:load chapters={CHAPTERS} />
+
+  <main id="top" class="content-layer">
+    <!-- Cinematic Parallax Hero with Archival Video -->
+    <section class="hero-cinema parallax-banner">
+      <div class="hero-bg-wrap">
+        <video
+          id="hero-bg-video"
+          class="parallax-bg-img hero-video"
+          autoplay
+          muted
+          playsinline
+          poster={withBase('/images/plaza-de-mayo.jpg')}
+        >
+          <source src={withBase('/videos/peron-archivo-1953.webm')} type="video/webm" />
+        </video>
+        <div class="hero-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <div class="catalog-pill">
+              <span class="catalog-dot" aria-hidden="true"></span>
+              <span>Documental Interactivo · Para leer sin prejuicios</span>
+            </div>
+
+            <h1>
+              Antes de criticarlo,
+              <span>conocé qué cambió.</span>
+            </h1>
+
+            <p class="hero-hook">
+              Seguro escuchaste que fue populismo, atraso o relato. Antes de repetir lo que dicen en
+              redes, recorré 85 años de historia real: lo que peleó la gente común, lo que hoy das
+              por sentado y también las críticas que siguen abiertas.
+            </p>
+
+            <div class="hero-actions">
+              <a href={`#${CHAPTERS[0].id}`} class="btn-primary">
+                Entrar a la historia ↓
+              </a>
+              <a href={withBase('/filosofia')} class="btn-secondary">
+                Filosofía y videoteca ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="video-control-chip">
+            <button type="button" id="video-toggle-btn" class="video-toggle-btn">
+              ⏸ Pausar
+            </button>
+            <button type="button" id="video-reel-btn" class="video-toggle-btn">
+              Rollo 01 / 02 ↻
+            </button>
+            <span id="video-reel-label">Industria IAME 1953 · AGN / Wikimedia Commons</span>
+          </div>
+
+          <a href="#objeciones" class="hero-scroll-cue">
+            Deslizá para entrar ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <QuestionsBar client:visible />
+
+    <!-- Sticky Scrollytelling Chapters -->
+    {CHAPTERS.map((chapter) => {
+      const stagePhotos = chapter.milestones.map((m) => m.photo);
+      const interlude = interludes[chapter.id];
+
+      return (
+        <>
+          {interlude && (
+            <div class="cinema-interlude">
+              <div class="cinema-bg">
+                <img
+                  src={interlude.img}
+                  alt={interlude.alt}
+                  class="ken-burns-img"
+                  loading="lazy"
+                />
+                <div class="cinema-scrim" aria-hidden="true"></div>
+              </div>
+              <div class="cinema-content">
+                <span class="cinema-timecode">{interlude.timecode}</span>
+                <h2 class="cinema-headline">{interlude.headline}</h2>
+                <p class="cinema-sub">{interlude.sub}</p>
+              </div>
+            </div>
+          )}
+
+          <section
+            id={chapter.id}
+          class="chapter-section"
+          data-chapter={chapter.id}
+          data-accent={chapter.accentHex}
+          style={`--chapter-accent: ${chapter.accentHex}`}
+        >
+          <!-- Full-bleed Parallax Chapter Banner -->
+          <div class="chapter-banner parallax-banner">
+            <div class="chapter-banner-bg">
+              <img
+                src={chapter.heroImage.src}
+                alt={chapter.heroImage.alt}
+                style={`object-position: ${chapter.heroImage.objectPosition ?? 'center center'}`}
+                class="parallax-bg-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="chapter-banner-scrim" aria-hidden="true"></div>
+            <div class="display-year-watermark parallax-year" aria-hidden="true">
+              {chapter.displayYear}
+            </div>
+
+            <div class="container">
+              <div class="chapter-banner-content reveal-block">
+                <div class="chapter-meta">
+                  <span class="chapter-code">{chapter.catalogCode}</span>
+                  <span class="chapter-years">{chapter.eraLabel} · {chapter.years}</span>
+                </div>
+                <h2 class="chapter-title">{chapter.title}</h2>
+                <p class="chapter-hook">{chapter.hook}</p>
+              </div>
+            </div>
+
+            <span class="banner-credit">{chapter.heroImage.credit}</span>
+          </div>
+
+          <!-- Sticky Visual + 1-Beat-at-a-Time Stage -->
+          <div class="chapter-stage">
+            <div class="container">
+              <div class="sticky-stage">
+                <div class="sticky-visual-col">
+                  <div class="sticky-visual-frame">
+                    <div class="sticky-progress" aria-hidden="true">
+                      <span class="sp-count">01 / 0{stagePhotos.length}</span>
+                      <div class="sp-pips">
+                        {stagePhotos.map((_, idx) => (
+                          <span class={`sp-pip ${idx === 0 ? 'is-active' : ''}`}></span>
+                        ))}
+                      </div>
+                    </div>
+                    {stagePhotos.map((photo, pIdx) => (
+                      <figure class={`sticky-photo ${pIdx === 0 ? 'is-active' : ''}`}>
+                        <img src={photo.src} alt={photo.alt} loading="lazy" />
+                        <figcaption>
+                          <strong>{photo.caption}</strong>
+                          <span>{photo.credit}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="beats-column">
+                  {chapter.milestones.map((m, mIdx) => (
+                    <article
+                      class="story-beat"
+                      data-photo-index={mIdx}
+                    >
+                      <span class="beat-year">{m.year}</span>
+                      <h3>{m.title}</h3>
+                      <p>{m.detail}</p>
+                      {m.founded && m.founded.length > 0 && (
+                        <div class="founded-chips">
+                          {m.founded.map((item) => (
+                            <span class="founded-chip">{item}</span>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  ))}
+
+                  <article
+                    class="story-beat beat-quote"
+                    data-photo-index={stagePhotos.length - 1}
+                  >
+                    <span class="beat-year">{chapter.primaryQuote.label}</span>
+                    <blockquote>{chapter.primaryQuote.text}</blockquote>
+                    <div class="beat-quote-src">{chapter.primaryQuote.source}</div>
+
+                    <button
+                      type="button"
+                      class="drawer-trigger-btn"
+                      data-open-drawer={chapter.id}
+                    >
+                      Ver la otra campana: críticas y fuentes +
+                    </button>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {chapter.id === 'primer-peronismo' && (
+          <ImpactStrip client:visible />
+        )}
+        </>
+      );
+    })}
+
+    <SeventyYearsMyth client:visible />
+
+    <HappiestDaysSection client:visible />
+
+    <HorizontalReel client:load />
+
+    <!-- Portal Banner to Separate Philosophy & Videoteca Section -->
+    <section class="philosophy-portal-banner">
+      <div class="container">
+        <div class="portal-card reveal-block">
+          <div>
+            <span class="portal-eyebrow">Sección Aparte · Pensamiento & Archivo Audiovisual</span>
+            <h2>Filosofía, Libros y Videoteca Doctrinaria</h2>
+            <p>
+              Profundizá en <em>La Comunidad Organizada</em>, <em>Conducción Política</em>,
+              debates filosóficos de referentes, tarjetas interactivas, desafío histórico y videos de
+              Perón, Evita, Néstor Kirchner, Cristina Fernández y Felipe Pigna.
+            </p>
+          </div>
+          <a href={withBase('/filosofia')} class="btn-primary">
+            Explorar Filosofía y Videos →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <FiguresGallery client:visible figures={HISTORICAL_FIGURES} />
+
+    <!-- Cinematic Documentary Epilogue -->
+    <section class="epilogue-section">
+      <div class="cinema-bg">
+        <img
+          src={withBase('/images/octubre-1945.jpg')}
+          alt="Movilización obrera en Plaza de Mayo el 17 de octubre de 1945"
+          class="ken-burns-img"
+          loading="lazy"
+        />
+        <div class="cinema-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="epilogue-content reveal-block">
+        <span class="cinema-timecode">EPÍLOGO // LA PRÓXIMA ESCENA</span>
+        <h2 class="epilogue-word">«Únanse.»</h2>
+        <p class="epilogue-quote">
+          «Sobre la hermandad de los que trabajan ha de levantarse en esta hermosa tierra
+          la unidad de todos los argentinos.»
+        </p>
+        <span class="epilogue-source">
+          Juan Domingo Perón · Plaza de Mayo, 17 de octubre de 1945 (Archivo RTA / AGN)
+        </span>
+        <p class="epilogue-note">
+          No hace falta coincidir en todo para reconocer de dónde venimos. Los derechos que hoy usás
+          los peleó gente común como vos. La historia no está cerrada: la próxima escena la escribe
+          tu generación.
+        </p>
+        <div class="epilogue-actions">
+          <a href={withBase('/filosofia#interactivo')} class="btn-primary">
+            Tarjetas y Desafío Histórico →
+          </a>
+          <a href={withBase('/filosofia')} class="btn-secondary">
+            Ir a Filosofía y Videoteca
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer content-layer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Archivo Documental (1930–2015)</h3>
+          <p>
+            Recorrido documental abierto, construido con archivos públicos de AGN, Archivo RTA,
+            Casa Rosada y BCN, con miradas históricas contrastadas para que saques tus propias
+            conclusiones.
+          </p>
+        </div>
+
+        <div>
+          <h3>Repositorios Oficiales</h3>
+          <ul>
+            <li>Archivo Histórico de RTA / Archivo Prisma (<code>archivorta.com.ar</code>)</li>
+            <li>Archivo General de la Nación (<code>@AGNArgentina</code>)</li>
+            <li>Biblioteca del Congreso de la Nación (<code>bcn.gob.ar</code>)</li>
+            <li>Canal Encuentro y Educ.ar (<code>educ.ar</code>)</li>
+            <li>InfoLEG — Normativa Nacional (<code>argentina.gob.ar/normativa</code>)</li>
+            <li>El Historiador — Felipe Pigna (<code>elhistoriador.com.ar</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import { withBase } from '../utils/paths';
+
+    document.querySelectorAll<HTMLElement>('[data-open-drawer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chapterId = btn.dataset.openDrawer;
+        if (chapterId) {
+          window.dispatchEvent(
+            new CustomEvent('open-chapter-drawer', { detail: { chapterId } })
+          );
+        }
+      });
+    });
+
+    const videoEl = document.getElementById('hero-bg-video') as HTMLVideoElement | null;
+    const toggleBtn = document.getElementById('video-toggle-btn');
+    const reelBtn = document.getElementById('video-reel-btn');
+    const reelLabel = document.getElementById('video-reel-label');
+
+    const heroReels = [
+      {
+        src: withBase('/videos/peron-archivo-1953.webm'),
+        tag: 'Rollo 01 / 02 ↻',
+        label: 'Industria IAME 1953 · AGN / Wikimedia Commons',
+      },
+      {
+        src: withBase('/videos/peron-justicialista-1953.webm'),
+        tag: 'Rollo 02 / 02 ↻',
+        label: 'Justicialista Sport 1953 · AGN / Wikimedia Commons',
+      },
+    ];
+    let currentReelIdx = 0;
+
+    function loadReel(nextIdx: number, autoPlay: boolean) {
+      if (!videoEl) return;
+      currentReelIdx = nextIdx % heroReels.length;
+      const reel = heroReels[currentReelIdx];
+      videoEl.src = reel.src;
+      videoEl.load();
+      if (reelBtn) reelBtn.textContent = reel.tag;
+      if (reelLabel) reelLabel.textContent = reel.label;
+      if (autoPlay) {
+        videoEl.play().catch(() => {});
+        if (toggleBtn) toggleBtn.textContent = '⏸ Pausar';
+      }
+    }
+
+    if (videoEl && toggleBtn) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) {
+        videoEl.pause();
+        toggleBtn.textContent = '▶ Reproducir';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (videoEl.paused) {
+          videoEl.play().catch(() => {});
+          toggleBtn.textContent = '⏸ Pausar';
+        } else {
+          videoEl.pause();
+          toggleBtn.textContent = '▶ Reproducir';
+        }
+      });
+
+      videoEl.addEventListener('ended', () => {
+        loadReel(currentReelIdx + 1, true);
+      });
+
+      reelBtn?.addEventListener('click', () => {
+        loadReel(currentReelIdx + 1, !videoEl.paused);
+      });
+    }
+  </script>
+</Layout>
