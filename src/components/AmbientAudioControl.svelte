@@ -19,6 +19,7 @@
   let eraId = $state<EraAudioId>(untrack(() => initialEra));
 
   const eraLabel = $derived(ERA_PROFILES[eraId].label);
+  const eraCredit = $derived(ERA_PROFILES[eraId].credit);
 
   function toggleAudio() {
     const engine = getArchivalAudio();
@@ -34,10 +35,6 @@
       getArchivalAudio().setEra(nextEra);
     };
 
-    const onBeatChange = () => {
-      getArchivalAudio().playSlideClick();
-    };
-
     const onAudioPause = () => {
       if (enabled) {
         getArchivalAudio().disable();
@@ -46,12 +43,10 @@
     };
 
     window.addEventListener('archival-era-change', onEraChange);
-    window.addEventListener('archival-beat-change', onBeatChange);
     window.addEventListener('archival-audio-pause', onAudioPause);
 
     return () => {
       window.removeEventListener('archival-era-change', onEraChange);
-      window.removeEventListener('archival-beat-change', onBeatChange);
       window.removeEventListener('archival-audio-pause', onAudioPause);
     };
   });
@@ -71,11 +66,11 @@
   class:is-compact={compact}
   aria-pressed={enabled}
   aria-label={enabled
-    ? `Silenciar ambiente sonoro (${eraLabel})`
-    : `Activar ambiente sonoro por época (${eraLabel})`}
+    ? `Silenciar audio de archivo (${eraCredit})`
+    : `Activar discursos y audios de archivo por época (${eraLabel})`}
   title={enabled
-    ? `Ambiente activo: ${eraLabel} · Clic para silenciar`
-    : 'Activar sonido ambiente por época'}
+    ? `${eraCredit} · Clic para silenciar`
+    : 'Activar discursos y audios de archivo por época'}
   onclick={toggleAudio}
 >
   {#if enabled}
@@ -102,7 +97,7 @@
       <line x1="22" y1="9" x2="16" y2="15" />
       <line x1="16" y1="9" x2="22" y2="15" />
     </svg>
-    <span class="audio-label">Audio</span>
+    <span class="audio-label">Voces</span>
   {/if}
 </button>
 
