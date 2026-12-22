@@ -30,6 +30,11 @@
       tag: 'DEBATE 06',
       href: '#proscripcion-retorno',
     },
+    {
+      q: '¿Argentina era potencia en 1900 y la arruinó Perón?',
+      tag: 'MITO 07',
+      href: '#gestacion',
+    },
   ];
 </script>
 

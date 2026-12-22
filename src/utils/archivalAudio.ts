@@ -34,9 +34,9 @@ export const ERA_PROFILES: Record<EraAudioId, EraProfile> = {
     trackPath: '/audio/evita-1951.mp3',
   },
   'proscripcion-resistencia': {
-    label: 'Evita · 1951',
-    credit: 'Eva Perón · Renunciamiento, 1951 (Radio Nacional)',
-    trackPath: '/audio/evita-1951.mp3',
+    label: 'Perón · 1971',
+    credit: 'Juan D. Perón · Exilio en Madrid, 1971 (Internet Archive)',
+    trackPath: '/audio/peron-1971.mp3',
   },
   'proscripcion-retorno': {
     label: 'Perón · 1974',

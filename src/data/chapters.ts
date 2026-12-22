@@ -417,7 +417,7 @@ export const CHAPTERS: Chapter[] = [
     id: 'gestacion',
     catalogCode: 'ACTO 01',
     eraLabel: 'La Gestación',
-    years: '1930 — 1945',
+    years: '1880 — 1945',
     displayYear: '1945',
     title: 'Cuando laburar no te garantizaba nada',
     hook: 'Antes de 1945 no había aguinaldo, vacaciones pagas ni descanso asegurado. Hasta que las fábricas del conurbano salieron a la calle.',
@@ -452,6 +452,18 @@ export const CHAPTERS: Chapter[] = [
       },
     ],
     milestones: [
+      {
+        year: '1880–1930',
+        title: 'El mito de la «Argentina potencia» y la crisis del 29',
+        detail: 'Suele decirse que Argentina era potencia mundial en 1900 hasta que llegó Perón. Como muestran Pablo Gerchunoff y Lucas Llach («El ciclo de la ilusión y el desencanto»), el modelo agroexportador ubicó al país entre los de mayor PBI per cápita hacia 1910 por abundancia de tierras y baja población, pero con escasa industria, fuerte dependencia externa y sin derechos laborales modernos. Ese esquema ya había colapsado con la Gran Depresión de 1929–1930 —quince años antes de Perón—, abriendo paso al golpe de 1930 y la Década Infame.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Plaza de Mayo a comienzos del siglo XX',
+          caption: '1880–1930 · Auge agroexportador, crisis de 1929 y golpe de 1930',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Modelo agroexportador', 'Crisis mundial de 1929', 'Golpe de 1930 y Década Infame'],
+      },
       {
         year: '1935–1942',
         title: 'FORJA y el pensamiento nacional',
@@ -663,6 +675,18 @@ export const CHAPTERS: Chapter[] = [
           'IAME (Córdoba)',
           'Ferrocarriles Argentinos',
         ],
+      },
+      {
+        year: '1952–1955',
+        title: 'Plan de Emergencia de 1952, productividad y tensiones',
+        detail: 'Ante dos sequías históricas y el agotamiento de reservas de posguerra, Perón no recurrió al gasto infinito: en febrero de 1952 lanzó el Plan de Emergencia Económica (Alfredo Gómez Morales), congeló precios y salarios, convocó al Congreso de la Productividad (1955) y fijó la consigna «cada argentino debe producir por lo menos lo que consume». Al mismo tiempo, las tensiones por el control de prensa («La Prensa»), el adoctrinamiento escolar y el conflicto con la Iglesia escalaron antes del golpe.',
+        photo: {
+          src: withBase('/images/juan-peron.jpg'),
+          alt: 'Retrato de Juan Domingo Perón',
+          caption: '1952–1955 · Estabilización económica, productividad y tensiones políticas',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Plan de Emergencia (1952)', 'Congreso de la Productividad (1955)', 'Tensiones con prensa e Iglesia'],
       },
       {
         year: 'JUN–SEP 1955',
@@ -1067,11 +1091,11 @@ export const CHAPTERS: Chapter[] = [
   {
     id: 'nota-transicion',
     catalogCode: 'ACTO 05',
-    eraLabel: 'El Giro de los 90',
-    years: '1983 — 2002',
-    displayYear: '1983—02',
-    title: '¿Cómo el mismo partido hizo lo opuesto?',
-    hook: 'De la resistencia sindical en los 80 a las privatizaciones de los 90 y el estallido de 2001: la contradicción que todavía se discute.',
+    eraLabel: 'Dictadura y Giro de los 90',
+    years: '1976 — 2002',
+    displayYear: '1976—02',
+    title: 'De la deuda de la dictadura al giro de los 90',
+    hook: 'La dictadura de 1976 multiplicó casi por seis la deuda externa y desmanteló la industria; luego, el propio PJ aplicó la Convertibilidad y privatizaciones que estallaron en 2001.',
     accentHex: '#94a3b8',
     heroImage: {
       src: withBase('/images/plaza-de-mayo.jpg'),
@@ -1095,9 +1119,19 @@ export const CHAPTERS: Chapter[] = [
         speed: 38,
       },
     ],
-    editorialNote:
-      'Criterio del autor: este documental omite un capítulo dedicado a Carlos Menem (1989–1999) por considerar que sus reformas de mercado no forman parte de la doctrina justicialista. Se deja registro del debate académico para preservar la continuidad hasta 2003.',
     milestones: [
+      {
+        year: '1976–1983',
+        title: 'Dictadura, Martínez de Hoz y el salto de la deuda',
+        detail: 'Bajo el terrorismo de Estado, el ministro José Alfredo Martínez de Hoz aplicó la reforma financiera de 1977 («bicicleta financiera») y una apertura importadora que desindustrializó el país. Como documentan Eduardo Basualdo y Mario Rapoport, la deuda externa saltó de ~US$ 7.800 millones en 1976 a más de US$ 45.000 millones en 1983, agravada por la estatización de la deuda privada en 1982.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Plaza de Mayo durante la última dictadura militar',
+          caption: '1976–1983 · Valorización financiera, desindustrialización y deuda externa',
+          credit: 'AGN · Wikimedia Commons',
+        },
+        founded: ['Terrorismo de Estado', 'Deuda: US$ 7.800M → 45.000M', 'Estatización deuda privada (1982)'],
+      },
       {
         year: '1982–1989',
         title: 'CGT y lucha sindical en los 80',
@@ -1123,16 +1157,28 @@ export const CHAPTERS: Chapter[] = [
         founded: ['Elecciones internas directas', 'Renovación institucional del PJ'],
       },
       {
-        year: '1989–2001',
-        title: 'El giro de los 90 y el estallido de 2001',
-        detail: 'La gran pregunta que hace cualquiera que critica al peronismo: en los 90 el PJ privatizó las mismas empresas que había creado en los 40. Este archivo no lo esconde: deja abiertas las tres lecturas sobre esa ruptura que desembocó en 2001.',
+        year: '1989–1995',
+        title: 'Carlos Menem, Convertibilidad y privatizaciones',
+        detail: 'Tras las hiperinflaciones de 1989–1990, Carlos Menem (electo por el PJ) y Domingo Cavallo sancionaron la Ley de Convertibilidad (1991, 1 peso = 1 dólar) y privatizaron ENTel, YPF, Aerolíneas y el sistema previsional (AFJP). La inflación cayó de golpe, pero la desindustrialización y el «Efecto Tequila» llevaron el desempleo al 18,4% en mayo de 1995.',
         photo: {
           src: withBase('/images/plaza-de-mayo.jpg'),
-          alt: 'Vista histórica de Plaza de Mayo y Casa Rosada',
-          caption: 'Plaza de Mayo · Transición hacia el siglo XXI',
+          alt: 'Plaza de Mayo durante los años noventa',
+          caption: '1989–1995 · Convertibilidad, privatizaciones y desempleo récord',
           credit: 'Wikimedia Commons',
         },
-        founded: ['Ruptura con el primer peronismo', 'Debate historiográfico abierto'],
+        founded: ['Convertibilidad (1991)', 'Privatizaciones (YPF, ENTel, AFJP)', 'Desempleo 18,4% (may. 1995)'],
+      },
+      {
+        year: '1998–2001',
+        title: 'Recesión, «corralito» y estallido de diciembre de 2001',
+        detail: 'Atrapada en un tipo de cambio fijo tras las crisis de Rusia y Brasil, la economía entró en recesión crónica y endeudamiento creciente entre el final de Menem y el gobierno de Fernando de la Rúa, desembocando en el «corralito» y el estallido social del 19 y 20 de diciembre de 2001.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Plaza de Mayo en la crisis de 2001',
+          caption: '1998–2001 · Agotamiento de la Convertibilidad y estallido de 2001',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Recesión crónica (1998–2001)', 'Corralito bancario', 'Estallido de diciembre de 2001'],
       },
     ],
     primaryQuote: {
@@ -1179,12 +1225,12 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         id: 'izquierda',
-        label: 'Ciclo neoliberal',
-        attribution: 'Sociología crítica y movimientos territoriales',
-        summary: 'Analiza la década como desarticulación del Estado de Bienestar cuya resistencia confluyó en 2001.',
+        label: 'Valorización financiera (1976–2001)',
+        attribution: 'Eduardo Basualdo y Mario Rapoport',
+        summary: 'Analiza el ciclo completo desde Martínez de Hoz hasta 2001 como un patrón de valorización financiera, endeudamiento y desindustrialización que quebró el tejido laboral.',
         points: [
-          'Emergencia de organizaciones territoriales fuera de los sindicatos clásicos.',
-          'Cuestionamiento al endeudamiento y la precarización acumulada.',
+          'La estatización de la deuda privada en 1982 y las privatizaciones de los 90 transfirieron recursos públicos al capital concentrado.',
+          'Emergencia de movimientos territoriales y piqueteros fuera de los sindicatos clásicos.',
         ],
       },
     ],
@@ -1290,8 +1336,8 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         year: '2011–2015',
-        title: 'Tensiones económicas y balance en disputa',
-        detail: 'Pero el ciclo también dejó deudas reales que explican muchas críticas de hoy: inflación persistente, cepo cambiario, déficit energético e intervención del INDEC. Entender esa tensión completa es clave para no comprar ningún relato cerrado.',
+        title: 'Tensiones económicas, corrupción y balance en disputa',
+        detail: 'Pero el ciclo también dejó deudas reales que explican muchas críticas de hoy: inflación persistente, cepo cambiario, déficit energético, intervención del INDEC y causas de corrupción en obra pública (como Vialidad), donde chocan el reclamo de rendición de cuentas y las denuncias de «lawfare». Entender esa tensión completa es clave para no comprar ningún relato cerrado.',
         photo: {
           src: withBase('/images/plaza-de-mayo.jpg'),
           alt: 'Vista histórica de Plaza de Mayo y Casa Rosada',
@@ -1301,7 +1347,7 @@ export const CHAPTERS: Chapter[] = [
         founded: [
           'Inflación y cepo cambiario',
           'Litigio con fondos buitre',
-          'Debate historiográfico abierto',
+          'Causas de corrupción y debate judicial',
         ],
       },
     ],
@@ -1346,6 +1392,7 @@ export const CHAPTERS: Chapter[] = [
         points: [
           'Inflación persistente, cepo cambiario, estancamiento del empleo privado y déficit energético.',
           'Intervención del INDEC y deterioro de infraestructura ferroviaria y de transporte.',
+          'Causas de corrupción en obra pública (como Vialidad) frente a la defensa oficialista que denuncia persecución judicial («lawfare»).',
           'Hiperpresidencialismo, discrecionalidad fiscal y tensiones con la división de poderes.',
         ],
       },
