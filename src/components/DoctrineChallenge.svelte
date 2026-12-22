@@ -186,7 +186,7 @@
             </button>
 
             <ShareActions
-              text={`Saqué ${score}/${HISTORY_QUIZ.length} en el desafío histórico: ¿cuánto es dato y cuánto es meme?`}
+              text={`Saqué ${score}/${HISTORY_QUIZ.length} en el desafío histórico sobre el peronismo (¿cuánto es dato y cuánto es meme?). Probá vos:`}
               hash="#interactivo"
               label="Desafiá a tus amigos:"
             />

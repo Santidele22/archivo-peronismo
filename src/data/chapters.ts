@@ -64,6 +64,7 @@ export interface Chapter {
   heroImage: HeroImage;
   portraits: PortraitCard[];
   editorialNote?: string;
+  doctrinalTakeaway?: string;
   milestones: Milestone[];
   primaryQuote: KeyQuote;
   keyQuotes?: KeyQuote[];
@@ -422,6 +423,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'Cuando laburar no te garantizaba nada',
     hook: 'Antes de 1945 no había aguinaldo, vacaciones pagas ni descanso asegurado. Hasta que las fábricas del conurbano salieron a la calle.',
     accentHex: '#f0b94a',
+    doctrinalTakeaway:
+      'El peronismo no nació de un capricho ideológico ni vino a «arruinar» una potencia: nació porque el modelo agroexportador colapsó en 1929 y dejó a millones de laburantes sin derechos. El 17 de octubre fue el ingreso definitivo del pueblo trabajador a la historia política argentina.',
     heroImage: {
       src: withBase('/images/octubre-1945.jpg'),
       alt: 'Trabajadores en la fuente de Plaza de Mayo el 17 de octubre de 1945',
@@ -581,6 +584,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'Lo que hoy das por sentado se construyó acá',
     hook: 'Hospitales públicos, voto femenino, universidad gratuita y la UTN. Diez años que cambiaron la vida cotidiana hasta el golpe de 1955.',
     accentHex: '#5cc0ff',
+    doctrinalTakeaway:
+      'Cuando te digan «populismo», mirá el dato duro: entre 1946 y 1955 la participación de los trabajadores llegó al 50% del ingreso, se creó la universidad gratuita y se duplicaron las camas hospitalarias. Ni siquiera las tensiones de 1952 borran que fue la mayor ola de ascenso social del país.',
     heroImage: {
       src: withBase('/images/eva-y-juan.jpg'),
       alt: 'Eva Perón y Juan Domingo Perón saludando',
@@ -787,6 +792,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'Prohibido por decreto, unido desde abajo',
     hook: 'Dieciocho años sin poder votar al peronismo ni nombrar a Perón o a Evita. Ni el secuestro de su cuerpo ni los fusilamientos lograron quebrar la unidad de la Resistencia.',
     accentHex: '#d97757',
+    doctrinalTakeaway:
+      'Si el peronismo hubiera sido solo propaganda o clientelismo, habría desaparecido en 1955. Lo proscribieron 18 años, fusilaron militantes y secuestraron el cuerpo de Evita, y aun así sobrevivió porque vivía en la memoria material de cada fábrica y cada barrio.',
     heroImage: {
       src: withBase('/images/plaza-de-mayo.jpg'),
       alt: 'Plaza de Mayo durante los años de proscripción',
@@ -936,6 +943,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'El regreso del exilio y la fractura más oscura',
     hook: 'Cuando cayó la proscripción en 1973, la unidad forjada en la Resistencia estalló por dentro: Ezeiza, el giro autoritario, la Triple A y la antesala del golpe de 1976.',
     accentHex: '#e07a5f',
+    doctrinalTakeaway:
+      'La doctrina no exige esconder los capítulos oscuros: Ezeiza y la Triple A muestran el costo trágico de la fractura interna y del aparato paraestatal cuando faltó conducción. Hacerse cargo de esa herida es lo que nos permite defender la democracia y el Pacto Social sin hipocresía.',
     heroImage: {
       src: withBase('/images/peron-1973.png'),
       alt: 'Asunción presidencial de Juan Domingo Perón en 1973',
@@ -1097,6 +1106,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'De la deuda de la dictadura al giro de los 90',
     hook: 'La dictadura de 1976 multiplicó casi por seis la deuda externa y desmanteló la industria; luego, el propio PJ aplicó la Convertibilidad y privatizaciones que estallaron en 2001.',
     accentHex: '#94a3b8',
+    doctrinalTakeaway:
+      'La deuda externa que condicionó décadas no la inventó el peronismo: la multiplicó la dictadura de 1976 para disciplinar a la clase obrera. Y los años 90 dejan una lección doctrinaria clara: usar el sello del PJ para privatizar y desindustrializar es traicionar las tres banderas.',
     heroImage: {
       src: withBase('/images/plaza-de-mayo.jpg'),
       alt: 'Vista histórica de Plaza de Mayo y Casa Rosada',
@@ -1244,6 +1255,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'Néstor, Cristina y la pelea por el siglo XXI',
     hook: 'Del país quebrado de 2001 a satélites propios, universidades nuevas y paritarias — sin esconder la inflación, el cepo y el debate que divide aguas hoy.',
     accentHex: '#5cc0ff',
+    doctrinalTakeaway:
+      'Después del estallido de 2001, el ciclo 2003–2015 probó que la doctrina sigue funcionando en el siglo XXI: desendeudamiento con el FMI, paritarias, AUH, moratoria previsional, CONICET y ARSAT. Reconocer sus límites del tramo final no anula que volvió a poner al Estado del lado del trabajo.',
     heroImage: {
       src: withBase('/images/plaza-de-mayo.jpg'),
       alt: 'Plaza de Mayo y Casa Rosada en el ciclo 2003-2015',
@@ -1418,6 +1431,8 @@ export const CHAPTERS: Chapter[] = [
     title: 'La década que viviste vos',
     hook: 'De Cambiemos y la vuelta al FMI a la pandemia, la inflación de tres dígitos y el giro libertario: la historia reciente sin filtros ni excusas.',
     accentHex: '#a78bfa',
+    doctrinalTakeaway:
+      'No se puede peronizar el futuro escondiendo la inflación y los errores de 2019–2023, ni fingiendo que la deuda de 2018 o el ajuste actual son la salida. El desafío de hoy es volver a representar al laburante real —formal, informal y de plataformas— con estabilidad, producción y justicia social.',
     heroImage: {
       src: withBase('/images/plaza-de-mayo.jpg'),
       alt: 'Plaza de Mayo en la historia reciente argentina',

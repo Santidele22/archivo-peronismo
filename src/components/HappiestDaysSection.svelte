@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ShareActions from './ShareActions.svelte';
+
   interface TenseArgument {
     title: string;
     detail: string;
@@ -15,6 +17,7 @@
     thesis: string;
     arguments: TenseArgument[];
     counterpoint: string;
+    doctrinalReply: string;
   }
 
   const stages: TenseStage[] = [
@@ -49,6 +52,8 @@
       ],
       counterpoint:
         'Historiadores económicos y críticos liberales señalan que la expansión del consumo chocó con crisis de balanza de pagos en 1950–1952, y que el ciclo 2011–2015 acumuló inflación persistente, cepo cambiario y estancamiento del empleo privado.',
+      doctrinalReply:
+        'La evidencia histórica es contundente: las crisis de balanza de pagos o la inflación de ciertos tramos se discuten con economía, pero ningún otro proyecto político generó una transferencia de ingresos y derechos de esa escala hacia las mayorías trabajadoras.',
     },
     {
       id: 'son',
@@ -81,6 +86,8 @@
       ],
       counterpoint:
         'Sectores críticos advierten que más del 40% de los trabajadores actuales se desempeña en la informalidad o bajo regímenes precarios, quedando al margen de gran parte de las protecciones laborales clásicas.',
+      doctrinalReply:
+        'Que el 40% hoy labure en la informalidad no invalida el piso de derechos: demuestra que el mercado por sí solo no formaliza ni incluye, y que la bandera actual es extender esa cobertura a toda la clase trabajadora.',
     },
     {
       id: 'seran',
@@ -113,6 +120,8 @@
       ],
       counterpoint:
         'Analistas políticos señalan que sin renovación dirigencial, reglas claras ni estabilidad macroeconómica sostenida, el «serán» corre el riesgo de reducirse a pura nostalgia.',
+      doctrinalReply:
+        'El futuro no se hereda, se milita: actualizar la doctrina con orden macroeconómico, industrialización y nuevos derechos laborales es la única forma de volver a enamorar a las mayorías sin resignar las tres banderas.',
     },
   ];
 
@@ -178,11 +187,22 @@
         </div>
 
         <div class="hs-counterpoint">
-          <strong>La otra campana · Objeción histórica y actual:</strong>
+          <strong>La crítica habitual · Objeción histórica y actual:</strong>
           {activeStage.counterpoint}
+        </div>
+
+        <div class="hs-doctrinal-close">
+          <strong>Respuesta doctrinaria:</strong>
+          {activeStage.doctrinalReply}
         </div>
       </div>
     {/if}
+
+    <ShareActions
+      text="«Los días más felices fueron, son y serán peronistas»: datos del pasado, derechos vigentes hoy y el desafío que viene:"
+      hash="#dias-mas-felices"
+      label="Compartir este argumento:"
+    />
   </div>
 </section>
 
@@ -394,6 +414,21 @@
 
   .hs-counterpoint strong {
     color: #f7f3eb;
+  }
+
+  .hs-doctrinal-close {
+    margin-top: 0.85rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    background: rgba(92, 192, 255, 0.08);
+    border-left: 3px solid #5cc0ff;
+    font-size: 0.9rem;
+    color: #f7f3eb;
+    line-height: 1.52;
+  }
+
+  .hs-doctrinal-close strong {
+    color: #5cc0ff;
   }
 
   @media (max-width: 900px) {

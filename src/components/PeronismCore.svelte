@@ -116,7 +116,7 @@
       </div>
 
       <ShareActions
-        text="Qué es el peronismo, sus 3 banderas y qué modelo de país disputa (con datos):"
+        text="¿Qué es el peronismo, cuáles son sus 3 banderas y qué dos modelos de país están en disputa? Resumen con datos:"
         hash="#que-es-el-peronismo"
         label="Compartir este resumen:"
       />

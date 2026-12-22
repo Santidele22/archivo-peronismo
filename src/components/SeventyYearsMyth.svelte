@@ -85,6 +85,21 @@
       </p>
     </div>
 
+    <div class="myth-score-strip reveal-block" aria-label="Resumen de años de gobierno 1946–2026">
+      <div class="mss-item mss-nonperonist">
+        <strong>~39 años (49%)</strong>
+        <span>Dictaduras y gobiernos no peronistas</span>
+      </div>
+      <div class="mss-item mss-neoliberal">
+        <strong>10 años (13%)</strong>
+        <span>Neoliberalismo bajo el sello del PJ (los 90)</span>
+      </div>
+      <div class="mss-item mss-peronist">
+        <strong>~30 años (38%)</strong>
+        <span>Peronismo clásico y siglo XXI</span>
+      </div>
+    </div>
+
     <div class="seventy-bar-wrap reveal-block">
       <div class="seventy-bar" role="group" aria-label="Proporción de gobiernos entre 1946 y 2026">
         {#each slices as s}
@@ -138,14 +153,14 @@
     {/if}
 
     <p class="seventy-balance">
-      <strong>Las dos lecturas del latiguillo:</strong> Quienes hablan de «70 años» suelen sumar el
-      peso continuo del sindicalismo, los gobernadores del PJ y las presidencias de los 90.
-      Historiadores como Pigna responden que meter en la misma bolsa a dictaduras, gobiernos
-      estatistas y privatizaciones de mercado impide entender qué causó cada crisis.
+      <strong>Qué esconde el latiguillo:</strong> Decir «70 años de peronismo» sirve para meter en
+      la misma bolsa a tres dictaduras militares, gobiernos radicales, el neoliberalismo de los 90,
+      Macri y Milei —y así borrar de la cuenta quién endeudó y desindustrializó el país. Discutir
+      en serio empieza por no falsificar el calendario.
     </p>
 
     <ShareActions
-      text="Chequeo cronológico: ¿de verdad fueron 70 años de peronismo? Mirá el desglose 1946–2026:"
+      text="¿70 años de peronismo? Mirá la cuenta real 1946–2026 con datos y fuentes (casi la mitad fueron dictaduras o gobiernos no peronistas):"
       hash="#mito-70-anos"
       label="Compartir este gráfico:"
     />
@@ -188,6 +203,60 @@
     color: #c2cbd8;
     margin: 0;
     line-height: 1.55;
+  }
+
+  .myth-score-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .mss-item {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: rgba(13, 18, 28, 0.92);
+    border: 1px solid rgba(247, 243, 235, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .mss-item strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .mss-item span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #c2cbd8;
+    line-height: 1.35;
+  }
+
+  .mss-nonperonist {
+    border-left: 3px solid #f0b94a;
+  }
+
+  .mss-nonperonist strong {
+    color: #f0b94a;
+  }
+
+  .mss-neoliberal {
+    border-left: 3px solid #94a3b8;
+  }
+
+  .mss-neoliberal strong {
+    color: #94a3b8;
+  }
+
+  .mss-peronist {
+    border-left: 3px solid #5cc0ff;
+  }
+
+  .mss-peronist strong {
+    color: #5cc0ff;
   }
 
   .seventy-bar-wrap {
@@ -350,6 +419,10 @@
   @media (max-width: 640px) {
     .seventy-section {
       padding: 3.2rem 0;
+    }
+
+    .myth-score-strip {
+      grid-template-columns: 1fr;
     }
 
     .bar-caption {

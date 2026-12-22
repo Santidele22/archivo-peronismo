@@ -6,6 +6,7 @@
     title: string;
     before: string;
     after: string;
+    todayAtStake: string;
     drawerChapterId?: string;
   }
 
@@ -15,24 +16,32 @@
       title: 'Voto Femenino',
       before: 'Padrón nacional exclusivamente masculino.',
       after: 'Sufragio universal pleno desde 1951 e ingreso de mujeres al Congreso.',
+      todayAtStake:
+        'La igualdad política y de derechos sigue en disputa cada vez que se recortan políticas públicas de cuidado y participación.',
     },
     {
       year: '1949 · Decreto 29.337',
       title: 'Educación Superior',
       before: 'Universidad arancelada y acceso restringido.',
       after: 'Gratuidad universitaria y creación de la Universidad Obrera (hoy UTN).',
+      todayAtStake:
+        'El desfinanciamiento universitario y el debate por el arancelamiento vuelven a poner en juego el ascenso social de la primera generación universitaria.',
     },
     {
       year: '1946–1954 · Ramón Carrillo',
       title: 'Salud Pública',
       before: 'Red sanitaria fragmentada sin ministerio propio.',
       after: 'Primer Ministerio de Salud Pública y duplicación de camas hospitalarias.',
+      todayAtStake:
+        'El ajuste al sistema público y a los medicamentos empuja a que la salud vuelva a depender de lo que puedas pagar.',
     },
     {
       year: '1946–1955 · Reparto del Ingreso',
       title: 'El «Fifty-Fifty» Salarial',
       before: 'Salarios rezagados, sin convenios colectivos ni aguinaldo garantizado.',
       after: 'La participación de los trabajadores en el ingreso nacional rondó el 50% (con tensiones inflacionarias hacia 1950–1952).',
+      todayAtStake:
+        'Cada reforma flexibilizadora vuelve a presentar el salario, el aguinaldo y la indemnización como un «costo» a recortar.',
       drawerChapterId: 'primer-peronismo',
     },
     {
@@ -40,6 +49,8 @@
       title: 'Ciclo Siglo XXI',
       before: 'Colapso de 2001 y desempleo récord.',
       after: 'ARSAT-1 y 2, AUH, paritarias y universidades — con balance económico en disputa.',
+      todayAtStake:
+        'El recorte a CONICET, universidades y empresas tecnológicas públicas vuelve a plantear la misma disyuntiva: soberanía científica o reprimarización.',
       drawerChapterId: 'ciclo-2003-2015',
     },
   ];
@@ -58,8 +69,8 @@
       <h2>Qué cambió en tu vida cotidiana</h2>
       <p class="impact-lead">
         Si hoy laburás en negro, sos monotributista o repartís en apps, capaz sentís que estos
-        derechos quedaron lejos. Hoy más del 40% de los laburantes está afuera de esa cobertura:
-        entender de dónde salieron sirve para discutir cómo ampliarlos hoy.
+        derechos quedaron lejos. No es prueba de que sobren: es prueba de que hay que defenderlos y
+        ampliarlos al 40% que hoy quedó afuera.
       </p>
     </div>
 
@@ -78,6 +89,10 @@
               <span class="ic-tag">Después</span>
               <p>{item.after}</p>
             </div>
+            <div class="ic-row today">
+              <span class="ic-tag">Hoy en juego</span>
+              <p>{item.todayAtStake}</p>
+            </div>
           </div>
 
           {#if item.drawerChapterId}
@@ -94,7 +109,7 @@
     </div>
 
     <ShareActions
-      text="Mirá qué cambió en la vida cotidiana argentina (antes y después con fuentes):"
+      text="¿Que el aguinaldo, la universidad gratuita y la salud pública cayeron del cielo? Mirá el antes, el después y lo que hoy está en juego:"
       hash="#impacto-hoy"
       label="Pasalo al grupo:"
     />
@@ -189,6 +204,11 @@
     border-left: 2px solid #5cc0ff;
   }
 
+  .ic-row.today {
+    background: rgba(240, 185, 74, 0.08);
+    border-left: 2px solid #f0b94a;
+  }
+
   .ic-tag {
     display: block;
     font-family: var(--font-mono);
@@ -201,6 +221,10 @@
 
   .ic-row.after .ic-tag {
     color: #5cc0ff;
+  }
+
+  .ic-row.today .ic-tag {
+    color: #f0b94a;
   }
 
   .ic-row p {

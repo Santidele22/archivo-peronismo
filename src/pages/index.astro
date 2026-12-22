@@ -98,7 +98,7 @@ const navChapters = CHAPTERS.map((c) => ({
           <div class="hero-copy">
             <div class="catalog-pill">
               <span class="catalog-dot" aria-hidden="true"></span>
-              <span>Documental Interactivo · Para leer sin prejuicios</span>
+              <span>Archivo Doctrinario · Con datos, fuentes y postura</span>
             </div>
 
             <h1>
@@ -107,9 +107,9 @@ const navChapters = CHAPTERS.map((c) => ({
             </h1>
 
             <p class="hero-hook">
-              Un recorrido abierto por siete etapas clave de la Argentina moderna: fuentes oficiales,
-              voces originales de archivo y miradas contrastadas para sacar tus propias
-              conclusiones.
+              Ochenta años de disputa entre un país para pocos y un país con trabajo, industria y
+              movilidad social. Fuentes oficiales, discursos originales y todas las críticas sobre
+              la mesa para discutir en serio.
             </p>
 
             <div class="hero-actions">
@@ -272,8 +272,15 @@ const navChapters = CHAPTERS.map((c) => ({
 
                     {counterpoint && (
                       <div class="inline-counterpoint">
-                        <span class="icp-label">La otra campana · {counterpoint.label}</span>
+                        <span class="icp-label">La crítica habitual · {counterpoint.label}</span>
                         <p>{counterpoint.summary}</p>
+                      </div>
+                    )}
+
+                    {chapter.doctrinalTakeaway && (
+                      <div class="inline-takeaway">
+                        <span class="itk-label">Lectura doctrinaria · Qué muestra el archivo</span>
+                        <p>{chapter.doctrinalTakeaway}</p>
                       </div>
                     )}
 
@@ -318,9 +325,9 @@ const navChapters = CHAPTERS.map((c) => ({
             <span class="portal-eyebrow">Sección Aparte · Las Ideas en 5 Minutos</span>
             <h2>Ideas, Videos y Debate</h2>
             <p>
-              Sin vueltas ni bajada de línea: mirá los videos originales de Perón, Evita, Néstor,
-              Cristina y Felipe Pigna acá mismo, entendé los conceptos clave y compará las
-              críticas que siguen abiertas.
+              Con postura, con archivo y sin esconder las críticas: mirá los discursos originales de
+              Perón, Evita, Néstor, Cristina y Felipe Pigna acá mismo, entendé la doctrina en
+              profundidad y compará los debates que siguen abiertos.
             </p>
           </div>
           <a href={withBase('/filosofia')} class="btn-primary">
@@ -355,9 +362,10 @@ const navChapters = CHAPTERS.map((c) => ({
           Juan Domingo Perón · Plaza de Mayo, 17 de octubre de 1945 (Archivo RTA / AGN)
         </span>
         <p class="epilogue-note">
-          No hace falta coincidir en todo para reconocer de dónde venimos. Los derechos que hoy usás
-          los peleó gente común como vos. La historia no está cerrada: la próxima escena la escribe
-          tu generación.
+          Los derechos que hoy usás no los regaló el mercado ni cayeron del cielo: los conquistó el
+          pueblo organizado. La tarea de nuestra generación no es vivir de la nostalgia, sino
+          defender ese piso y ampliarlo a quienes hoy laburan afuera. La historia no está cerrada:
+          la próxima escena se milita y se construye hoy.
         </p>
         <div class="epilogue-actions">
           <a href="#interactivo" class="btn-primary">
@@ -377,9 +385,9 @@ const navChapters = CHAPTERS.map((c) => ({
         <div>
           <h3>Archivo Documental (1880–Presente)</h3>
           <p>
-            Recorrido documental abierto, construido con archivos públicos de AGN, Archivo RTA,
-            Casa Rosada, INDEC y BCN, con miradas históricas contrastadas para que saques tus
-            propias conclusiones.
+            Archivo doctrinario e histórico construido con fuentes públicas de AGN, Archivo RTA,
+            Casa Rosada, INDEC y BCN. Con postura clara, datos verificables y críticas contrastadas
+            para dar el debate con argumentos.
           </p>
         </div>
 
