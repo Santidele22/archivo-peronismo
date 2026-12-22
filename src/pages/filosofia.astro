@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { withBase } from '../utils/paths';
 import ArchivalCanvas from '../components/ArchivalCanvas.svelte';
+import AmbientAudioControl from '../components/AmbientAudioControl.svelte';
 import PhilosophyDeepDive from '../components/PhilosophyDeepDive.svelte';
 import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
 ---
@@ -24,6 +25,8 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
         <a href="#debate-actual">Debate hoy</a>
         <a href="#interactivo">Tarjetas y Quiz</a>
       </nav>
+
+      <AmbientAudioControl client:load initialEra="filosofia" compact={true} />
     </div>
   </header>
 

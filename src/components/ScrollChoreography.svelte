@@ -101,6 +101,8 @@
       const pips = Array.from(stage.querySelectorAll<HTMLElement>('.sp-pip'));
       if (!photos.length || !beats.length) return;
 
+      let lastPhotoIndex = 0;
+
       const activateBeat = (beatIndex: number, photoIndex: number) => {
         beats.forEach((b, i) => b.classList.toggle('is-focused', i === beatIndex));
         const clamped = Math.min(Math.max(photoIndex, 0), photos.length - 1);
@@ -109,6 +111,10 @@
           countEl.textContent = `0${clamped + 1} / 0${photos.length}`;
         }
         pips.forEach((pip, i) => pip.classList.toggle('is-active', i === clamped));
+        if (clamped !== lastPhotoIndex) {
+          lastPhotoIndex = clamped;
+          window.dispatchEvent(new CustomEvent('archival-beat-change'));
+        }
       };
 
       beats.forEach((beat, beatIdx) => {

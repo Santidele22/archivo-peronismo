@@ -21,6 +21,7 @@
       ...playingVideos,
       [id]: true,
     };
+    window.dispatchEvent(new CustomEvent('archival-audio-pause'));
   }
 
   const speakerFilters = [

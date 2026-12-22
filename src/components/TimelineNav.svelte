@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { withBase } from '../utils/paths';
+  import AmbientAudioControl from './AmbientAudioControl.svelte';
 
   interface ChapterNavItem {
     id: string;
@@ -27,6 +28,8 @@
   }
 
   onMount(() => {
+    let lastDispatchedEra = '';
+
     const updateScroll = () => {
       const doc = document.documentElement;
       const maxScroll = doc.scrollHeight - window.innerHeight;
@@ -42,6 +45,14 @@
         }
       });
       activeId = current;
+
+      const firstSection = sections[0];
+      const inHero = firstSection ? firstSection.getBoundingClientRect().top > window.innerHeight * 0.55 : true;
+      const audioEra = inHero ? 'hero' : current;
+      if (audioEra && audioEra !== lastDispatchedEra) {
+        lastDispatchedEra = audioEra;
+        window.dispatchEvent(new CustomEvent('archival-era-change', { detail: { eraId: audioEra } }));
+      }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -94,6 +105,8 @@
     </nav>
 
     <div class="nav-actions">
+      <AmbientAudioControl initialEra="hero" />
+
       <button type="button" class="archive-btn" onclick={openArchiveModal}>
         Fuentes Oficiales
       </button>
