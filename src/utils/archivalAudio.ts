@@ -48,9 +48,9 @@ export const ERA_PROFILES: Record<EraAudioId, EraProfile> = {
     trackPath: '/audio/nestor-2004.mp3',
   },
   'pendulo-actual': {
-    label: 'Cristina · 2018',
-    credit: 'Cristina Fernández de Kirchner · Senado de la Nación, 2018 (Internet Archive)',
-    trackPath: '/audio/cristina-2018.mp3',
+    label: 'Cristina · 2015',
+    credit: 'Cristina Fernández de Kirchner · Plaza de Mayo, 9 de diciembre de 2015 (Internet Archive)',
+    trackPath: '/audio/cristina-2015.mp3',
   },
   filosofia: {
     label: 'Perón · 1974',
