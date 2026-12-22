@@ -9,6 +9,7 @@
     { id: '1955-1976', label: '1955–1976' },
     { id: '1983-2002', label: '1983–2002' },
     { id: '2003-2015', label: '2003–2015' },
+    { id: '2015-presente', label: '2015–Hoy' },
   ] as const;
 
   let selectedEra = $state<string>('all');

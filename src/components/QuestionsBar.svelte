@@ -11,7 +11,7 @@
       href: '#primer-peronismo',
     },
     {
-      q: '¿Qué me importa algo de hace 80 años?',
+      q: '¿Qué me importa 1945 si hoy laburo en negro o en apps?',
       tag: 'MITO 03',
       href: '#impacto-hoy',
     },
@@ -21,9 +21,9 @@
       href: '#nota-transicion',
     },
     {
-      q: '¿Y la inflación, el cepo y la crisis?',
+      q: '¿Y la inflación, Alberto y los últimos años?',
       tag: 'MITO 05',
-      href: '#ciclo-2003-2015',
+      href: '#pendulo-actual',
     },
   ];
 </script>

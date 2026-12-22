@@ -388,7 +388,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Entrevista filmada en Madrid por Pino Solanas y Octavio Getino donde Perón explica en 3 partes la doctrina, la conducción y el trasvasamiento.',
     thumbnail: withBase('/images/peron-1973.png'),
-    url: 'https://www.youtube.com/results?search_query=Actualizacion+politica+y+doctrinaria+Peron+1971',
+    youtubeId: 'K5qj3y9D1EM',
+    url: 'https://www.youtube.com/watch?v=K5qj3y9D1EM',
   },
   {
     id: 'peron-veinte-verdades',
@@ -396,11 +397,12 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     speakerLabel: 'Juan D. Perón',
     year: '1946–1955',
     title: 'Discursos originales de Perón sobre trabajo y doctrina',
-    repository: 'AGN Argentina (Canal Oficial)',
+    repository: 'AGN Argentina / Registro histórico',
     description:
-      'Registros fílmicos restaurados del Archivo General de la Nación con discursos en Plaza de Mayo y ante el Congreso Nacional.',
+      'Registros fílmicos de archivo con discursos de Perón en Plaza de Mayo sobre trabajo, organización y contexto político.',
     thumbnail: withBase('/images/juan-peron.jpg'),
-    url: 'https://www.youtube.com/@AGNArgentina',
+    youtubeId: 'OvqLY52ja-0',
+    url: 'https://www.youtube.com/watch?v=OvqLY52ja-0',
   },
   {
     id: 'evita-voto-femenino',
@@ -412,7 +414,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Discursos históricos de Eva Perón conservados en Archivo Prisma sobre los derechos políticos de la mujer y el rol social del Estado.',
     thumbnail: withBase('/images/eva-peron.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Archivo+Prisma+RTA+Eva+Peron+discurso',
+    youtubeId: 'i8ZvCVheBEE',
+    url: 'https://www.youtube.com/watch?v=i8ZvCVheBEE',
   },
   {
     id: 'nestor-asuncion-2003',
@@ -424,7 +427,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Exposición programática tras la crisis de 2001 sobre el rol del Estado, el trabajo, los derechos humanos y la reconstrucción nacional.',
     thumbnail: withBase('/images/nestor-kirchner.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Archivo+Prisma+RTA+asuncion+Nestor+Kirchner+2003',
+    youtubeId: 'JI5F3kR8gPc',
+    url: 'https://www.youtube.com/watch?v=JI5F3kR8gPc',
   },
   {
     id: 'nestor-onu-fmi',
@@ -436,7 +440,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Registros audiovisuales sobre la negociación de la deuda externa, la cancelación al FMI y la reapertura de paritarias.',
     thumbnail: withBase('/images/plaza-de-mayo.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Nestor+Kirchner+discurso+FMI+deuda+TV+Publica',
+    youtubeId: 'lyndoJNH-hM',
+    url: 'https://www.youtube.com/watch?v=lyndoJNH-hM',
   },
   {
     id: 'cristina-bicentenario-ypf',
@@ -448,7 +453,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Intervenciones institucionales explicando la recuperación de YPF, el sistema previsional público y las leyes de derechos civiles.',
     thumbnail: withBase('/images/cristina-kirchner.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Cristina+Fernandez+de+Kirchner+discurso+YPF+AUH+TV+Publica',
+    youtubeId: '5tm0ikrq7Uk',
+    url: 'https://www.youtube.com/watch?v=5tm0ikrq7Uk',
   },
   {
     id: 'pigna-ver-la-historia-1943-1955',
@@ -460,7 +466,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Documental completo conducido por Felipe Pigna que explica de forma clara el origen del peronismo, el 17 de Octubre, Evita y el golpe de 1955.',
     thumbnail: withBase('/images/octubre-1945.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Ver+la+historia+1943+1955+El+peronismo+Felipe+Pigna+Canal+Encuentro',
+    youtubeId: 'g4pZIU3eLos',
+    url: 'https://www.youtube.com/watch?v=g4pZIU3eLos',
   },
   {
     id: 'pigna-ver-la-historia-1955-1966',
@@ -472,7 +479,8 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     description:
       'Capítulo documental sobre la proscripción, el Decreto 4161, la Resistencia Peronista y los conflictos políticos posteriores a 1955.',
     thumbnail: withBase('/images/john-william-cooke.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Ver+la+historia+1955+1966+Resistencia+Peronista+Felipe+Pigna',
+    youtubeId: 'n64fDZyy7dU',
+    url: 'https://www.youtube.com/watch?v=n64fDZyy7dU',
   },
   {
     id: 'pigna-evita-mitos',
@@ -482,9 +490,10 @@ export const CURATED_VIDEOS: CuratedVideo[] = [
     title: 'Felipe Pigna sobre Evita, los mitos del peronismo y el debate actual',
     repository: 'El Historiador / Entrevistas',
     description:
-      'Charlas y entrevistas donde Pigna desarma el mito de los «70 años de peronismo», analiza la figura de Eva Perón y explica el bombardeo de 1955 para nuevas generaciones.',
+      'Charlas y análisis donde Pigna recorre la vida política de Eva Perón, el bombardeo de 1955 y los mitos históricos para nuevas generaciones.',
     thumbnail: withBase('/images/eva-y-juan.jpg'),
-    url: 'https://www.youtube.com/results?search_query=Felipe+Pigna+peronismo+Evita+70+anos+entrevista',
+    youtubeId: 'wzRwL-YvMuw',
+    url: 'https://www.youtube.com/watch?v=wzRwL-YvMuw',
   },
 ];
 

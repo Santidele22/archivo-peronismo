@@ -1,7 +1,21 @@
 <script lang="ts">
   import { DOCTRINE_FLASHCARDS, HISTORY_QUIZ } from '../data/philosophy';
+  import ShareActions from './ShareActions.svelte';
 
-  let activeMode = $state<'flashcards' | 'quiz'>('flashcards');
+  let {
+    initialMode = 'flashcards',
+    eyebrow = '06 · Aprendizaje Dinámico',
+    heading = 'Tarjetas Interactivas y Desafío Histórico',
+    subtitle = `Tocá cada tarjeta para ver el significado doctrinario y su contexto crítico, o poné a prueba lo que sabés con el desafío de ${HISTORY_QUIZ.length} preguntas.`,
+  }: {
+    initialMode?: 'flashcards' | 'quiz';
+    eyebrow?: string;
+    heading?: string;
+    subtitle?: string;
+  } = $props();
+
+  // svelte-ignore state_referenced_locally
+  let activeMode = $state<'flashcards' | 'quiz'>(initialMode);
   let flippedMap = $state<Record<string, boolean>>({});
 
   // Quiz state
@@ -51,12 +65,9 @@
   <div class="container">
     <header class="ch-head">
       <div>
-        <span class="ch-eyebrow">06 · Aprendizaje Dinámico</span>
-        <h2>Tarjetas Interactivas y Desafío Histórico</h2>
-        <p class="ch-sub">
-          Tocá cada tarjeta para ver el significado doctrinario y su contexto crítico, o poné a prueba
-          lo que sabés con el desafío de {HISTORY_QUIZ.length} preguntas.
-        </p>
+        <span class="ch-eyebrow">{eyebrow}</span>
+        <h2>{heading}</h2>
+        <p class="ch-sub">{subtitle}</p>
       </div>
 
       <div class="mode-switch" role="tablist" aria-label="Modo de aprendizaje">
@@ -173,6 +184,12 @@
             <button type="button" class="quiz-next-btn" onclick={restartQuiz}>
               Reiniciar desafío ↺
             </button>
+
+            <ShareActions
+              text={`Saqué ${score}/${HISTORY_QUIZ.length} en el desafío histórico: ¿cuánto es dato y cuánto es meme?`}
+              hash="#interactivo"
+              label="Desafiá a tus amigos:"
+            />
           </div>
         {/if}
       </div>

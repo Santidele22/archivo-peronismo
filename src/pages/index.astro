@@ -8,8 +8,7 @@ import ArchiveModal from '../components/ArchiveModal.svelte';
 import ChapterDrawer from '../components/ChapterDrawer.svelte';
 import QuestionsBar from '../components/QuestionsBar.svelte';
 import ImpactStrip from '../components/ImpactStrip.svelte';
-import CinemaIntro from '../components/CinemaIntro.svelte';
-import HorizontalReel from '../components/HorizontalReel.svelte';
+import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
 import FiguresGallery from '../components/FiguresGallery.svelte';
 import SeventyYearsMyth from '../components/SeventyYearsMyth.svelte';
 import HappiestDaysSection from '../components/HappiestDaysSection.svelte';
@@ -36,6 +35,13 @@ const interludes: Record<string, { timecode: string; headline: string; sub: stri
     img: withBase('/images/nestor-kirchner.jpg'),
     alt: 'Retrato de Néstor Kirchner',
   },
+  'pendulo-actual': {
+    timecode: 'ACTO VI // 2015—PRESENTE',
+    headline: 'LA DÉCADA QUE VIVISTE VOS',
+    sub: 'Pandemia, inflación de tres dígitos, deuda y un país partido en dos: no se puede hablar del futuro escondiendo los últimos diez años.',
+    img: withBase('/images/plaza-de-mayo.jpg'),
+    alt: 'Plaza de Mayo en la historia reciente argentina',
+  },
 };
 import { CHAPTERS, ARCHIVE_PORTALS, HISTORICAL_FIGURES } from '../data/chapters';
 
@@ -49,7 +55,6 @@ const navChapters = CHAPTERS.map((c) => ({
 ---
 
 <Layout>
-  <CinemaIntro client:load />
   <ArchivalCanvas client:load />
   <ScrollChoreography client:load />
   <TimelineNav client:load chapters={navChapters} />
@@ -87,9 +92,10 @@ const navChapters = CHAPTERS.map((c) => ({
             </h1>
 
             <p class="hero-hook">
-              Seguro escuchaste que fue populismo, atraso o relato. Antes de repetir lo que dicen en
-              redes, recorré 85 años de historia real: lo que peleó la gente común, lo que hoy das
-              por sentado y también las críticas que siguen abiertas.
+              Seguro escuchaste que fue populismo, atraso o relato. Y si hoy laburás en negro, en
+              apps o como monotributista, quizás sentís que esos derechos quedaron lejos. Recorré 95
+              años de historia real: lo que peleó la gente común, por qué hoy falta actualizarlo y
+              las críticas que siguen abiertas.
             </p>
 
             <div class="hero-actions">
@@ -97,7 +103,7 @@ const navChapters = CHAPTERS.map((c) => ({
                 Entrar a la historia ↓
               </a>
               <a href={withBase('/filosofia')} class="btn-secondary">
-                Filosofía y videoteca ↗
+                Ideas, videos y debate ↗
               </a>
             </div>
           </div>
@@ -127,6 +133,8 @@ const navChapters = CHAPTERS.map((c) => ({
     {CHAPTERS.map((chapter) => {
       const stagePhotos = chapter.milestones.map((m) => m.photo);
       const interlude = interludes[chapter.id];
+      const counterpoint =
+        chapter.perspectives.find((p) => p.id === 'liberal') ?? chapter.perspectives[1];
 
       return (
         <>
@@ -239,12 +247,19 @@ const navChapters = CHAPTERS.map((c) => ({
                     <blockquote>{chapter.primaryQuote.text}</blockquote>
                     <div class="beat-quote-src">{chapter.primaryQuote.source}</div>
 
+                    {counterpoint && (
+                      <div class="inline-counterpoint">
+                        <span class="icp-label">La otra campana · {counterpoint.label}</span>
+                        <p>{counterpoint.summary}</p>
+                      </div>
+                    )}
+
                     <button
                       type="button"
                       class="drawer-trigger-btn"
                       data-open-drawer={chapter.id}
                     >
-                      Ver la otra campana: críticas y fuentes +
+                      Profundizar críticas y fuentes +
                     </button>
                   </article>
                 </div>
@@ -264,23 +279,29 @@ const navChapters = CHAPTERS.map((c) => ({
 
     <HappiestDaysSection client:visible />
 
-    <HorizontalReel client:load />
+    <DoctrineChallenge
+      client:visible
+      initialMode="quiz"
+      eyebrow="Desafío Rápido · 60 Segundos"
+      heading="¿Cuánto es dato y cuánto es meme?"
+      subtitle="Poné a prueba lo que escuchás en redes con 6 preguntas con fuentes oficiales, o girá las tarjetas para ver cada frase y su crítica."
+    />
 
     <!-- Portal Banner to Separate Philosophy & Videoteca Section -->
     <section class="philosophy-portal-banner">
       <div class="container">
         <div class="portal-card reveal-block">
           <div>
-            <span class="portal-eyebrow">Sección Aparte · Pensamiento & Archivo Audiovisual</span>
-            <h2>Filosofía, Libros y Videoteca Doctrinaria</h2>
+            <span class="portal-eyebrow">Sección Aparte · Las Ideas en 5 Minutos</span>
+            <h2>Ideas, Videos y Debate</h2>
             <p>
-              Profundizá en <em>La Comunidad Organizada</em>, <em>Conducción Política</em>,
-              debates filosóficos de referentes, tarjetas interactivas, desafío histórico y videos de
-              Perón, Evita, Néstor Kirchner, Cristina Fernández y Felipe Pigna.
+              Sin vueltas ni bajada de línea: mirá los videos originales de Perón, Evita, Néstor,
+              Cristina y Felipe Pigna acá mismo, entendé los conceptos clave y compará las
+              críticas que siguen abiertas.
             </p>
           </div>
           <a href={withBase('/filosofia')} class="btn-primary">
-            Explorar Filosofía y Videos →
+            Ver Ideas y Videos →
           </a>
         </div>
       </div>
@@ -316,11 +337,11 @@ const navChapters = CHAPTERS.map((c) => ({
           tu generación.
         </p>
         <div class="epilogue-actions">
-          <a href={withBase('/filosofia#interactivo')} class="btn-primary">
-            Tarjetas y Desafío Histórico →
+          <a href="#interactivo" class="btn-primary">
+            Hacer el Desafío Histórico ↑
           </a>
           <a href={withBase('/filosofia')} class="btn-secondary">
-            Ir a Filosofía y Videoteca
+            Ir a Ideas y Videos
           </a>
         </div>
       </div>
@@ -331,11 +352,11 @@ const navChapters = CHAPTERS.map((c) => ({
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h3>Archivo Documental (1930–2015)</h3>
+          <h3>Archivo Documental (1930–Presente)</h3>
           <p>
             Recorrido documental abierto, construido con archivos públicos de AGN, Archivo RTA,
-            Casa Rosada y BCN, con miradas históricas contrastadas para que saques tus propias
-            conclusiones.
+            Casa Rosada, INDEC y BCN, con miradas históricas contrastadas para que saques tus
+            propias conclusiones.
           </p>
         </div>
 

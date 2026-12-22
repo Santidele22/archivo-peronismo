@@ -67,7 +67,7 @@
   <div class="nav-progress" style="width: {scrollProgress}%"></div>
   <div class="nav-inner">
     <a href="#top" class="brand">
-      <span class="brand-code">1930–2015</span>
+      <span class="brand-code">1930–Hoy</span>
       <span class="brand-title">Historia Viva</span>
     </a>
 
@@ -82,8 +82,11 @@
           <span class="pill-years">{ch.years}</span>
         </a>
       {/each}
+      <a href="#interactivo" class="era-pill">
+        <span class="pill-years">Desafío</span>
+      </a>
       <a href={withBase('/filosofia')} class="era-pill">
-        <span class="pill-years">Filosofía ↗</span>
+        <span class="pill-years">Ideas y Videos ↗</span>
       </a>
       <a href="#protagonistas" class="era-pill">
         <span class="pill-years">Protagonistas</span>
@@ -121,9 +124,13 @@
           <span>{ch.eraLabel}</span>
         </a>
       {/each}
+      <a href="#interactivo" class="mobile-link" onclick={() => (menuOpen = false)}>
+        <span class="ml-code">QUIZ</span>
+        <span>Desafío Histórico</span>
+      </a>
       <a href={withBase('/filosofia')} class="mobile-link" onclick={() => (menuOpen = false)}>
         <span class="ml-code">ESPECIAL</span>
-        <span>Filosofía y Videoteca ↗</span>
+        <span>Ideas y Videos ↗</span>
       </a>
       <a href="#protagonistas" class="mobile-link" onclick={() => (menuOpen = false)}>
         <span class="ml-code">ARCHIVO</span>

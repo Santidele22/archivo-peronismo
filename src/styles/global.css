@@ -600,6 +600,33 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.inline-counterpoint {
+  padding: 0.95rem 1.1rem;
+  border-radius: 10px;
+  background: rgba(224, 122, 95, 0.08);
+  border-left: 3px solid #e07a5f;
+  margin-bottom: 1.15rem;
+  max-width: 48ch;
+}
+
+.icp-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #e07a5f;
+  margin-bottom: 0.35rem;
+}
+
+.inline-counterpoint p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
 .drawer-trigger-btn {
   align-self: flex-start;
   display: inline-flex;

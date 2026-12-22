@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ShareActions from './ShareActions.svelte';
+
   interface ImpactItem {
     year: string;
     title: string;
@@ -54,6 +56,11 @@
     <div class="impact-head reveal-block">
       <span class="impact-eyebrow">Lo que hoy das por sentado · Antes y Después</span>
       <h2>Qué cambió en tu vida cotidiana</h2>
+      <p class="impact-lead">
+        Si hoy laburás en negro, sos monotributista o repartís en apps, capaz sentís que estos
+        derechos quedaron lejos. Hoy más del 40% de los laburantes está afuera de esa cobertura:
+        entender de dónde salieron sirve para discutir cómo ampliarlos hoy.
+      </p>
     </div>
 
     <div class="impact-grid">
@@ -85,6 +92,12 @@
         </article>
       {/each}
     </div>
+
+    <ShareActions
+      text="Mirá qué cambió en la vida cotidiana argentina (antes y después con fuentes):"
+      hash="#impacto-hoy"
+      label="Pasalo al grupo:"
+    />
   </div>
 </section>
 
@@ -114,6 +127,15 @@
     font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     margin: 0;
     color: #f7f3eb;
+  }
+
+  .impact-lead {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: #c2cbd8;
+    max-width: 68ch;
+    margin: 0.65rem 0 0;
+    line-height: 1.5;
   }
 
   .impact-grid {

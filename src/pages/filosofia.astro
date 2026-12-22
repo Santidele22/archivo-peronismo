@@ -7,8 +7,8 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
 ---
 
 <Layout
-  title="Filosofía, Libros y Videoteca Doctrinaria | Archivo Peronismo"
-  description="Profundización en la filosofía política de Juan Domingo Perón (La Comunidad Organizada, Conducción Política, La Hora de los Pueblos, Modelo Argentino) y videoteca con Perón, Evita, Néstor, Cristina y Felipe Pigna."
+  title="Las Ideas en 5 Minutos · Videos y Debate | Archivo Peronismo"
+  description="Sin vueltas ni bajada de línea: mirá los videos originales de Perón, Evita, Néstor, Cristina y Felipe Pigna acá mismo, entendé los conceptos clave y compará las críticas que siguen abiertas."
 >
   <ArchivalCanvas client:load />
 
@@ -38,19 +38,19 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
       <div class="container philo-hero-inner">
         <div class="catalog-pill">
           <span class="catalog-dot" aria-hidden="true"></span>
-          <span>Sección Especial · Filosofía & Videoteca</span>
+          <span>Sección Especial · Ideas, Videos y Debate</span>
         </div>
         <h1>
-          La Doctrina
-          <span>en sus Fuentes</span>
+          Las Ideas
+          <span>en 5 minutos</span>
         </h1>
         <p class="philo-hero-lead">
-          Más allá de los slogans: leé qué escribieron, mirá los registros originales de archivo y
-          contrastá las críticas que siguen abiertas.
+          Sin vueltas ni bajada de línea: mirá los videos originales acá mismo, entendé los
+          conceptos clave y compará las críticas que siguen abiertas.
         </p>
         <div class="philo-hero-actions">
-          <a href="#libros" class="btn-primary">Explorar los 4 libros ↓</a>
-          <a href="#interactivo" class="btn-secondary">Tarjetas y Desafío Histórico</a>
+          <a href="#videoteca" class="btn-primary">Ver videos acá ↓</a>
+          <a href="#libros" class="btn-secondary">Explorar los 4 libros</a>
         </div>
       </div>
     </section>
@@ -73,7 +73,7 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
         <div>
           <h3>Navegación</h3>
           <ul>
-            <li><a href={withBase('/')} style="color: #5cc0ff;">← Volver a la Línea Histórica (1930–2015)</a></li>
+            <li><a href={withBase('/')} style="color: #5cc0ff;">← Volver a la Línea Histórica (1930–Presente)</a></li>
             <li><a href={withBase('/#protagonistas')} style="color: #5cc0ff;">Galería de Protagonistas</a></li>
           </ul>
         </div>

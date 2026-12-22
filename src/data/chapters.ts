@@ -95,7 +95,7 @@ export interface HistoricalFigure {
   name: string;
   role: string;
   years: string;
-  eraId: '1930-1955' | '1955-1976' | '1983-2002' | '2003-2015';
+  eraId: '1930-1955' | '1955-1976' | '1983-2002' | '2003-2015' | '2015-presente';
   eraLabel: string;
   bio: string;
   src: string;
@@ -227,14 +227,50 @@ export const HISTORICAL_FIGURES: HistoricalFigure[] = [
   {
     id: 'cristina-kirchner',
     name: 'Cristina Fernández de Kirchner',
-    role: 'Presidenta de la Nación (2007–2015)',
+    role: 'Presidenta (2007–2015) · Vicepresidenta (2019–2023)',
     years: '1953 — Presente',
     eraId: '2003-2015',
     eraLabel: '2003–2015',
-    bio: 'Dos veces electa presidenta; encabezó la estatización previsional, la creación de la AUH, el 51% de YPF y leyes de ampliación de derechos civiles.',
+    bio: 'Dos veces electa presidenta; encabezó la estatización previsional, la AUH, el 51% de YPF y leyes de derechos civiles. Luego fue vicepresidenta (2019–2023) y siguió siendo la figura central del espacio en el debate político actual.',
     src: withBase('/images/cristina-kirchner.jpg'),
     credit: 'Casa Rosada · Wikimedia Commons',
     chapterHref: '#ciclo-2003-2015',
+  },
+  {
+    id: 'alberto-fernandez',
+    name: 'Alberto Fernández',
+    role: 'Presidente de la Nación (2019–2023)',
+    years: '1959 — Presente',
+    eraId: '2015-presente',
+    eraLabel: '2015–Hoy',
+    bio: 'Encabezó la coalición del Frente de Todos tras el ciclo 2015–2019. Su gestión atravesó la pandemia con IFE y ATP y renegoció la deuda externa, pero quedó marcada por la interna oficialista, el desgaste institucional y la escalada inflacionaria.',
+    src: withBase('/images/alberto-fernandez.jpg'),
+    credit: 'Casa Rosada · Wikimedia Commons',
+    chapterHref: '#pendulo-actual',
+  },
+  {
+    id: 'sergio-massa',
+    name: 'Sergio Massa',
+    role: 'Ministro de Economía (2022–2023) · Candidato presidencial',
+    years: '1972 — Presente',
+    eraId: '2015-presente',
+    eraLabel: '2015–Hoy',
+    bio: 'Asumió Economía en medio de la crisis cambiaria de 2022 para estabilizar las reservas sin lograr frenar la inflación de tres dígitos; fue el candidato del peronismo en el balotaje de 2023.',
+    src: withBase('/images/sergio-massa.jpg'),
+    credit: 'Ministerio de Economía · Wikimedia Commons',
+    chapterHref: '#pendulo-actual',
+  },
+  {
+    id: 'axel-kicillof',
+    name: 'Axel Kicillof',
+    role: 'Gobernador de Buenos Aires (2019–Presente)',
+    years: '1971 — Presente',
+    eraId: '2015-presente',
+    eraLabel: '2015–Hoy',
+    bio: 'Exministro de Economía y dos veces electo gobernador bonaerense; hoy concentra gestión territorial en la provincia más poblada y es una de las voces centrales en el debate sobre la renovación del peronismo.',
+    src: withBase('/images/axel-kicillof.jpg'),
+    credit: 'Wikimedia Commons',
+    chapterHref: '#pendulo-actual',
   },
 ];
 
@@ -1154,6 +1190,155 @@ export const CHAPTERS: Chapter[] = [
           'Dependencia de la renta agraria (soja) y megaminería sin cambio estructural profundo.',
           'Persistencia de la precarización laboral no registrada hacia 2015.',
           'Límites del neodesarrollismo para revertir la concentración económica.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'pendulo-actual',
+    catalogCode: 'ACTO 06',
+    eraLabel: 'El Péndulo Actual',
+    years: '2015 — Presente',
+    displayYear: '2015—26',
+    title: 'La década que viviste vos',
+    hook: 'De Cambiemos y la vuelta al FMI a la pandemia, la inflación de tres dígitos y el giro libertario: la historia reciente sin filtros ni excusas.',
+    accentHex: '#a78bfa',
+    heroImage: {
+      src: withBase('/images/plaza-de-mayo.jpg'),
+      alt: 'Plaza de Mayo en la historia reciente argentina',
+      credit: 'Wikimedia Commons',
+      objectPosition: 'center 45%',
+    },
+    portraits: [
+      {
+        src: withBase('/images/alberto-fernandez.jpg'),
+        alt: 'Retrato oficial de Alberto Fernández',
+        caption: 'Alberto Fernández · Presidencia 2019–2023',
+        credit: 'Casa Rosada · Wikimedia Commons',
+        speed: -44,
+      },
+      {
+        src: withBase('/images/sergio-massa.jpg'),
+        alt: 'Sergio Massa en acto oficial',
+        caption: 'Sergio Massa · Economía y Balotaje 2023',
+        credit: 'Ministerio de Economía · Wikimedia Commons',
+        speed: 36,
+      },
+      {
+        src: withBase('/images/axel-kicillof.jpg'),
+        alt: 'Axel Kicillof, Gobernador de Buenos Aires',
+        caption: 'Axel Kicillof · Gobernador de Buenos Aires',
+        credit: 'Wikimedia Commons',
+        speed: -34,
+      },
+    ],
+    milestones: [
+      {
+        year: '2015–2019',
+        title: 'Giro de Cambiemos y vuelta al FMI',
+        detail: 'Mauricio Macri gana el balotaje de 2015, levanta el cepo y apuesta a la apertura financiera. Tras la crisis cambiaria de 2018 vuelve al FMI con el préstamo más grande de su historia; la caída del salario real abre paso al regreso del peronismo unido en 2019.',
+        photo: {
+          src: withBase('/images/plaza-de-mayo.jpg'),
+          alt: 'Plaza de Mayo y Casa Rosada en la historia reciente',
+          caption: '2015–2019 · Alternancia política y retorno al FMI',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Balotaje 2015', 'Acuerdo con el FMI (2018)', 'Frente de Todos (2019)'],
+      },
+      {
+        year: '2019–2021',
+        title: 'Pandemia, IFE/ATP y desgaste social',
+        detail: 'A meses de asumir Alberto Fernández llega el COVID-19. El Estado despliega el IFE y el ATP para sostener ingresos y pymes, pero la cuarentena extensa, la pérdida de empleo informal y el escándalo de Olivos quiebran la confianza social.',
+        photo: {
+          src: withBase('/images/alberto-fernandez.jpg'),
+          alt: 'Retrato oficial de Alberto Fernández',
+          caption: 'Alberto Fernández · Pandemia, IFE/ATP y desgaste',
+          credit: 'Casa Rosada · Wikimedia Commons',
+        },
+        founded: ['Pandemia COVID-19', 'IFE y ATP', 'Desgaste institucional'],
+      },
+      {
+        year: '2022–2023',
+        title: 'Interna oficialista, Massa e inflación de tres dígitos',
+        detail: 'El acuerdo con el FMI de 2022 parte la coalición entre presidente y vicepresidenta. Sergio Massa asume Economía para evitar el default, pero la inflación supera el 100% anual y más del 40% del empleo queda en la informalidad: el quiebre con buena parte de la juventud.',
+        photo: {
+          src: withBase('/images/sergio-massa.jpg'),
+          alt: 'Sergio Massa en actividad oficial',
+          caption: 'Sergio Massa · Crisis inflacionaria y balotaje 2023',
+          credit: 'Ministerio de Economía · Wikimedia Commons',
+        },
+        founded: ['Inflación >100%', '+40% trabajo informal', 'Interna del Frente de Todos'],
+      },
+      {
+        year: '2023–HOY',
+        title: 'Giro libertario y el futuro abierto del peronismo',
+        detail: 'Javier Milei gana el balotaje de 2023 con fuerte apoyo joven prometiendo dolarización y ajuste del Estado. La desaceleración inflacionaria convive con caída del consumo y disputas por la universidad pública y el trabajo. Desde Buenos Aires (Axel Kicillof) y nuevas camadas, el peronismo discute si logra dar respuestas a laburantes de apps, monotributistas y pymes.',
+        photo: {
+          src: withBase('/images/axel-kicillof.jpg'),
+          alt: 'Axel Kicillof, Gobernador de Buenos Aires',
+          caption: 'Axel Kicillof · El debate por el peronismo que viene',
+          credit: 'Wikimedia Commons',
+        },
+        founded: ['Balotaje 2023', 'Debate laboral y universitario', 'Renovación pendiente'],
+      },
+    ],
+    primaryQuote: {
+      label: 'Balance contemporáneo · 2015–Presente',
+      text: '«El desafío del siglo XXI ya no es repetir fórmulas de 1945 ni de 2003, sino construir respuestas reales para una generación que creció con inflación e informalidad.»',
+      source: 'Síntesis del debate contemporáneo (Pablo Semán / Juan Carlos Torre)',
+    },
+    sources: [
+      {
+        title: 'Series de inflación, pobreza y empleo (2016–actualidad)',
+        repository: 'INDEC',
+        format: 'Documento',
+        description: 'Informes oficiales de IPC, EPH (informalidad laboral) e incidencia de la pobreza.',
+        url: 'https://www.indec.gob.ar',
+      },
+      {
+        title: 'Normativa de pandemia y reformas recientes',
+        repository: 'InfoLEG',
+        format: 'Documento',
+        description: 'Decretos de IFE/ATP, leyes económicas y reformas laborales sancionadas.',
+        url: 'https://www.argentina.gob.ar/normativa',
+      },
+      {
+        title: 'Debates presidenciales 2015, 2019 y 2023',
+        repository: 'Archivo RTA',
+        format: 'Audiovisual',
+        description: 'Registros públicos de los debates presidenciales y mensajes institucionales.',
+        url: 'https://www.archivorta.com.ar',
+      },
+    ],
+    perspectives: [
+      {
+        id: 'doctrinaria',
+        label: 'Balance y autocrítica',
+        attribution: 'Lecturas peronistas críticas y sociología política (Pablo Semán)',
+        summary: 'Señala el condicionamiento de la deuda de 2018 y la pandemia, pero reconoce que la interna oficialista y la inflación erosionaron el contrato con trabajadores y jóvenes.',
+        points: [
+          'El IFE/ATP amortiguó el parate de 2020, pero la emisión y los precios licuaron el salario real.',
+          'Sin un programa para trabajadores informales, de plataformas y monotributistas, el movimiento perdió representación juvenil.',
+        ],
+      },
+      {
+        id: 'liberal',
+        label: 'Crítica liberal-libertaria',
+        attribution: 'Análisis de mercado y voto libertario de 2023',
+        summary: 'Atribuye la crisis al déficit fiscal crónico, la emisión monetaria, el cepo y el tamaño del Estado, viendo el voto de 2023 como un rechazo a ese modelo.',
+        points: [
+          'Décadas de gasto público financiado con deuda o emisión destruyeron la moneda y el ahorro.',
+          'La regulación laboral clásica encareció el empleo formal y empujó a millones a la informalidad.',
+        ],
+      },
+      {
+        id: 'izquierda',
+        label: 'Crítica de izquierda',
+        attribution: 'Análisis clasistas y movimientos sociales',
+        summary: 'Cuestiona el acuerdo de 2022 con el FMI, la caída del salario real bajo gobiernos peronistas y no peronistas, y la persistencia de la precarización.',
+        points: [
+          'Tanto Cambiemos como el Frente de Todos terminaron administrando metas del FMI sobre los ingresos populares.',
+          'La economía popular creció sin lograr revertir la pérdida de poder adquisitivo desde 2017.',
         ],
       },
     ],

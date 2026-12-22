@@ -14,6 +14,14 @@
   let activeReelId = $state(LOCAL_ARCHIVAL_REELS[0].id);
   let speakerFilter = $state<string>('all');
   let flippedConcepts = $state<Record<string, boolean>>({});
+  let playingVideos = $state<Record<string, boolean>>({});
+
+  function playVideo(id: string) {
+    playingVideos = {
+      ...playingVideos,
+      [id]: true,
+    };
+  }
 
   const speakerFilters = [
     { id: 'all', label: 'Todos' },
@@ -326,15 +334,28 @@
       <div class="videos-grid">
         {#each filteredVideos as vid (vid.id)}
           <article class="video-card">
-            {#if vid.youtubeId}
+            {#if vid.youtubeId && playingVideos[vid.id]}
               <div class="vc-embed">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${vid.youtubeId}`}
+                  src={`https://www.youtube-nocookie.com/embed/${vid.youtubeId}?autoplay=1&rel=0`}
                   title={vid.title}
-                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowfullscreen
                 ></iframe>
               </div>
+            {:else if vid.youtubeId}
+              <button
+                type="button"
+                class="vc-thumb vc-play-facade"
+                onclick={() => playVideo(vid.id)}
+                aria-label={`Reproducir ${vid.title}`}
+              >
+                <img src={vid.thumbnail} alt={vid.title} loading="lazy" />
+                <div class="vc-scrim"></div>
+                <span class="vc-play-pill">▶ Reproducir acá</span>
+                <span class="vc-speaker">{vid.speakerLabel}</span>
+                <span class="vc-year">{vid.year}</span>
+              </button>
             {:else}
               <a
                 href={vid.url}
@@ -360,7 +381,7 @@
                 rel="noopener noreferrer"
                 class="vc-link"
               >
-                Abrir búsqueda / archivo oficial ↗
+                {vid.youtubeId ? 'Ver en YouTube ↗' : 'Abrir en archivo oficial ↗'}
               </a>
             </div>
           </article>
@@ -1136,11 +1157,50 @@
     color: #f0b94a;
   }
 
+  .vc-embed {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #000;
+  }
+
   .vc-embed iframe {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     border: 0;
     display: block;
+  }
+
+  .vc-play-facade {
+    border: none;
+    padding: 0;
+    width: 100%;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .vc-play-pill {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.55rem 1.05rem;
+    border-radius: 999px;
+    background: rgba(8, 11, 16, 0.86);
+    border: 1px solid rgba(92, 192, 255, 0.6);
+    color: #f7f3eb;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .vc-play-facade:hover .vc-play-pill {
+    background: #5cc0ff;
+    color: #060a10;
+    border-color: #5cc0ff;
+    transform: translate(-50%, -50%) scale(1.04);
   }
 
   .vc-body {

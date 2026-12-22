@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ShareActions from './ShareActions.svelte';
+
   interface EraSlice {
     id: string;
     label: string;
@@ -15,7 +17,7 @@
       label: 'Peronismo clásico y retorno',
       years: '1946–1955 · 1973–1976',
       approxYears: 12,
-      pct: 17,
+      pct: 15,
       color: '#5cc0ff',
       summary:
         'Primeras dos presidencias (derrocadas en 1955) y tercer gobierno tras 18 años de proscripción (interrumpido en 1976).',
@@ -25,7 +27,7 @@
       label: 'Dictaduras militares',
       years: '1955–1958 · 1966–1973 · 1976–1983',
       approxYears: 17,
-      pct: 25,
+      pct: 21,
       color: '#e07a5f',
       summary:
         'Gobiernos de facto que proscribieron al peronismo durante 18 años y aplicaron planes económicos propios, incluida la última dictadura.',
@@ -33,32 +35,32 @@
     {
       id: 'no-peronista',
       label: 'Democracia no peronista',
-      years: '1958–1966 · 1983–1989 · 1999–2001',
-      approxYears: 16,
-      pct: 23,
+      years: '1958–1966 · 1983–1989 · 1999–2001 · 2015–2019 · 2023–Hoy',
+      approxYears: 22,
+      pct: 28,
       color: '#f0b94a',
       summary:
-        'Presidencias radicales y desarrollistas (Frondizi, Guido, Illia, Alfonsín y De la Rúa) con programas muy distintos entre sí.',
+        'Presidencias radicales, desarrollistas, Cambiemos (Macri 2015–2019) y La Libertad Avanza (Milei 2023–presente), con programas muy distintos entre sí.',
     },
     {
       id: 'giro-90',
       label: 'Giro neoliberal bajo el PJ',
       years: '1989–1999',
       approxYears: 10,
-      pct: 15,
+      pct: 13,
       color: '#94a3b8',
       summary:
         'Gobierno electo por el PJ que aplicó privatizaciones, convertibilidad y apertura comercial — eje del debate sobre si rompió o no con la doctrina.',
     },
     {
       id: 'siglo-xxi',
-      label: 'Ciclo kirchnerista (+ transición 2001–2003)',
-      years: '2001–2015',
-      approxYears: 14,
-      pct: 20,
+      label: 'Peronismo siglo XXI',
+      years: '2001–2015 · 2019–2023',
+      approxYears: 18,
+      pct: 23,
       color: '#38bdf8',
       summary:
-        'Incluye la transición tras el colapso de 2001 (Duhalde) y los tres mandatos de Néstor Kirchner y Cristina Fernández (2003–2015).',
+        'Incluye la transición de Duhalde, los tres mandatos de Néstor y Cristina (2003–2015) y el gobierno del Frente de Todos (Alberto Fernández, 2019–2023).',
     },
   ];
 
@@ -69,22 +71,22 @@
   );
 </script>
 
-<section id="mito-70-anos" class="seventy-section" aria-label="Chequeo cronológico 1946-2015">
+<section id="mito-70-anos" class="seventy-section" aria-label="Chequeo cronológico 1946-2026">
   <div class="container">
     <div class="seventy-head reveal-block">
-      <span class="seventy-eyebrow">Chequeo Cronológico · 1946—2015</span>
+      <span class="seventy-eyebrow">Chequeo Cronológico · 1946—2026</span>
       <h2>¿De verdad fueron «70 años de peronismo»?</h2>
       <p class="seventy-lead">
         Es una de las frases más repetidas en redes y discusiones. Como señala el historiador
         <strong>Felipe Pigna</strong> (<em>El Historiador</em>), si mirás la línea de tiempo real
-        entre 1946 y 2015, la Argentina alternó gobiernos peronistas clásicos, 18 años de
-        proscripción bajo dictaduras militares, presidencias radicales, el giro neoliberal de los 90
-        y el ciclo 2003–2015.
+        entre 1946 y 2026, la Argentina alternó gobiernos peronistas clásicos, 18 años de
+        proscripción bajo dictaduras militares, presidencias no peronistas (radicales, Macri y
+        Milei), el giro neoliberal de los 90 y los ciclos de 2003–2015 y 2019–2023.
       </p>
     </div>
 
     <div class="seventy-bar-wrap reveal-block">
-      <div class="seventy-bar" role="group" aria-label="Proporción de gobiernos entre 1946 y 2015">
+      <div class="seventy-bar" role="group" aria-label="Proporción de gobiernos entre 1946 y 2026">
         {#each slices as s}
           <button
             type="button"
@@ -99,7 +101,7 @@
         {/each}
       </div>
       <div class="bar-caption">
-        <span>Tocá un bloque para aislar su período (1946–2015 ≈ 69 años)</span>
+        <span>Tocá un bloque para aislar su período (1946–2026 ≈ 80 años)</span>
         {#if selectedId !== 'all'}
           <button type="button" class="reset-btn" onclick={() => (selectedId = 'all')}>
             Ver todos ↺
@@ -141,6 +143,12 @@
       Historiadores como Pigna responden que meter en la misma bolsa a dictaduras, gobiernos
       estatistas y privatizaciones de mercado impide entender qué causó cada crisis.
     </p>
+
+    <ShareActions
+      text="Chequeo cronológico: ¿de verdad fueron 70 años de peronismo? Mirá el desglose 1946–2026:"
+      hash="#mito-70-anos"
+      label="Compartir este gráfico:"
+    />
   </div>
 </section>
 
