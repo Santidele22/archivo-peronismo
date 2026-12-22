@@ -79,10 +79,50 @@ export class ArchivalAudioEngine {
   private activeTrackPath = '';
   private fadeRafId: number | null = null;
   private visibilityBound = false;
+  private savedPositions = new Map<string, number>();
+  private onLoadingChange: ((loading: boolean) => void) | null = null;
 
   private onVisibilityChange = () => {
     this.handleVisibilityChange();
   };
+
+  setLoadingListener(cb: ((loading: boolean) => void) | null): void {
+    this.onLoadingChange = cb;
+  }
+
+  private emitLoading(loading: boolean): void {
+    this.onLoadingChange?.(loading);
+  }
+
+  private saveDeckPosition(trackPath: string, deck: HTMLAudioElement): void {
+    if (!trackPath) return;
+    const pos = deck.currentTime;
+    if (Number.isFinite(pos) && pos > 0) {
+      this.savedPositions.set(trackPath, pos);
+    }
+  }
+
+  private restoreDeckPosition(trackPath: string, deck: HTMLAudioElement): void {
+    const saved = this.savedPositions.get(trackPath);
+    if (!saved || saved <= 0) return;
+
+    const applyPosition = () => {
+      try {
+        const dur = deck.duration;
+        if (Number.isFinite(dur) && dur > 2 && saved < dur - 2) {
+          deck.currentTime = saved;
+        }
+      } catch {
+        // Ignore InvalidStateError if browser has not buffered seekable range yet
+      }
+    };
+
+    if (deck.readyState >= 1) {
+      applyPosition();
+    } else {
+      deck.addEventListener('loadedmetadata', applyPosition, { once: true });
+    }
+  }
 
   enable(): void {
     if (typeof window === 'undefined') return;
@@ -104,9 +144,11 @@ export class ArchivalAudioEngine {
     standby.volume = 0;
 
     if (this.activeTrackPath !== profile.trackPath) {
+      this.emitLoading(true);
       deck.src = withBase(profile.trackPath);
       deck.load();
       this.activeTrackPath = profile.trackPath;
+      this.restoreDeckPosition(profile.trackPath, deck);
     }
 
     const startVol = deck.volume;
@@ -115,7 +157,7 @@ export class ArchivalAudioEngine {
     const playPromise = deck.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Gracefully ignore autoplay rejection if gesture context was lost
+        this.emitLoading(false);
       });
     }
 
@@ -125,10 +167,12 @@ export class ArchivalAudioEngine {
 
   disable(): void {
     this.enabled = false;
+    this.emitLoading(false);
     if (!this.decks) return;
 
     const active = this.decks[this.activeIdx];
     const standby = this.decks[this.activeIdx === 0 ? 1 : 0];
+    this.saveDeckPosition(this.activeTrackPath, active);
     standby.pause();
     standby.volume = 0;
 
@@ -164,32 +208,47 @@ export class ArchivalAudioEngine {
     const outgoing = this.decks[outgoingIdx];
     const incoming = this.decks[incomingIdx];
 
+    this.saveDeckPosition(this.activeTrackPath, outgoing);
+
     this.activeIdx = incomingIdx;
     this.activeTrackPath = nextProfile.trackPath;
 
+    this.emitLoading(true);
     incoming.src = withBase(nextProfile.trackPath);
     incoming.load();
     incoming.volume = 0;
+    this.restoreDeckPosition(nextProfile.trackPath, incoming);
 
     const playPromise = incoming.play();
     if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
+      playPromise.catch(() => {
+        this.emitLoading(false);
+      });
     }
 
-    const targetVol = typeof document !== 'undefined' && document.hidden ? 0 : TARGET_VOLUME;
-    this.animateVolumes(
-      incoming,
-      0,
-      targetVol,
-      outgoing,
-      outgoing.volume,
-      0,
-      CROSSFADE_MS,
-      () => {
-        outgoing.pause();
-        outgoing.volume = 0;
-      }
-    );
+    const startCrossfade = () => {
+      if (!this.enabled || this.decks?.[this.activeIdx] !== incoming) return;
+      const targetVol = typeof document !== 'undefined' && document.hidden ? 0 : TARGET_VOLUME;
+      this.animateVolumes(
+        incoming,
+        0,
+        targetVol,
+        outgoing,
+        outgoing.volume,
+        0,
+        CROSSFADE_MS,
+        () => {
+          outgoing.pause();
+          outgoing.volume = 0;
+        }
+      );
+    };
+
+    if (incoming.readyState >= 2) {
+      startCrossfade();
+    } else {
+      incoming.addEventListener('canplay', startCrossfade, { once: true });
+    }
   }
 
   handleVisibilityChange(): void {
@@ -211,6 +270,7 @@ export class ArchivalAudioEngine {
 
   destroy(): void {
     this.cancelFade();
+    this.emitLoading(false);
     if (this.visibilityBound && typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', this.onVisibilityChange);
       this.visibilityBound = false;
@@ -225,20 +285,34 @@ export class ArchivalAudioEngine {
       this.decks = null;
     }
     this.activeTrackPath = '';
+    this.savedPositions.clear();
   }
 
   private ensureDecks(): void {
     if (this.decks || typeof Audio === 'undefined') return;
 
-    const createDeck = () => {
+    const createDeck = (idx: 0 | 1) => {
       const audio = new Audio();
       audio.loop = true;
       audio.preload = 'none';
       audio.volume = 0;
+
+      const clearIfActive = () => {
+        if (this.activeIdx === idx) this.emitLoading(false);
+      };
+      const setIfActive = () => {
+        if (this.activeIdx === idx && this.enabled) this.emitLoading(true);
+      };
+
+      audio.addEventListener('playing', clearIfActive);
+      audio.addEventListener('canplay', clearIfActive);
+      audio.addEventListener('error', clearIfActive);
+      audio.addEventListener('waiting', setIfActive);
+
       return audio;
     };
 
-    this.decks = [createDeck(), createDeck()];
+    this.decks = [createDeck(0), createDeck(1)];
   }
 
   private cancelFade(): void {
@@ -270,7 +344,6 @@ export class ArchivalAudioEngine {
     const startTime = performance.now();
     const step = (now: number) => {
       const t = Math.min(1, (now - startTime) / durationMs);
-      // Smooth sine-in-out curve for natural crossfade
       const eased = 0.5 - 0.5 * Math.cos(Math.PI * t);
 
       primary.volume = Math.min(1, Math.max(0, primaryStart + (primaryEnd - primaryStart) * eased));

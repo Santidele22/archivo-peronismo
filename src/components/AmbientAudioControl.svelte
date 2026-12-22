@@ -16,6 +16,7 @@
   } = $props();
 
   let enabled = $state(false);
+  let loading = $state(false);
   let eraId = $state<EraAudioId>(untrack(() => initialEra));
 
   const eraLabel = $derived(ERA_PROFILES[eraId].label);
@@ -28,16 +29,21 @@
   }
 
   onMount(() => {
+    const engine = getArchivalAudio();
+    engine.setLoadingListener((isLoading) => {
+      loading = isLoading;
+    });
+
     const onEraChange = (e: Event) => {
       const custom = e as CustomEvent<{ eraId?: string }>;
       const nextEra = resolveEraId(custom.detail?.eraId);
       eraId = nextEra;
-      getArchivalAudio().setEra(nextEra);
+      engine.setEra(nextEra);
     };
 
     const onAudioPause = () => {
       if (enabled) {
-        getArchivalAudio().disable();
+        engine.disable();
         enabled = false;
       }
     };
@@ -46,6 +52,7 @@
     window.addEventListener('archival-audio-pause', onAudioPause);
 
     return () => {
+      engine.setLoadingListener(null);
       window.removeEventListener('archival-era-change', onEraChange);
       window.removeEventListener('archival-audio-pause', onAudioPause);
     };
@@ -79,7 +86,7 @@
       <span class="eq-bar"></span>
       <span class="eq-bar"></span>
     </span>
-    <span class="audio-label">{eraLabel}</span>
+    <span class="audio-label">{loading ? 'Cargando…' : eraLabel}</span>
   {:else}
     <svg
       class="speaker-icon"

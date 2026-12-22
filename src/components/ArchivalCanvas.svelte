@@ -4,179 +4,196 @@
   let canvasEl: HTMLCanvasElement;
   let cleanupFn: (() => void) | null = null;
 
-  onMount(async () => {
-    const THREE = await import('three');
-    const { gsap } = await import('gsap');
-    const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+  interface DustMote {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    radius: number;
+    alpha: number;
+    phase: number;
+  }
 
-    gsap.registerPlugin(ScrollTrigger);
+  function hexToRgb(hex: string): [number, number, number] {
+    const clean = hex.replace('#', '');
+    if (clean.length === 3) {
+      const r = parseInt(clean[0] + clean[0], 16);
+      const g = parseInt(clean[1] + clean[1], 16);
+      const b = parseInt(clean[2] + clean[2], 16);
+      return [r, g, b];
+    }
+    const num = parseInt(clean, 16);
+    if (Number.isNaN(num)) return [92, 192, 255];
+    return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  }
+
+  onMount(() => {
+    const ctx = canvasEl.getContext('2d', { alpha: true });
+    if (!ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.5);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas: canvasEl,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height);
-
-    // Procedural radial soft-glow texture for projector beam & dust motes
-    const glowCanvas = document.createElement('canvas');
-    glowCanvas.width = 256;
-    glowCanvas.height = 256;
-    const ctx = glowCanvas.getContext('2d');
-    if (ctx) {
-      const grad = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
-      grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.25)');
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 256, 256);
-    }
-    const glowTexture = new THREE.CanvasTexture(glowCanvas);
-
-    // Volumetric projector light-beam planes
-    const beamGroup = new THREE.Group();
-    scene.add(beamGroup);
-
-    const beamMat = new THREE.SpriteMaterial({
-      map: glowTexture,
-      color: new THREE.Color('#e5a93c'),
-      transparent: true,
-      opacity: 0.14,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    const primaryBeam = new THREE.Sprite(beamMat);
-    primaryBeam.scale.set(11, 7.5, 1);
-    primaryBeam.position.set(width >= 960 ? 2.2 : 0, 0.6, -2.5);
-    beamGroup.add(primaryBeam);
-
-    const secondaryBeamMat = new THREE.SpriteMaterial({
-      map: glowTexture,
-      color: new THREE.Color('#5cc0ff'),
-      transparent: true,
-      opacity: 0.08,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const secondaryBeam = new THREE.Sprite(secondaryBeamMat);
-    secondaryBeam.scale.set(8, 5, 1);
-    secondaryBeam.position.set(width >= 960 ? -2.4 : 0, -1.2, -3.5);
-    beamGroup.add(secondaryBeam);
-
-    // Dual-depth floating film-projector dust motes
-    const nearCount = width < 768 ? 90 : 180;
-    const farCount = width < 768 ? 110 : 220;
-
-    const makeDustLayer = (count: number, spreadZ: number, size: number, opacity: number) => {
-      const pos = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * 16;
-        pos[i * 3 + 1] = (Math.random() - 0.5) * 11;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * spreadZ - 1;
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const mat = new THREE.PointsMaterial({
-        map: glowTexture,
-        color: 0xf7f3eb,
-        size,
-        transparent: true,
-        opacity,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      return { points: new THREE.Points(geo, mat), geo, mat };
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasEl.width = Math.floor(width * dpr);
+      canvasEl.height = Math.floor(height * dpr);
+      canvasEl.style.width = `${width}px`;
+      canvasEl.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+    resize();
 
-    const nearDust = makeDustLayer(nearCount, 5, 0.09, 0.45);
-    const farDust = makeDustLayer(farCount, 10, 0.05, 0.28);
-    scene.add(nearDust.points);
-    scene.add(farDust.points);
+    const isMobile = width < 768;
+    const nearCount = isMobile ? 70 : 140;
+    const farCount = isMobile ? 90 : 180;
 
-    // Era-reactive color temperature shifts via GSAP ScrollTrigger
-    const triggers: any[] = [];
-    const sections = gsap.utils.toArray<HTMLElement>('[data-chapter]');
+    const makeMotes = (
+      count: number,
+      minR: number,
+      maxR: number,
+      maxAlpha: number,
+      speedScale: number
+    ): DustMote[] =>
+      Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.24 * speedScale,
+        vy: (-0.08 - Math.random() * 0.16) * speedScale,
+        radius: minR + Math.random() * (maxR - minR),
+        alpha: maxAlpha * (0.45 + Math.random() * 0.55),
+        phase: Math.random() * Math.PI * 2,
+      }));
 
-    if (!reducedMotion) {
-      sections.forEach((section) => {
-        const accentHex = section.dataset.accent || '#5cc0ff';
-        const targetColor = new THREE.Color(accentHex);
+    const nearDust = makeMotes(nearCount, 1.1, 2.4, 0.36, 1.0);
+    const farDust = makeMotes(farCount, 0.6, 1.4, 0.2, 0.55);
 
-        const st = ScrollTrigger.create({
-          trigger: section,
-          start: 'top 60%',
-          end: 'bottom 40%',
-          onEnter: () => shiftAtmosphere(targetColor),
-          onEnterBack: () => shiftAtmosphere(targetColor),
-        });
-        triggers.push(st);
-      });
+    // Smoothly interpolated primary beam RGB (starts warm gold #e5a93c)
+    let currentRgb: [number, number, number] = [229, 169, 60];
+    let targetRgb: [number, number, number] = [229, 169, 60];
+
+    let observer: IntersectionObserver | null = null;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
+
+    if (!reducedMotion && sections.length && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const accentHex = (entry.target as HTMLElement).dataset.accent || '#5cc0ff';
+            targetRgb = hexToRgb(accentHex);
+          }
+        },
+        { rootMargin: '-35% 0px -35% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => observer?.observe(sec));
     }
-
-    function shiftAtmosphere(targetColor: any) {
-      gsap.to(beamMat.color, {
-        r: targetColor.r,
-        g: targetColor.g,
-        b: targetColor.b,
-        duration: 1.2,
-        ease: 'power2.out',
-      });
-    }
-
-    const handleResize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      primaryBeam.position.x = w >= 960 ? 2.2 : 0;
-    };
-    window.addEventListener('resize', handleResize);
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    let startTime = performance.now();
+    let isPaused = document.hidden;
 
-    const renderFrame = () => {
-      const t = clock.getElapsedTime();
-      if (!reducedMotion) {
-        // Subtle projector flicker & drifting dust motes
-        beamMat.opacity = 0.13 + Math.sin(t * 1.9) * 0.018;
-        nearDust.points.rotation.y = t * 0.018;
-        nearDust.points.position.y = Math.sin(t * 0.22) * 0.25;
-        farDust.points.rotation.y = -t * 0.01;
-        farDust.points.position.x = Math.cos(t * 0.15) * 0.2;
-      }
-      renderer.render(scene, camera);
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(renderFrame);
+    const drawBeam = (
+      cx: number,
+      cy: number,
+      radius: number,
+      rgb: [number, number, number],
+      alpha: number
+    ) => {
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      grad.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`);
+      grad.addColorStop(0.38, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha * 0.32})`);
+      grad.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    };
+
+    const drawDustLayer = (motes: DustMote[], t: number, animate: boolean) => {
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        if (animate) {
+          m.x += m.vx + Math.sin(t * 0.3 + m.phase) * 0.08;
+          m.y += m.vy;
+
+          if (m.x < -8) m.x = width + 8;
+          else if (m.x > width + 8) m.x = -8;
+          if (m.y < -8) m.y = height + 8;
+          else if (m.y > height + 8) m.y = -8;
+        }
+
+        const twinkle = 0.8 + Math.sin(t * 1.1 + m.phase) * 0.2;
+        ctx.fillStyle = `rgba(247, 243, 235, ${(m.alpha * twinkle).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
     };
 
-    renderFrame();
+    const renderFrame = (now: number) => {
+      const t = (now - startTime) * 0.001;
+
+      // Smoothly approach target era accent color
+      currentRgb[0] += (targetRgb[0] - currentRgb[0]) * 0.035;
+      currentRgb[1] += (targetRgb[1] - currentRgb[1]) * 0.035;
+      currentRgb[2] += (targetRgb[2] - currentRgb[2]) * 0.035;
+
+      const r = Math.round(currentRgb[0]);
+      const g = Math.round(currentRgb[1]);
+      const b = Math.round(currentRgb[2]);
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+
+      const primaryX = width >= 960 ? width * 0.68 : width * 0.5;
+      const primaryY = height * 0.38;
+      const primaryRadius = Math.max(width, height) * 0.58;
+      const flicker = reducedMotion ? 0.13 : 0.13 + Math.sin(t * 1.9) * 0.018;
+
+      drawBeam(primaryX, primaryY, primaryRadius, [r, g, b], flicker);
+
+      const secondaryX = width >= 960 ? width * 0.26 : width * 0.5;
+      const secondaryY = height * 0.68;
+      const secondaryRadius = Math.max(width, height) * 0.44;
+      drawBeam(secondaryX, secondaryY, secondaryRadius, [92, 192, 255], 0.08);
+
+      drawDustLayer(farDust, t, !reducedMotion);
+      drawDustLayer(nearDust, t, !reducedMotion);
+
+      ctx.globalCompositeOperation = 'source-over';
+
+      if (!reducedMotion && !isPaused) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      isPaused = document.hidden;
+      if (isPaused) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (!reducedMotion && !rafId) {
+        startTime = performance.now();
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    renderFrame(performance.now());
 
     cleanupFn = () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', handleResize);
-      triggers.forEach((tr) => tr.kill());
-      glowTexture.dispose();
-      beamMat.dispose();
-      secondaryBeamMat.dispose();
-      nearDust.geo.dispose();
-      nearDust.mat.dispose();
-      farDust.geo.dispose();
-      farDust.mat.dispose();
-      renderer.dispose();
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      observer?.disconnect();
     };
   });
 
