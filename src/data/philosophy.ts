@@ -804,4 +804,13 @@ export const RECOMMENDED_READINGS: RecommendedReading[] = [
       'Compilación académica que contrasta logros sociales con objeciones económicas (inflación, cepo, INDEC) e institucionales.',
     url: 'https://bcn.gob.ar',
   },
+  {
+    id: 'esta-entre-nosotros',
+    tag: 'Pandemia y Juventud · 2023',
+    title: 'Está entre nosotros',
+    author: 'Pablo Semán (coord.) · Siglo XXI',
+    focus:
+      'Investiga cómo la pandemia, la inflación y el auge del trabajo en plataformas/informalidad moldearon a una generación que desconfía del Estado tradicional y explicó el giro de 2023.',
+    url: 'https://sigloxxieditores.com.ar',
+  },
 ];

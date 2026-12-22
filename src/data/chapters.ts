@@ -1248,7 +1248,7 @@ export const CHAPTERS: Chapter[] = [
       {
         year: 'MAR 2020 · DNU 297',
         title: 'Pandemia sobre un país sin crédito',
-        detail: 'El COVID-19 llegó en marzo de 2020 sobre una economía que ya venía de dos años de recesión (2018–2019), deuda récord con el FMI, inflación del 53% y sin acceso al crédito externo. Con el decreto del ASPO, mientras otros países se endeudaron para sostener el parate, Argentina casi solo pudo emitir pesos.',
+        detail: 'Como documenta Felipe Pigna en «El Historiador» al repasar la fiebre amarilla de 1871 y la gripe española de 1918, las pandemias siempre aceleran crisis sociales y políticas. En marzo de 2020, el COVID-19 golpeó sobre dos años de recesión (2018–2019), deuda récord con el FMI, inflación del 53% y sin acceso al crédito externo: con el ASPO, Argentina casi solo pudo emitir pesos.',
         photo: {
           src: withBase('/images/alberto-fernandez.jpg'),
           alt: 'Retrato oficial de Alberto Fernández',
@@ -1271,15 +1271,15 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         year: '2020–2021',
-        title: 'El costo generacional y la fractura moral',
-        detail: 'El PBI cayó 9,9% en 2020 (INDEC), cerraron miles de comercios, las escuelas estuvieron sin presencialidad casi todo el año y la emisión sin dólares alimentó la inflación posterior. El vacunatorio VIP y la foto de la fiesta en Olivos rompieron la confianza de toda una generación.',
+        title: 'El espejo generacional y la fractura moral',
+        detail: 'El PBI cayó 9,9% en 2020 (INDEC), cerraron miles de comercios y las escuelas pasaron casi todo el año sin presencialidad. Como analizan Pablo Semán y Nicolás Welschinger en «Está entre nosotros», la pandemia aceleró el auge del laburo en apps y reparto (Rappi, Uber) y la idea de salir adelante solo, mientras el vacunatorio VIP y la foto de Olivos quebraban la confianza en la dirigencia.',
         photo: {
           src: withBase('/images/alberto-fernandez.jpg'),
           alt: 'Retrato oficial de Alberto Fernández',
           caption: '2020–2021 · Caída del PBI (-9,9%), cierre escolar y quiebre de confianza',
           credit: 'Casa Rosada · Wikimedia Commons',
         },
-        founded: ['PBI -9,9% (2020)', 'Escuelas cerradas', 'Vacunatorio VIP y Olivos'],
+        founded: ['PBI -9,9% (INDEC)', 'Escuelas cerradas', 'Auge de apps y reparto', 'Vacunatorio VIP y Olivos'],
       },
       {
         year: '2022–2023',
@@ -1340,12 +1340,19 @@ export const CHAPTERS: Chapter[] = [
         description: 'Registros públicos de los debates presidenciales y mensajes institucionales.',
         url: 'https://www.archivorta.com.ar',
       },
+      {
+        title: 'Historia de las pandemias y crisis sanitarias en Argentina',
+        repository: 'El Historiador (Felipe Pigna)',
+        format: 'Educativo',
+        description: 'Artículos y análisis sobre la fiebre amarilla de 1871, la gripe española de 1918 y el rol del Estado frente a las pestes.',
+        url: 'https://www.elhistoriador.com.ar',
+      },
     ],
     perspectives: [
       {
         id: 'doctrinaria',
         label: 'Balance y autocrítica',
-        attribution: 'Lecturas peronistas críticas y sociología política (Pablo Semán)',
+        attribution: 'Pablo Semán, Nicolás Welschinger («Está entre nosotros») y Juan Carlos Torre',
         summary: 'Señala el condicionamiento de la deuda de 2018 y la pandemia, pero reconoce que la interna oficialista y la inflación erosionaron el contrato con trabajadores y jóvenes.',
         points: [
           'El IFE/ATP amortiguó el parate de 2020, pero la emisión y los precios licuaron el salario real.',
