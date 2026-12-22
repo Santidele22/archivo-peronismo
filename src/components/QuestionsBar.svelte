@@ -25,6 +25,11 @@
       tag: 'MITO 05',
       href: '#pendulo-actual',
     },
+    {
+      q: '¿Y el giro autoritario de 1973 y la Triple A?',
+      tag: 'DEBATE 06',
+      href: '#proscripcion-retorno',
+    },
   ];
 </script>
 
