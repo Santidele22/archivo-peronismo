@@ -1,6 +1,11 @@
 <script lang="ts">
   const questions = [
     {
+      q: '¿Qué es el peronismo y cuál es su eje?',
+      tag: 'EL EJE',
+      href: '#que-es-el-peronismo',
+    },
+    {
       q: '¿De verdad gobernó el peronismo 70 años?',
       tag: 'MITO 01',
       href: '#mito-70-anos',

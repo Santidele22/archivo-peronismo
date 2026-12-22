@@ -7,6 +7,7 @@ import TimelineNav from '../components/TimelineNav.svelte';
 import ArchiveModal from '../components/ArchiveModal.svelte';
 import ChapterDrawer from '../components/ChapterDrawer.svelte';
 import QuestionsBar from '../components/QuestionsBar.svelte';
+import PeronismCore from '../components/PeronismCore.svelte';
 import ImpactStrip from '../components/ImpactStrip.svelte';
 import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
 import FiguresGallery from '../components/FiguresGallery.svelte';
@@ -141,6 +142,8 @@ const navChapters = CHAPTERS.map((c) => ({
     </section>
 
     <QuestionsBar client:visible />
+
+    <PeronismCore client:visible />
 
     <!-- Sticky Scrollytelling Chapters -->
     {CHAPTERS.map((chapter) => {
