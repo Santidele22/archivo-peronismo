@@ -7,6 +7,8 @@
     type EraAudioId,
   } from '../utils/archivalAudio';
 
+  const MUTE_STORAGE_KEY = 'archival-audio-muted';
+
   let {
     initialEra = 'hero',
     compact = false,
@@ -16,16 +18,86 @@
   } = $props();
 
   let enabled = $state(false);
+  let awaitingUnlock = $state(false);
   let loading = $state(false);
   let eraId = $state<EraAudioId>(untrack(() => initialEra));
+  let buttonEl = $state<HTMLButtonElement | null>(null);
+  let unlockBound = false;
 
   const eraLabel = $derived(ERA_PROFILES[eraId].label);
   const eraCredit = $derived(ERA_PROFILES[eraId].credit);
 
-  function toggleAudio() {
+  function isUserMuted(): boolean {
+    try {
+      return window.sessionStorage.getItem(MUTE_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function setUserMuted(muted: boolean): void {
+    try {
+      if (muted) {
+        window.sessionStorage.setItem(MUTE_STORAGE_KEY, '1');
+      } else {
+        window.sessionStorage.removeItem(MUTE_STORAGE_KEY);
+      }
+    } catch {
+      // Ignorar si sessionStorage no está disponible
+    }
+  }
+
+  function onFirstGesture(e: Event) {
+    if (buttonEl && e.target instanceof Node && buttonEl.contains(e.target)) {
+      return;
+    }
+    removeUnlockListeners();
+    void startAudio(true);
+  }
+
+  function attachUnlockListeners() {
+    if (unlockBound || typeof window === 'undefined') return;
+    window.addEventListener('pointerdown', onFirstGesture, { capture: true });
+    window.addEventListener('keydown', onFirstGesture, { capture: true });
+    unlockBound = true;
+  }
+
+  function removeUnlockListeners() {
+    if (!unlockBound || typeof window === 'undefined') return;
+    window.removeEventListener('pointerdown', onFirstGesture, { capture: true });
+    window.removeEventListener('keydown', onFirstGesture, { capture: true });
+    unlockBound = false;
+  }
+
+  async function startAudio(fromUserGesture: boolean) {
     const engine = getArchivalAudio();
     engine.setEra(eraId);
-    enabled = engine.toggle();
+    const started = await engine.enable();
+    if (started) {
+      enabled = true;
+      awaitingUnlock = false;
+      removeUnlockListeners();
+      setUserMuted(false);
+    } else {
+      enabled = false;
+      if (!fromUserGesture && !isUserMuted()) {
+        awaitingUnlock = true;
+        attachUnlockListeners();
+      }
+    }
+  }
+
+  function toggleAudio() {
+    removeUnlockListeners();
+    if (enabled) {
+      getArchivalAudio().disable();
+      enabled = false;
+      awaitingUnlock = false;
+      setUserMuted(true);
+    } else {
+      setUserMuted(false);
+      void startAudio(true);
+    }
   }
 
   onMount(() => {
@@ -42,6 +114,8 @@
     };
 
     const onAudioPause = () => {
+      awaitingUnlock = false;
+      removeUnlockListeners();
       if (enabled) {
         engine.disable();
         enabled = false;
@@ -51,7 +125,12 @@
     window.addEventListener('archival-era-change', onEraChange);
     window.addEventListener('archival-audio-pause', onAudioPause);
 
+    if (!isUserMuted()) {
+      void startAudio(false);
+    }
+
     return () => {
+      removeUnlockListeners();
       engine.setLoadingListener(null);
       window.removeEventListener('archival-era-change', onEraChange);
       window.removeEventListener('archival-audio-pause', onAudioPause);
@@ -59,6 +138,7 @@
   });
 
   onDestroy(() => {
+    removeUnlockListeners();
     if (enabled) {
       getArchivalAudio().disable();
       enabled = false;
@@ -67,17 +147,23 @@
 </script>
 
 <button
+  bind:this={buttonEl}
   type="button"
   class="audio-chip"
   class:is-active={enabled}
+  class:is-ready={!enabled && awaitingUnlock}
   class:is-compact={compact}
   aria-pressed={enabled}
   aria-label={enabled
     ? `Silenciar audio de archivo (${eraCredit})`
-    : `Activar discursos y audios de archivo por época (${eraLabel})`}
+    : awaitingUnlock
+      ? `Discursos listos (${eraLabel}) · Tocá para escuchar`
+      : `Activar discursos y audios de archivo por época (${eraLabel})`}
   title={enabled
     ? `${eraCredit} · Clic para silenciar`
-    : 'Activar discursos y audios de archivo por época'}
+    : awaitingUnlock
+      ? 'Discursos listos · Tocá en cualquier parte o acá para escuchar'
+      : 'Activar discursos y audios de archivo por época'}
   onclick={toggleAudio}
 >
   {#if enabled}
@@ -87,6 +173,24 @@
       <span class="eq-bar"></span>
     </span>
     <span class="audio-label">{loading ? 'Cargando…' : eraLabel}</span>
+  {:else if awaitingUnlock}
+    <svg
+      class="speaker-icon"
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <span class="audio-label">{eraLabel}</span>
   {:else}
     <svg
       class="speaker-icon"
@@ -140,6 +244,12 @@
     border-color: rgba(92, 192, 255, 0.65);
     background: rgba(92, 192, 255, 0.14);
     box-shadow: 0 0 14px rgba(92, 192, 255, 0.18);
+  }
+
+  .audio-chip.is-ready {
+    color: #5cc0ff;
+    border-color: rgba(92, 192, 255, 0.42);
+    background: rgba(92, 192, 255, 0.08);
   }
 
   .audio-chip.is-compact {

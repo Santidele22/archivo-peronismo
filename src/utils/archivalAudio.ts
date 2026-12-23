@@ -130,11 +130,11 @@ export class ArchivalAudioEngine {
     }
   }
 
-  enable(): void {
-    if (typeof window === 'undefined') return;
+  enable(): Promise<boolean> {
+    if (typeof window === 'undefined') return Promise.resolve(false);
 
     this.ensureDecks();
-    if (!this.decks) return;
+    if (!this.decks) return Promise.resolve(false);
 
     if (!this.visibilityBound && typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', this.onVisibilityChange);
@@ -160,15 +160,25 @@ export class ArchivalAudioEngine {
     const startVol = deck.volume;
     deck.volume = startVol;
 
-    const playPromise = deck.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {
-        this.emitLoading(false);
-      });
-    }
-
     const targetVol = typeof document !== 'undefined' && document.hidden ? 0 : TARGET_VOLUME;
     this.animateVolumes(deck, startVol, targetVol, null, 0, 0, 450);
+
+    const playPromise = deck.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      return playPromise.then(
+        () => true,
+        () => {
+          this.cancelFade();
+          deck.pause();
+          deck.volume = 0;
+          this.enabled = false;
+          this.emitLoading(false);
+          return false;
+        }
+      );
+    }
+
+    return Promise.resolve(true);
   }
 
   disable(): void {
