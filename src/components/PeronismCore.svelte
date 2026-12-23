@@ -45,13 +45,15 @@
 <section id="que-es-el-peronismo" class="core-section" aria-labelledby="peronism-core-title">
   <div class="container">
     <header class="core-head reveal-block">
-      <span class="core-eyebrow">El Eje en 60 Segundos · Qué es y qué disputa</span>
-      <h2 id="peronism-core-title">¿Qué es el peronismo y por qué pelea?</h2>
-      <p class="core-lead">
-        No es solo un partido electoral: es un movimiento nacional y popular nacido en 1945 desde
-        el mundo del trabajo, organizado alrededor de una regla concreta: el crecimiento económico
-        solo sirve si se reparte y genera ascenso social.
-      </p>
+      <div>
+        <span class="core-eyebrow">El Eje en 60 Segundos · Qué es y qué disputa</span>
+        <h2 id="peronism-core-title">¿Qué es el peronismo y por qué pelea?</h2>
+        <p class="core-lead">
+          No es solo un partido electoral: es un movimiento nacional y popular nacido en 1945 desde
+          el mundo del trabajo, organizado alrededor de una regla concreta: el crecimiento económico
+          solo sirve si se reparte y genera ascenso social.
+        </p>
+      </div>
       <blockquote class="core-quote">
         «Nadie se realiza en una comunidad que no se realiza.»
         <span>— Juan Domingo Perón · La Comunidad Organizada (Mendoza, 1949)</span>
@@ -126,14 +128,18 @@
 
 <style>
   .core-section {
-    padding: 4.5rem 0;
-    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
-    background: linear-gradient(180deg, rgba(8, 11, 16, 0.94) 0%, rgba(11, 16, 25, 0.9) 100%);
+    padding: 5.2rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-deep);
+    color: var(--text-primary);
   }
 
   .core-head {
-    max-width: 760px;
-    margin-bottom: 2.2rem;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 3rem;
   }
 
   .core-eyebrow {
@@ -141,180 +147,178 @@
     font-family: var(--font-mono);
     font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #f0b94a;
-    margin-bottom: 0.4rem;
+    letter-spacing: 0.09em;
+    color: var(--accent-gold);
+    margin-bottom: 0.45rem;
   }
 
   h2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-    line-height: 1.08;
+    font-size: clamp(2rem, 3.8vw, 2.95rem);
+    line-height: 1.05;
     margin: 0 0 0.85rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .core-lead {
     font-family: var(--font-serif);
     font-size: clamp(1rem, 1.4vw, 1.12rem);
     line-height: 1.6;
-    color: #c2cbd8;
-    margin: 0 0 1.25rem;
+    color: var(--text-secondary);
+    margin: 0;
   }
 
   .core-quote {
     margin: 0;
-    padding: 0.95rem 1.2rem;
-    border-left: 3px solid #5cc0ff;
-    background: rgba(92, 192, 255, 0.06);
-    border-radius: 0 10px 10px 0;
+    padding: 0.25rem 0 0.25rem 1.35rem;
+    border-left: 2px solid var(--accent-gold);
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 1.05rem;
-    color: #f7f3eb;
+    font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+    line-height: 1.45;
+    color: var(--text-primary);
   }
 
   .core-quote span {
     display: block;
-    margin-top: 0.4rem;
+    margin-top: 0.6rem;
     font-style: normal;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .banners-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.05rem;
-    margin-bottom: 2.2rem;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 3rem;
   }
 
   .banner-card {
-    padding: 1.35rem;
-    border-radius: 12px;
-    background: rgba(13, 18, 28, 0.92);
-    border: 1px solid rgba(247, 243, 235, 0.12);
+    padding: 1.75rem 1.5rem;
+    border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.75rem;
+  }
+
+  .banner-card:first-child {
+    padding-left: 0;
+  }
+
+  .banner-card:last-child {
+    border-right: none;
+    padding-right: 0;
   }
 
   .bc-code {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #f0b94a;
-    letter-spacing: 0.06em;
+    color: var(--accent-gold);
+    letter-spacing: 0.08em;
   }
 
   .banner-card h3 {
     font-family: var(--font-display);
-    font-size: 1.32rem;
+    font-size: 1.42rem;
     margin: 0;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .bc-stat-box {
-    padding: 0.75rem 0.85rem;
-    border-radius: 8px;
-    background: rgba(92, 192, 255, 0.08);
-    border-left: 2px solid #5cc0ff;
+    padding: 0.4rem 0 0.6rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .bc-stat {
     display: block;
     font-family: var(--font-display);
-    font-size: 1.55rem;
-    line-height: 1.1;
-    color: #5cc0ff;
-    margin-bottom: 0.2rem;
+    font-size: clamp(2.1rem, 3.2vw, 2.75rem);
+    line-height: 1;
+    color: var(--accent-celeste);
+    margin-bottom: 0.35rem;
   }
 
   .bc-stat-label {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    line-height: 1.35;
-    color: #c2cbd8;
+    line-height: 1.38;
+    color: var(--text-muted);
   }
 
   .bc-detail {
     margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: #c2cbd8;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
     flex-grow: 1;
   }
 
   .bc-source {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: #8492a6;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(247, 243, 235, 0.08);
+    color: var(--text-muted);
+    padding-top: 0.35rem;
   }
 
   .conflict-box {
-    padding: 1.65rem;
-    border-radius: 14px;
-    background: rgba(13, 18, 28, 0.92);
-    border: 1px solid rgba(247, 243, 235, 0.12);
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
   }
 
   .conflict-head {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
   }
 
   .conflict-head h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
     margin: 0;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .conflict-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-subtle);
     margin-bottom: 1.25rem;
   }
 
   .conflict-card {
-    padding: 1.2rem 1.25rem;
-    border-radius: 10px;
-    background: rgba(247, 243, 235, 0.03);
-    border: 1px solid rgba(247, 243, 235, 0.1);
+    padding: 1.65rem 1.75rem;
   }
 
   .conflict-card.model-primary {
-    border-left: 3px solid #8492a6;
+    padding-left: 0;
+    border-right: 1px solid var(--border-subtle);
   }
 
   .conflict-card.model-peronist {
-    background: rgba(92, 192, 255, 0.07);
-    border-color: rgba(92, 192, 255, 0.28);
-    border-left: 3px solid #5cc0ff;
+    background: var(--bg-midnight);
+    border-top: 2px solid var(--accent-celeste);
   }
 
   .cc-tag {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: #8492a6;
-    margin-bottom: 0.35rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.45rem;
   }
 
   .model-peronist .cc-tag {
-    color: #5cc0ff;
+    color: var(--accent-celeste);
   }
 
   .conflict-card h4 {
     font-family: var(--font-display);
-    font-size: 1.18rem;
-    margin: 0 0 0.7rem;
-    color: #f7f3eb;
+    font-size: 1.28rem;
+    margin: 0 0 0.85rem;
+    color: var(--text-primary);
   }
 
   .conflict-card ul {
@@ -322,24 +326,24 @@
     padding-left: 1.1rem;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    color: #c2cbd8;
-    font-size: 0.88rem;
-    line-height: 1.45;
+    gap: 0.55rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.48;
   }
 
   .model-peronist ul {
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .conflict-note {
     margin: 0;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(247, 243, 235, 0.1);
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent-gold);
     font-family: var(--font-serif);
-    font-size: 0.96rem;
+    font-size: 0.98rem;
     line-height: 1.55;
-    color: #f0b94a;
+    color: var(--accent-gold);
   }
 
   .core-footer {
@@ -354,20 +358,42 @@
     gap: 0.85rem;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 860px) {
+    .core-head,
     .banners-grid,
     .conflict-grid {
       grid-template-columns: 1fr;
+    }
+
+    .core-head {
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .banner-card {
+      padding: 1.35rem 0;
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .banner-card:last-child {
+      border-bottom: none;
+    }
+
+    .conflict-card.model-primary {
+      padding: 1.25rem 0;
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .conflict-card.model-peronist {
+      padding: 1.35rem 1.25rem;
     }
   }
 
   @media (max-width: 640px) {
     .core-section {
-      padding: 3.2rem 0;
-    }
-
-    .conflict-box {
-      padding: 1.2rem;
+      padding: 3.4rem 0;
     }
 
     .core-actions {

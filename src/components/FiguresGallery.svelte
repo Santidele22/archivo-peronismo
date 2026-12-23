@@ -113,8 +113,8 @@
 <style>
   .figures-section {
     padding: 5rem 0;
-    border-top: 1px solid rgba(247, 243, 235, 0.12);
-    background: rgba(8, 11, 16, 0.78);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-deep);
   }
 
   .figures-head {
@@ -132,7 +132,7 @@
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #f0b94a;
+    color: var(--accent-gold);
     margin-bottom: 0.35rem;
   }
 
@@ -140,7 +140,7 @@
     font-family: var(--font-display);
     font-size: clamp(1.9rem, 3.6vw, 2.75rem);
     margin: 0;
-    color: #f7f3eb;
+    color: var(--text-primary);
     line-height: 1.08;
   }
 
@@ -154,25 +154,29 @@
   .era-filter-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .filter-pill {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    padding: 0.4rem 0.78rem;
-    border-radius: 999px;
-    border: 1px solid rgba(247, 243, 235, 0.16);
-    background: rgba(13, 18, 28, 0.85);
-    color: #c2cbd8;
+    padding: 0.45rem 0.15rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .filter-pill:hover {
+    color: var(--text-primary);
   }
 
   .filter-pill.active {
-    background: #5cc0ff;
-    color: #060a10;
-    border-color: #5cc0ff;
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-celeste);
     font-weight: 600;
   }
 
@@ -184,16 +188,16 @@
   .arrow-btn {
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(247, 243, 235, 0.18);
-    background: rgba(13, 18, 28, 0.9);
-    color: #f7f3eb;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
     cursor: pointer;
     font-size: 0.9rem;
   }
 
   .arrow-btn:hover {
-    border-color: #5cc0ff;
+    border-color: var(--accent-celeste);
   }
 
   /* Horizontal Filmstrip */
@@ -204,17 +208,17 @@
     scroll-snap-type: x mandatory;
     padding-bottom: 0.75rem;
     scrollbar-width: thin;
-    scrollbar-color: rgba(92, 192, 255, 0.35) transparent;
+    scrollbar-color: rgba(111, 168, 201, 0.35) transparent;
   }
 
   .film-card {
     position: relative;
     flex: 0 0 210px;
     aspect-ratio: 3 / 4;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 2px solid rgba(247, 243, 235, 0.12);
-    background: #0a0e16;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
     padding: 0;
     text-align: left;
     cursor: pointer;
@@ -223,11 +227,11 @@
   }
 
   .film-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 
   .film-card.selected {
-    border-color: #5cc0ff;
+    border-color: var(--accent-celeste);
   }
 
   .film-card img {
@@ -235,14 +239,14 @@
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    filter: grayscale(40%) contrast(1.08);
+    filter: grayscale(42%) contrast(1.08);
     transition: filter 0.35s ease, transform 0.45s ease;
   }
 
   .film-card:hover img,
   .film-card.selected img {
     filter: grayscale(0%) contrast(1.04);
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
 
   .film-era {
@@ -252,23 +256,23 @@
     font-family: var(--font-mono);
     font-size: 0.66rem;
     padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    background: rgba(8, 11, 16, 0.85);
-    color: #f0b94a;
+    border-radius: var(--radius-sm);
+    background: rgba(9, 10, 12, 0.85);
+    color: var(--accent-gold);
   }
 
   .film-caption {
     position: absolute;
     inset: auto 0 0 0;
     padding: 2rem 0.85rem 0.8rem;
-    background: linear-gradient(180deg, transparent 0%, rgba(8, 11, 16, 0.94) 85%);
+    background: linear-gradient(180deg, transparent 0%, rgba(9, 10, 12, 0.94) 85%);
   }
 
   .film-caption strong {
     display: block;
     font-family: var(--font-display);
     font-size: 1rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
     line-height: 1.2;
   }
 
@@ -276,17 +280,15 @@
     display: block;
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     margin-top: 0.15rem;
   }
 
   /* Spotlight Bar */
   .spotlight-bar {
-    margin-top: 1.25rem;
-    padding: 1.25rem 1.5rem;
-    border-radius: 12px;
-    background: rgba(13, 18, 28, 0.92);
-    border: 1px solid rgba(92, 192, 255, 0.28);
+    margin-top: 1.75rem;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--border-strong);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -302,7 +304,7 @@
     display: block;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: #5cc0ff;
+    color: var(--accent-celeste);
     margin-bottom: 0.25rem;
   }
 
@@ -310,13 +312,13 @@
     font-family: var(--font-display);
     font-size: 1.35rem;
     margin: 0 0 0.35rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .spotlight-main p {
     margin: 0;
     font-size: 0.92rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
   }
 
   .spotlight-meta {
@@ -329,22 +331,22 @@
   .spot-credit {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .spot-link {
     font-family: var(--font-mono);
     font-size: 0.78rem;
     padding: 0.45rem 0.85rem;
-    border-radius: 6px;
-    background: rgba(240, 185, 74, 0.14);
-    border: 1px solid rgba(240, 185, 74, 0.45);
-    color: #f7f3eb;
+    border-radius: var(--radius-sm);
+    background: rgba(201, 154, 69, 0.12);
+    border: 1px solid rgba(201, 154, 69, 0.45);
+    color: var(--text-primary);
     text-decoration: none;
   }
 
   .spot-link:hover {
-    background: rgba(240, 185, 74, 0.26);
+    background: rgba(201, 154, 69, 0.22);
   }
 
   @media (max-width: 700px) {
@@ -397,7 +399,7 @@
     }
 
     .spotlight-bar {
-      padding: 1.15rem;
+      padding: 1.25rem 0 0;
     }
 
     .spotlight-meta {

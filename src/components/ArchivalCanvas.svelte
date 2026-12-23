@@ -23,7 +23,7 @@
       return [r, g, b];
     }
     const num = parseInt(clean, 16);
-    if (Number.isNaN(num)) return [92, 192, 255];
+    if (Number.isNaN(num)) return [111, 168, 201];
     return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
   }
 
@@ -50,8 +50,8 @@
     resize();
 
     const isMobile = width < 768;
-    const nearCount = isMobile ? 70 : 140;
-    const farCount = isMobile ? 90 : 180;
+    const nearCount = isMobile ? 35 : 65;
+    const farCount = isMobile ? 45 : 80;
 
     const makeMotes = (
       count: number,
@@ -73,9 +73,9 @@
     const nearDust = makeMotes(nearCount, 1.1, 2.4, 0.36, 1.0);
     const farDust = makeMotes(farCount, 0.6, 1.4, 0.2, 0.55);
 
-    // Smoothly interpolated primary beam RGB (starts warm gold #e5a93c)
-    let currentRgb: [number, number, number] = [229, 169, 60];
-    let targetRgb: [number, number, number] = [229, 169, 60];
+    // Smoothly interpolated primary beam RGB (starts warm bronze #c99a45)
+    let currentRgb: [number, number, number] = [201, 154, 69];
+    let targetRgb: [number, number, number] = [201, 154, 69];
 
     let observer: IntersectionObserver | null = null;
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-chapter]'));
@@ -85,7 +85,7 @@
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            const accentHex = (entry.target as HTMLElement).dataset.accent || '#5cc0ff';
+            const accentHex = (entry.target as HTMLElement).dataset.accent || '#6fa8c9';
             targetRgb = hexToRgb(accentHex);
           }
         },
@@ -129,7 +129,7 @@
         }
 
         const twinkle = 0.8 + Math.sin(t * 1.1 + m.phase) * 0.2;
-        ctx.fillStyle = `rgba(247, 243, 235, ${(m.alpha * twinkle).toFixed(3)})`;
+        ctx.fillStyle = `rgba(242, 236, 225, ${(m.alpha * twinkle).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
         ctx.fill();
@@ -154,14 +154,14 @@
       const primaryX = width >= 960 ? width * 0.68 : width * 0.5;
       const primaryY = height * 0.38;
       const primaryRadius = Math.max(width, height) * 0.58;
-      const flicker = reducedMotion ? 0.13 : 0.13 + Math.sin(t * 1.9) * 0.018;
+      const flicker = reducedMotion ? 0.065 : 0.065 + Math.sin(t * 1.9) * 0.01;
 
       drawBeam(primaryX, primaryY, primaryRadius, [r, g, b], flicker);
 
       const secondaryX = width >= 960 ? width * 0.26 : width * 0.5;
       const secondaryY = height * 0.68;
       const secondaryRadius = Math.max(width, height) * 0.44;
-      drawBeam(secondaryX, secondaryY, secondaryRadius, [92, 192, 255], 0.08);
+      drawBeam(secondaryX, secondaryY, secondaryRadius, [111, 168, 201], 0.035);
 
       drawDustLayer(farDust, t, !reducedMotion);
       drawDustLayer(nearDust, t, !reducedMotion);

@@ -74,36 +74,44 @@
       </p>
     </div>
 
-    <div class="impact-grid">
-      {#each items as item}
-        <article class="impact-card reveal-block">
-          <span class="ic-year">{item.year}</span>
-          <h3>{item.title}</h3>
+    <div class="impact-table">
+      <div class="impact-thead" aria-hidden="true">
+        <span>Hito / Ley</span>
+        <span>Antes</span>
+        <span>Después</span>
+        <span>Hoy en juego</span>
+      </div>
 
-          <div class="ic-compare">
-            <div class="ic-row before">
-              <span class="ic-tag">Antes</span>
-              <p>{item.before}</p>
-            </div>
-            <div class="ic-row after">
-              <span class="ic-tag">Después</span>
-              <p>{item.after}</p>
-            </div>
-            <div class="ic-row today">
-              <span class="ic-tag">Hoy en juego</span>
-              <p>{item.todayAtStake}</p>
-            </div>
+      {#each items as item}
+        <article class="impact-row reveal-block">
+          <div class="ir-head">
+            <span class="ic-year">{item.year}</span>
+            <h3>{item.title}</h3>
+            {#if item.drawerChapterId}
+              <button
+                type="button"
+                class="ic-debate-btn"
+                onclick={() => openDebate(item.drawerChapterId!)}
+              >
+                Ver balance crítico ↗
+              </button>
+            {/if}
           </div>
 
-          {#if item.drawerChapterId}
-            <button
-              type="button"
-              class="ic-debate-btn"
-              onclick={() => openDebate(item.drawerChapterId!)}
-            >
-              Ver balance crítico ↗
-            </button>
-          {/if}
+          <div class="ir-cell before">
+            <span class="ic-tag">Antes</span>
+            <p>{item.before}</p>
+          </div>
+
+          <div class="ir-cell after">
+            <span class="ic-tag">Después</span>
+            <p>{item.after}</p>
+          </div>
+
+          <div class="ir-cell today">
+            <span class="ic-tag">Hoy en juego</span>
+            <p>{item.todayAtStake}</p>
+          </div>
         </article>
       {/each}
     </div>
@@ -118,9 +126,9 @@
 
 <style>
   .impact-strip {
-    padding: 4.2rem 0;
-    border-top: 1px solid rgba(247, 243, 235, 0.1);
-    background: rgba(10, 14, 22, 0.85);
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
   }
 
   .impact-head {
@@ -133,7 +141,7 @@
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #f0b94a;
+    color: var(--accent-gold);
     margin-bottom: 0.35rem;
   }
 
@@ -141,111 +149,114 @@
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     margin: 0;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .impact-lead {
     font-family: var(--font-serif);
     font-size: 1rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     max-width: 68ch;
     margin: 0.65rem 0 0;
     line-height: 1.5;
   }
 
-  .impact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-    gap: 1rem;
+  .impact-table {
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  .impact-card {
-    padding: 1.25rem;
-    border-radius: 12px;
-    background: rgba(13, 18, 28, 0.92);
-    border: 1px solid rgba(247, 243, 235, 0.12);
+  .impact-thead {
+    display: grid;
+    grid-template-columns: 1.05fr 0.9fr 1.15fr 1.15fr;
+    gap: 1.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+  }
+
+  .impact-row {
+    display: grid;
+    grid-template-columns: 1.05fr 0.9fr 1.15fr 1.15fr;
+    gap: 1.5rem;
+    padding: 1.45rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: start;
+  }
+
+  .impact-row:last-child {
+    border-bottom: none;
+  }
+
+  .ir-head {
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.35rem;
   }
 
   .ic-year {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #5cc0ff;
+    color: var(--accent-gold);
   }
 
   h3 {
     font-family: var(--font-display);
-    font-size: 1.22rem;
+    font-size: 1.28rem;
     margin: 0;
-    color: #f7f3eb;
+    color: var(--text-primary);
+    line-height: 1.15;
   }
 
-  .ic-compare {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    flex-grow: 1;
-  }
-
-  .ic-row {
-    padding: 0.65rem 0.75rem;
-    border-radius: 8px;
-  }
-
-  .ic-row.before {
-    background: rgba(247, 243, 235, 0.03);
-    border-left: 2px solid #8492a6;
-  }
-
-  .ic-row.after {
-    background: rgba(92, 192, 255, 0.08);
-    border-left: 2px solid #5cc0ff;
-  }
-
-  .ic-row.today {
-    background: rgba(240, 185, 74, 0.08);
-    border-left: 2px solid #f0b94a;
-  }
-
-  .ic-tag {
-    display: block;
+  .ir-cell .ic-tag {
+    display: none;
     font-family: var(--font-mono);
     font-size: 0.64rem;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    color: #8492a6;
-    margin-bottom: 0.18rem;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
   }
 
-  .ic-row.after .ic-tag {
-    color: #5cc0ff;
+  .ir-cell.after .ic-tag {
+    color: var(--accent-celeste);
   }
 
-  .ic-row.today .ic-tag {
-    color: #f0b94a;
+  .ir-cell.today .ic-tag {
+    color: var(--accent-gold);
   }
 
-  .ic-row p {
+  .ir-cell p {
     margin: 0;
-    font-size: 0.84rem;
-    color: #c2cbd8;
-    line-height: 1.4;
+    font-size: 0.88rem;
+    line-height: 1.5;
   }
 
-  .ic-row.after p {
-    color: #f7f3eb;
+  .ir-cell.before p {
+    color: var(--text-muted);
+  }
+
+  .ir-cell.after p {
+    color: var(--text-primary);
+  }
+
+  .ir-cell.today p {
+    color: var(--text-secondary);
   }
 
   .ic-debate-btn {
     align-self: flex-start;
+    margin-top: 0.35rem;
     background: transparent;
     border: none;
     padding: 0;
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: #f0b94a;
+    color: var(--accent-celeste);
     cursor: pointer;
   }
 
@@ -253,13 +264,38 @@
     text-decoration: underline;
   }
 
+  @media (max-width: 860px) {
+    .impact-thead {
+      display: none;
+    }
+
+    .impact-row {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding: 1.35rem 0;
+    }
+
+    .ir-cell {
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--border-subtle);
+    }
+
+    .ir-cell.after {
+      border-left-color: var(--accent-celeste);
+    }
+
+    .ir-cell.today {
+      border-left-color: var(--accent-gold);
+    }
+
+    .ir-cell .ic-tag {
+      display: block;
+    }
+  }
+
   @media (max-width: 640px) {
     .impact-strip {
       padding: 3.2rem 0;
-    }
-
-    .impact-grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>

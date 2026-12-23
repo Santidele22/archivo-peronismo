@@ -26,7 +26,7 @@
       code: '01 · PASADO',
       label: 'Fueron',
       timeframe: 'La memoria material · 1945–1955 y 2003–2015',
-      accent: '#f0b94a',
+      accent: '#c99a45',
       headline: 'Cuando el ascenso social dejó de ser una promesa',
       thesis:
         'La frase no nació como eslogan de campaña: surgió de la memoria popular tras 1955 porque millones de familias pasaron, en una sola generación, de la informalidad y el alquiler precario a la casa propia, la universidad y las vacaciones pagas.',
@@ -60,7 +60,7 @@
       code: '02 · PRESENTE',
       label: 'Son',
       timeframe: 'Lo que hoy sigue en pie en tu vida cotidiana',
-      accent: '#5cc0ff',
+      accent: '#6fa8c9',
       headline: 'El piso de derechos que todavía usás todos los días',
       thesis:
         'Incluso quienes critican al peronismo suelen defender en su vida diaria instituciones, coberturas y libertades cívicas que se consolidaron a partir de ese ciclo histórico y hoy forman parte del sentido común argentino.',
@@ -94,7 +94,7 @@
       code: '03 · FUTURO',
       label: 'Serán',
       timeframe: 'Un desafío abierto, no una profecía automática',
-      accent: '#38bdf8',
+      accent: '#8bb8d4',
       headline: 'Solo serán si responde a los problemas de tu generación',
       thesis:
         'El tiempo futuro de la consigna no está garantizado por la historia ni por la mística: depende de la capacidad de actualizar sus respuestas para el siglo XXI y hacerse cargo de sus propias deudas.',
@@ -186,14 +186,16 @@
           {/each}
         </div>
 
-        <div class="hs-counterpoint">
-          <strong>La crítica habitual · Objeción histórica y actual:</strong>
-          {activeStage.counterpoint}
-        </div>
+        <div class="hs-debate-grid">
+          <div class="hs-counterpoint">
+            <strong>La crítica habitual · Objeción histórica y actual</strong>
+            <p>{activeStage.counterpoint}</p>
+          </div>
 
-        <div class="hs-doctrinal-close">
-          <strong>Respuesta doctrinaria:</strong>
-          {activeStage.doctrinalReply}
+          <div class="hs-doctrinal-close">
+            <strong>Respuesta doctrinaria</strong>
+            <p>{activeStage.doctrinalReply}</p>
+          </div>
         </div>
       </div>
     {/if}
@@ -209,9 +211,8 @@
 <style>
   .hd-section {
     padding: 4.8rem 0;
-    border-top: 1px solid rgba(247, 243, 235, 0.12);
-    background: radial-gradient(circle at 15% 15%, rgba(240, 185, 74, 0.08), transparent 48%),
-      rgba(8, 11, 16, 0.96);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-deep);
     scroll-margin-top: 4.5rem;
   }
 
@@ -226,7 +227,7 @@
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #f0b94a;
+    color: var(--accent-gold);
     margin-bottom: 0.5rem;
   }
 
@@ -235,28 +236,28 @@
     font-size: clamp(1.9rem, 3.8vw, 3rem);
     line-height: 1.1;
     margin: 0 0 0.9rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .t-fueron {
-    color: #f0b94a;
+    color: var(--accent-gold);
     font-style: italic;
   }
 
   .t-son {
-    color: #5cc0ff;
+    color: var(--accent-celeste);
     font-style: italic;
   }
 
   .t-seran {
-    color: #38bdf8;
+    color: #8bb8d4;
     font-style: italic;
   }
 
   .hd-lead {
     font-family: var(--font-serif);
     font-size: 1.06rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     margin: 0;
     line-height: 1.58;
   }
@@ -264,34 +265,35 @@
   .hd-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.95rem;
-    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 2rem;
   }
 
   .hd-tab {
     text-align: left;
-    padding: 1.15rem 1.25rem;
-    border-radius: 12px;
-    background: rgba(13, 18, 28, 0.85);
-    border: 1px solid rgba(247, 243, 235, 0.12);
-    border-top: 2px solid transparent;
-    color: #c2cbd8;
+    padding: 1rem 1rem 1.1rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     gap: 0.28rem;
-    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .hd-tab:first-child {
+    padding-left: 0;
   }
 
   .hd-tab:hover {
-    transform: translateY(-2px);
-    border-color: rgba(247, 243, 235, 0.28);
+    color: var(--text-primary);
   }
 
   .hd-tab.active {
-    background: rgba(18, 25, 38, 0.96);
-    border-color: rgba(247, 243, 235, 0.22);
-    border-top: 2px solid var(--tab-accent);
+    border-bottom-color: var(--tab-accent);
+    color: var(--text-primary);
   }
 
   .ht-code {
@@ -302,29 +304,25 @@
 
   .hd-tab strong {
     font-family: var(--font-display);
-    font-size: 1.45rem;
-    color: #f7f3eb;
-    line-height: 1.15;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    color: inherit;
+    line-height: 1.1;
   }
 
   .ht-sub {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .hd-stage {
-    padding: 1.9rem 2rem;
-    border-radius: 14px;
-    background: rgba(13, 18, 28, 0.94);
-    border: 1px solid rgba(247, 243, 235, 0.14);
-    border-top: 2px solid var(--stage-accent);
+    padding: 0;
   }
 
   .hs-top {
-    padding-bottom: 1.35rem;
-    margin-bottom: 1.45rem;
-    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+    padding-bottom: 1.5rem;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .hs-time {
@@ -337,16 +335,16 @@
 
   .hs-top h3 {
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.4rem, 2.5vw, 1.95rem);
     margin: 0 0 0.55rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
     line-height: 1.18;
   }
 
   .hs-thesis {
     font-family: var(--font-serif);
-    font-size: 1.02rem;
-    color: #c2cbd8;
+    font-size: 1.04rem;
+    color: var(--text-secondary);
     margin: 0;
     max-width: 72ch;
     line-height: 1.55;
@@ -355,18 +353,25 @@
   .hs-args {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.1rem;
-    margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.75rem;
   }
 
   .hs-arg-card {
-    padding: 1.15rem 1.2rem;
-    border-radius: 10px;
-    background: rgba(247, 243, 235, 0.03);
-    border: 1px solid rgba(247, 243, 235, 0.09);
+    padding: 1.5rem 1.4rem;
+    border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.5rem;
+  }
+
+  .hs-arg-card:first-child {
+    padding-left: 0;
+  }
+
+  .hs-arg-card:last-child {
+    border-right: none;
+    padding-right: 0;
   }
 
   .ha-head {
@@ -384,51 +389,71 @@
   }
 
   .ha-src {
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .hs-arg-card h4 {
     font-family: var(--font-display);
-    font-size: 1.08rem;
+    font-size: 1.12rem;
     margin: 0;
-    color: #f7f3eb;
+    color: var(--text-primary);
     line-height: 1.25;
   }
 
   .hs-arg-card p {
     margin: 0;
-    font-size: 0.86rem;
-    color: #c2cbd8;
-    line-height: 1.5;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.52;
+  }
+
+  .hs-debate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .hs-counterpoint {
-    padding: 1rem 1.2rem;
-    border-radius: 10px;
-    background: rgba(224, 122, 95, 0.07);
-    border-left: 3px solid #e07a5f;
+    padding: 1.35rem 1.5rem 1.35rem 0;
+    border-top: 2px solid var(--accent-terracotta);
+    border-right: 1px solid var(--border-subtle);
     font-size: 0.9rem;
-    color: #c2cbd8;
-    line-height: 1.52;
+    color: var(--text-secondary);
+    line-height: 1.54;
   }
 
   .hs-counterpoint strong {
-    color: #f7f3eb;
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-terracotta);
+    margin-bottom: 0.45rem;
+  }
+
+  .hs-counterpoint p,
+  .hs-doctrinal-close p {
+    margin: 0;
   }
 
   .hs-doctrinal-close {
-    margin-top: 0.85rem;
-    padding: 1rem 1.2rem;
-    border-radius: 10px;
-    background: rgba(92, 192, 255, 0.08);
-    border-left: 3px solid #5cc0ff;
+    padding: 1.35rem 1.5rem;
+    background: var(--bg-midnight);
+    border-top: 2px solid var(--accent-celeste);
     font-size: 0.9rem;
-    color: #f7f3eb;
-    line-height: 1.52;
+    color: var(--text-primary);
+    line-height: 1.54;
   }
 
   .hs-doctrinal-close strong {
-    color: #5cc0ff;
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-celeste);
+    margin-bottom: 0.45rem;
   }
 
   @media (max-width: 900px) {
@@ -437,36 +462,48 @@
       gap: 0.5rem;
     }
 
-    .hs-args {
+    .hs-args,
+    .hs-debate-grid {
       grid-template-columns: 1fr;
     }
 
-    .hd-stage {
-      padding: 1.4rem 1.25rem;
+    .hs-arg-card {
+      padding: 1.25rem 0;
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hs-arg-card:last-child {
+      border-bottom: none;
+    }
+
+    .hs-counterpoint {
+      padding: 1.25rem 0;
+      border-right: none;
+    }
+
+    .hs-doctrinal-close {
+      padding: 1.25rem;
     }
   }
 
   @media (max-width: 640px) {
     .hd-section {
-      padding: 3.2rem 0;
+      padding: 3.4rem 0;
     }
 
     .hd-tab {
-      padding: 0.75rem 0.6rem;
+      padding: 0.75rem 0.5rem;
       align-items: center;
       text-align: center;
     }
 
     .hd-tab strong {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
     }
 
     .ht-sub {
       display: none;
-    }
-
-    .hd-stage {
-      padding: 1.25rem 1.1rem;
     }
   }
 </style>

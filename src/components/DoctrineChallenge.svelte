@@ -200,8 +200,8 @@
 <style>
   .challenge-section {
     padding: 4.8rem 0 5.5rem;
-    border-top: 1px solid rgba(247, 243, 235, 0.12);
-    background: rgba(8, 11, 16, 0.9);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
     scroll-margin-top: 4.5rem;
   }
 
@@ -220,7 +220,7 @@
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #f0b94a;
+    color: var(--accent-gold);
     margin-bottom: 0.35rem;
   }
 
@@ -228,13 +228,13 @@
     font-family: var(--font-display);
     font-size: clamp(1.85rem, 3.5vw, 2.75rem);
     margin: 0 0 0.45rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
     line-height: 1.08;
   }
 
   .ch-sub {
     font-family: var(--font-serif);
-    color: #c2cbd8;
+    color: var(--text-secondary);
     font-size: 1rem;
     margin: 0;
     max-width: 60ch;
@@ -242,25 +242,29 @@
 
   .mode-switch {
     display: flex;
-    gap: 0.5rem;
+    gap: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .mode-btn {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    padding: 0.52rem 1rem;
-    border-radius: 999px;
-    border: 1px solid rgba(247, 243, 235, 0.16);
-    background: rgba(13, 18, 28, 0.85);
-    color: #c2cbd8;
+    font-size: 0.74rem;
+    padding: 0.55rem 0.15rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .mode-btn:hover {
+    color: var(--text-primary);
   }
 
   .mode-btn.active {
-    background: #5cc0ff;
-    color: #060a10;
-    border-color: #5cc0ff;
+    color: var(--text-primary);
+    border-bottom-color: var(--accent-celeste);
     font-weight: 600;
   }
 
@@ -299,24 +303,24 @@
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 14px;
+    border-radius: var(--radius-md);
     padding: 1.35rem 1.4rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: rgba(13, 18, 28, 0.94);
-    border: 1px solid rgba(247, 243, 235, 0.14);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    background: var(--bg-deep);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
   }
 
   .flip-front:hover {
-    border-color: rgba(92, 192, 255, 0.45);
+    border-color: var(--border-accent);
   }
 
   .flip-back {
     transform: rotateY(180deg);
-    background: rgba(15, 22, 34, 0.98);
-    border-color: rgba(92, 192, 255, 0.42);
+    background: var(--bg-surface-strong);
+    border-color: var(--border-accent);
     gap: 0.7rem;
     overflow-y: auto;
   }
@@ -329,12 +333,12 @@
   }
 
   .ff-tag {
-    color: #5cc0ff;
+    color: var(--accent-celeste);
     text-transform: uppercase;
   }
 
   .ff-year {
-    color: #f0b94a;
+    color: var(--accent-gold);
   }
 
   .flip-front blockquote {
@@ -343,7 +347,7 @@
     font-style: italic;
     font-size: 1.12rem;
     line-height: 1.42;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .ff-bottom {
@@ -352,31 +356,31 @@
     align-items: center;
     gap: 0.5rem;
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(247, 243, 235, 0.08);
+    border-top: 1px solid var(--border-subtle);
   }
 
   .ff-author {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
   }
 
   .ff-hint {
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .fb-block {
     padding: 0.65rem 0.75rem;
-    border-radius: 8px;
-    background: rgba(92, 192, 255, 0.08);
-    border-left: 2px solid #5cc0ff;
+    border-radius: var(--radius-sm);
+    background: rgba(111, 168, 201, 0.08);
+    border-left: 2px solid var(--accent-celeste);
   }
 
   .fb-block.critic {
-    background: rgba(240, 185, 74, 0.08);
-    border-left-color: #f0b94a;
+    background: rgba(201, 154, 69, 0.08);
+    border-left-color: var(--accent-gold);
   }
 
   .fb-label {
@@ -384,37 +388,38 @@
     font-family: var(--font-mono);
     font-size: 0.66rem;
     text-transform: uppercase;
-    color: #f7f3eb;
+    color: var(--text-primary);
     margin-bottom: 0.2rem;
   }
 
   .fb-block p {
     margin: 0;
     font-size: 0.82rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     line-height: 1.4;
   }
 
   /* Interactive Quiz */
   .quiz-box {
     max-width: 780px;
-    padding: 1.8rem 2rem;
-    border-radius: 14px;
-    background: rgba(13, 18, 28, 0.94);
-    border: 1px solid rgba(247, 243, 235, 0.14);
+    padding: 1.9rem 2rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-midnight);
+    border: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--accent-gold);
   }
 
   .quiz-progress-track {
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(247, 243, 235, 0.1);
+    height: 3px;
+    border-radius: 0;
+    background: var(--border-subtle);
     overflow: hidden;
     margin-bottom: 1.25rem;
   }
 
   .quiz-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #f0b94a, #5cc0ff);
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-celeste));
     transition: width 0.25s ease;
   }
 
@@ -423,7 +428,7 @@
     justify-content: space-between;
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    color: #8492a6;
+    color: var(--text-muted);
     margin-bottom: 0.75rem;
   }
 
@@ -431,7 +436,7 @@
     font-family: var(--font-display);
     font-size: 1.42rem;
     margin: 0 0 1.25rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
     line-height: 1.25;
   }
 
@@ -446,10 +451,10 @@
     align-items: center;
     gap: 0.85rem;
     padding: 0.85rem 1rem;
-    border-radius: 10px;
-    border: 1px solid rgba(247, 243, 235, 0.14);
-    background: rgba(247, 243, 235, 0.03);
-    color: #f7f3eb;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: rgba(242, 236, 225, 0.025);
+    color: var(--text-primary);
     text-align: left;
     font-size: 0.94rem;
     cursor: pointer;
@@ -457,61 +462,61 @@
   }
 
   .quiz-opt:hover:not(:disabled) {
-    border-color: #5cc0ff;
-    background: rgba(92, 192, 255, 0.1);
+    border-color: var(--accent-celeste);
+    background: rgba(111, 168, 201, 0.1);
   }
 
   .quiz-opt.correct {
     border-color: #4ade80;
-    background: rgba(74, 222, 128, 0.14);
+    background: rgba(74, 222, 128, 0.12);
   }
 
   .quiz-opt.wrong {
-    border-color: #f87171;
-    background: rgba(248, 113, 113, 0.14);
+    border-color: var(--accent-terracotta);
+    background: rgba(196, 104, 79, 0.14);
   }
 
   .opt-letter {
     width: 26px;
     height: 26px;
-    border-radius: 6px;
-    background: rgba(247, 243, 235, 0.08);
+    border-radius: var(--radius-sm);
+    background: rgba(242, 236, 225, 0.08);
     display: grid;
     place-items: center;
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    color: #f0b94a;
+    color: var(--accent-gold);
     flex-shrink: 0;
   }
 
   .quiz-feedback {
     margin-top: 1.25rem;
     padding: 1rem 1.15rem;
-    border-radius: 10px;
-    background: rgba(92, 192, 255, 0.08);
-    border-left: 3px solid #5cc0ff;
+    border-radius: var(--radius-sm);
+    background: rgba(111, 168, 201, 0.08);
+    border-left: 2px solid var(--accent-celeste);
   }
 
   .quiz-feedback p {
     margin: 0 0 0.4rem;
     font-size: 0.92rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .qf-src {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #8492a6;
+    color: var(--text-muted);
     margin-bottom: 0.85rem;
   }
 
   .quiz-next-btn {
     padding: 0.65rem 1.15rem;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: none;
-    background: #5cc0ff;
-    color: #060a10;
+    background: var(--accent-celeste);
+    color: var(--bg-deep);
     font-weight: 700;
     font-size: 0.86rem;
     cursor: pointer;
@@ -526,7 +531,7 @@
     display: inline-block;
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    color: #f0b94a;
+    color: var(--accent-gold);
     margin-bottom: 0.5rem;
   }
 
@@ -534,11 +539,11 @@
     font-family: var(--font-display);
     font-size: 1.85rem;
     margin: 0 0 0.5rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .quiz-result p {
-    color: #c2cbd8;
+    color: var(--text-secondary);
     margin: 0 0 1.25rem;
   }
 

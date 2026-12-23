@@ -19,9 +19,9 @@ export interface EraProfile {
 
 export const ERA_PROFILES: Record<EraAudioId, EraProfile> = {
   hero: {
-    label: 'Archivo · 1953',
-    credit: 'Noticiero IAME 1953 · AGN / Wikimedia Commons',
-    trackPath: '/audio/noticiero-1953.mp3',
+    label: 'Perón · 1945',
+    credit: 'Juan D. Perón · «Únanse», 17 de octubre de 1945 (Radio Nacional)',
+    trackPath: '/audio/peron-1945.mp3',
   },
   gestacion: {
     label: 'Perón · 1945',

@@ -77,8 +77,8 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
         <div>
           <h3>Navegación</h3>
           <ul>
-            <li><a href={withBase('/')} style="color: #5cc0ff;">← Volver a la Línea Histórica (1930–Presente)</a></li>
-            <li><a href={withBase('/#protagonistas')} style="color: #5cc0ff;">Galería de Protagonistas</a></li>
+            <li><a href={withBase('/')} style="color: var(--accent-celeste);">← Volver a la Línea Histórica (1930–Presente)</a></li>
+            <li><a href={withBase('/#protagonistas')} style="color: var(--accent-celeste);">Galería de Protagonistas</a></li>
           </ul>
         </div>
       </div>
@@ -121,9 +121,9 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
     left: 0;
     right: 0;
     z-index: 30;
-    background: rgba(8, 11, 16, 0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+    background: rgba(9, 10, 12, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .subpage-nav-inner {
@@ -140,7 +140,7 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
   .back-link {
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    color: #5cc0ff;
+    color: var(--accent-celeste);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -158,14 +158,14 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
   .subpage-anchors a {
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     text-decoration: none;
     transition: color 0.18s ease;
   }
 
   .subpage-anchors a:hover,
   .subpage-anchors a.is-active {
-    color: #f0b94a;
+    color: var(--accent-gold);
   }
 
   .philo-hero {
@@ -175,7 +175,7 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
     align-items: flex-end;
     padding: 7.5rem 0 4rem;
     overflow: hidden;
-    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .philo-hero-bg {
@@ -189,15 +189,15 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
     height: 100%;
     object-fit: cover;
     object-position: center 22%;
-    filter: grayscale(40%) contrast(1.1) brightness(0.45);
+    filter: grayscale(44%) contrast(1.1) brightness(0.42);
   }
 
   .philo-hero-scrim {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgba(8, 11, 16, 0.94) 0%, rgba(8, 11, 16, 0.74) 55%, rgba(8, 11, 16, 0.42) 100%),
-      linear-gradient(180deg, rgba(8, 11, 16, 0.55) 0%, rgba(8, 11, 16, 0.25) 45%, rgba(8, 11, 16, 0.96) 100%);
+      linear-gradient(90deg, rgba(9, 10, 12, 0.94) 0%, rgba(9, 10, 12, 0.74) 55%, rgba(9, 10, 12, 0.42) 100%),
+      linear-gradient(180deg, rgba(9, 10, 12, 0.55) 0%, rgba(9, 10, 12, 0.25) 45%, rgba(9, 10, 12, 0.96) 100%);
   }
 
   .philo-hero-watermark {
@@ -210,7 +210,7 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
     font-size: clamp(5.5rem, 16vw, 13rem);
     line-height: 0.86;
     letter-spacing: -0.03em;
-    color: rgba(247, 243, 235, 0.045);
+    color: rgba(242, 236, 225, 0.045);
     pointer-events: none;
     user-select: none;
   }
@@ -226,12 +226,12 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
     font-size: clamp(2.6rem, 5.8vw, 4.6rem);
     line-height: 1.02;
     margin: 0 0 1rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .philo-hero h1 span {
     display: block;
-    color: #5cc0ff;
+    color: var(--accent-celeste);
     font-style: italic;
     font-weight: 600;
   }
@@ -239,7 +239,7 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
   .philo-hero-lead {
     font-family: var(--font-serif);
     font-size: clamp(1.05rem, 1.6vw, 1.24rem);
-    color: #c2cbd8;
+    color: var(--text-secondary);
     max-width: 58ch;
     margin: 0 0 1.75rem;
   }
@@ -273,14 +273,14 @@ import DoctrineChallenge from '../components/DoctrineChallenge.svelte';
     .subpage-anchors a {
       white-space: nowrap;
       padding: 0.35rem 0.7rem;
-      border-radius: 999px;
-      background: rgba(247, 243, 235, 0.05);
-      border: 1px solid rgba(247, 243, 235, 0.12);
+      border-radius: var(--radius-sm);
+      background: rgba(242, 236, 225, 0.04);
+      border: 1px solid var(--border-subtle);
     }
 
     .subpage-anchors a.is-active {
-      border-color: #f0b94a;
-      background: rgba(240, 185, 74, 0.12);
+      border-color: var(--accent-gold);
+      background: rgba(201, 154, 69, 0.12);
     }
 
     .philo-hero {

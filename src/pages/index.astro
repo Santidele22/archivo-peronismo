@@ -77,7 +77,7 @@ const navChapters = CHAPTERS.map((c) => ({
   <ChapterDrawer client:load chapters={CHAPTERS} />
 
   <main id="top" class="content-layer">
-    <!-- Cinematic Parallax Hero with Archival Video -->
+    <!-- Full-Bleed Archival Video Hero -->
     <section class="hero-cinema parallax-banner">
       <div class="hero-bg-wrap">
         <video
@@ -94,37 +94,61 @@ const navChapters = CHAPTERS.map((c) => ({
       </div>
 
       <div class="container">
-        <div class="hero-stage">
-          <div class="hero-copy">
-            <div class="catalog-pill">
-              <span class="catalog-dot" aria-hidden="true"></span>
-              <span>Archivo Doctrinario · Con datos, fuentes y postura</span>
+        <div class="hero-masthead">
+          <span>EXPEDIENTE HISTÓRICO // 1880—2026</span>
+          <span>ARCHIVO AUDIOVISUAL · AGN · RTA · BCN</span>
+        </div>
+
+        <div class="hero-editorial">
+          <div class="catalog-pill">
+            <span class="catalog-dot" aria-hidden="true"></span>
+            <span>Archivo Doctrinario · Con datos, fuentes y postura</span>
+          </div>
+
+          <h1>
+            Historia viva del peronismo,
+            <span>del siglo XX a hoy.</span>
+          </h1>
+
+          <div class="hero-tricolor-rule" aria-hidden="true">
+            <span class="tr-celeste"></span>
+            <span class="tr-bone"></span>
+            <span class="tr-gold"></span>
+          </div>
+
+          <p class="hero-hook">
+            Ochenta años de disputa entre un país para pocos y un país con trabajo, industria y
+            movilidad social. Fuentes oficiales, discursos originales y todas las críticas sobre
+            la mesa para discutir en serio.
+          </p>
+
+          <div class="hero-actions">
+            <a href={`#${CHAPTERS[0].id}`} class="btn-primary">
+              Entrar a la historia ↓
+            </a>
+            <a href={withBase('/filosofia')} class="btn-secondary">
+              Ideas, videos y debate ↗
+            </a>
+          </div>
+
+          <div class="hero-facts" aria-label="Cifras clave del archivo">
+            <div class="hf-item">
+              <strong>~50%</strong>
+              <span>Ingreso asalariado (1948–54)</span>
             </div>
-
-            <h1>
-              Historia viva del peronismo,
-              <span>del siglo XX a hoy.</span>
-            </h1>
-
-            <p class="hero-hook">
-              Ochenta años de disputa entre un país para pocos y un país con trabajo, industria y
-              movilidad social. Fuentes oficiales, discursos originales y todas las críticas sobre
-              la mesa para discutir en serio.
-            </p>
-
-            <div class="hero-actions">
-              <a href={`#${CHAPTERS[0].id}`} class="btn-primary">
-                Entrar a la historia ↓
-              </a>
-              <a href={withBase('/filosofia')} class="btn-secondary">
-                Ideas, videos y debate ↗
-              </a>
+            <div class="hf-item">
+              <strong>18 años</strong>
+              <span>Proscripción (1955–73)</span>
+            </div>
+            <div class="hf-item">
+              <strong>38%</strong>
+              <span>Años gobernados (1946–2026)</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-bottom-bar">
-          <div class="video-control-chip">
+        <div class="hero-footer-strip">
+          <div class="hero-reel-bar">
             <button type="button" id="video-toggle-btn" class="video-toggle-btn">
               ⏸ Pausar
             </button>

@@ -220,36 +220,34 @@
     font-family: var(--font-mono);
     font-size: 0.72rem;
     padding: 0.42rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid rgba(243, 237, 226, 0.22);
-    background: rgba(12, 17, 24, 0.65);
-    color: #c2cbd8;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: rgba(17, 19, 23, 0.78);
+    color: var(--text-secondary);
     cursor: pointer;
     white-space: nowrap;
     transition:
       color 0.2s ease,
       border-color 0.2s ease,
-      background-color 0.2s ease,
-      box-shadow 0.2s ease;
+      background-color 0.2s ease;
   }
 
   .audio-chip:hover {
-    color: #f3ede2;
-    border-color: rgba(243, 237, 226, 0.4);
-    background: rgba(243, 237, 226, 0.08);
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+    background: rgba(242, 236, 225, 0.06);
   }
 
   .audio-chip.is-active {
-    color: #f7f3eb;
-    border-color: rgba(92, 192, 255, 0.65);
-    background: rgba(92, 192, 255, 0.14);
-    box-shadow: 0 0 14px rgba(92, 192, 255, 0.18);
+    color: var(--text-primary);
+    border-color: var(--accent-celeste);
+    background: rgba(111, 168, 201, 0.14);
   }
 
   .audio-chip.is-ready {
-    color: #5cc0ff;
-    border-color: rgba(92, 192, 255, 0.42);
-    background: rgba(92, 192, 255, 0.08);
+    color: var(--accent-celeste);
+    border-color: var(--border-accent);
+    background: rgba(111, 168, 201, 0.08);
   }
 
   .audio-chip.is-compact {
@@ -271,9 +269,9 @@
   }
 
   .eq-bar {
-    width: 2.5px;
-    border-radius: 2px;
-    background: #5cc0ff;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--accent-celeste);
     height: 5px;
     animation: eqPulse 0.9s ease-in-out infinite alternate;
   }

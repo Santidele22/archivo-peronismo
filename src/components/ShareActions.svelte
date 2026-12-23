@@ -53,7 +53,7 @@
   .share-bar {
     margin-top: 1.25rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(247, 243, 235, 0.1);
+    border-top: 1px solid var(--border-subtle);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -64,7 +64,7 @@
   .share-label {
     font-family: var(--font-mono);
     font-size: 0.74rem;
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .share-actions {
@@ -75,31 +75,31 @@
 
   .share-btn {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     padding: 0.38rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid rgba(247, 243, 235, 0.16);
-    background: rgba(13, 18, 28, 0.85);
-    color: #f7f3eb;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
 
   .share-btn.whatsapp {
-    border-color: rgba(37, 211, 102, 0.42);
-    color: #7ee8a2;
-    background: rgba(37, 211, 102, 0.08);
+    border-color: rgba(74, 158, 108, 0.45);
+    color: #84c99e;
+    background: rgba(74, 158, 108, 0.08);
   }
 
   .share-btn.whatsapp:hover {
-    border-color: #25d366;
-    background: rgba(37, 211, 102, 0.18);
+    border-color: #5cb57f;
+    background: rgba(74, 158, 108, 0.16);
   }
 
   .share-btn.copy:hover {
-    border-color: #5cc0ff;
-    background: rgba(92, 192, 255, 0.14);
-    color: #5cc0ff;
+    border-color: var(--accent-celeste);
+    background: rgba(111, 168, 201, 0.12);
+    color: var(--accent-celeste);
   }
 
   @media (max-width: 480px) {

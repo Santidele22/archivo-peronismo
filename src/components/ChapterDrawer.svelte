@@ -163,8 +163,8 @@
     position: fixed;
     inset: 0;
     z-index: 70;
-    background: rgba(5, 8, 13, 0.78);
-    backdrop-filter: blur(8px);
+    background: rgba(9, 10, 12, 0.82);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: flex-end;
   }
@@ -173,11 +173,11 @@
     width: min(560px, 100vw);
     height: 100vh;
     height: 100dvh;
-    background: #0d121c;
-    border-left: 1px solid rgba(247, 243, 235, 0.14);
+    background: var(--bg-elevated);
+    border-left: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    color: #f7f3eb;
+    color: var(--text-primary);
     box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
     animation: slideIn 0.24s ease-out;
   }
@@ -199,7 +199,7 @@
     align-items: flex-start;
     gap: 1rem;
     padding: 1.5rem 1.75rem 1.2rem;
-    border-bottom: 1px solid rgba(247, 243, 235, 0.1);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .drawer-code {
@@ -220,10 +220,10 @@
   }
 
   .drawer-close {
-    background: rgba(247, 243, 235, 0.08);
-    border: 1px solid rgba(247, 243, 235, 0.16);
-    color: #f7f3eb;
-    border-radius: 8px;
+    background: rgba(242, 236, 225, 0.06);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
     width: 34px;
     height: 34px;
     flex-shrink: 0;
@@ -231,7 +231,7 @@
   }
 
   .drawer-close:hover {
-    background: rgba(247, 243, 235, 0.16);
+    background: rgba(242, 236, 225, 0.14);
   }
 
   .drawer-body {
@@ -245,11 +245,11 @@
 
   .drawer-note {
     padding: 0.9rem 1.1rem;
-    border-left: 3px solid #94a3b8;
-    background: rgba(148, 163, 184, 0.1);
+    border-left: 2px solid var(--accent-slate);
+    background: rgba(138, 143, 152, 0.1);
     font-size: 0.88rem;
-    color: #c2cbd8;
-    border-radius: 0 6px 6px 0;
+    color: var(--text-secondary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   }
 
   .drawer-section h3 {
@@ -257,7 +257,7 @@
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #8492a6;
+    color: var(--text-muted);
     margin: 0 0 0.85rem;
   }
 
@@ -269,16 +269,16 @@
 
   .drawer-verdad {
     padding: 0.8rem 0.9rem;
-    border-radius: 8px;
-    background: rgba(92, 192, 255, 0.06);
-    border: 1px solid rgba(92, 192, 255, 0.22);
+    border-radius: var(--radius-sm);
+    background: rgba(111, 168, 201, 0.06);
+    border: 1px solid rgba(111, 168, 201, 0.22);
   }
 
   .drawer-verdad span {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    color: #5cc0ff;
+    color: var(--accent-celeste);
     margin-bottom: 0.25rem;
   }
 
@@ -298,9 +298,9 @@
   .drawer-source-card {
     display: block;
     padding: 0.95rem 1.1rem;
-    border-radius: 10px;
-    background: rgba(247, 243, 235, 0.03);
-    border: 1px solid rgba(247, 243, 235, 0.12);
+    border-radius: var(--radius-sm);
+    background: rgba(242, 236, 225, 0.025);
+    border: 1px solid var(--border-subtle);
     text-decoration: none;
     color: inherit;
     transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -308,7 +308,7 @@
 
   .drawer-source-card:hover {
     border-color: var(--drawer-accent);
-    background: rgba(92, 192, 255, 0.08);
+    background: rgba(111, 168, 201, 0.08);
   }
 
   .ds-top {
@@ -320,11 +320,11 @@
   }
 
   .ds-repo {
-    color: #5cc0ff;
+    color: var(--accent-celeste);
   }
 
   .ds-fmt {
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .drawer-source-card strong {
@@ -336,13 +336,13 @@
   .drawer-source-card p {
     margin: 0 0 0.45rem;
     font-size: 0.83rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
   }
 
   .ds-cta {
     font-family: var(--font-mono);
     font-size: 0.72rem;
-    color: #f0b94a;
+    color: var(--accent-gold);
   }
 
   .drawer-tabs {
@@ -356,24 +356,24 @@
     font-family: var(--font-mono);
     font-size: 0.72rem;
     padding: 0.38rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid rgba(247, 243, 235, 0.16);
-    background: rgba(247, 243, 235, 0.04);
-    color: #c2cbd8;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: rgba(242, 236, 225, 0.03);
+    color: var(--text-secondary);
     cursor: pointer;
   }
 
   .drawer-tab.active {
-    background: rgba(92, 192, 255, 0.16);
+    background: rgba(111, 168, 201, 0.14);
     border-color: var(--drawer-accent);
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .drawer-debate {
     padding: 1rem 1.1rem;
-    border-radius: 10px;
-    background: rgba(247, 243, 235, 0.03);
-    border: 1px solid rgba(247, 243, 235, 0.1);
+    border-radius: var(--radius-sm);
+    background: rgba(242, 236, 225, 0.025);
+    border: 1px solid var(--border-subtle);
   }
 
   .dd-attr {
@@ -388,14 +388,14 @@
     font-family: var(--font-serif);
     font-size: 0.96rem;
     margin: 0 0 0.6rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .drawer-debate ul {
     margin: 0;
     padding-left: 1.1rem;
     font-size: 0.86rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
   }
 
   .drawer-debate li {

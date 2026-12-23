@@ -18,7 +18,7 @@
       years: '1946–1955 · 1973–1976',
       approxYears: 12,
       pct: 15,
-      color: '#5cc0ff',
+      color: '#6fa8c9',
       summary:
         'Primeras dos presidencias (derrocadas en 1955) y tercer gobierno tras 18 años de proscripción (interrumpido en 1976).',
     },
@@ -28,7 +28,7 @@
       years: '1955–1958 · 1966–1973 · 1976–1983',
       approxYears: 17,
       pct: 21,
-      color: '#e07a5f',
+      color: '#c4684f',
       summary:
         'Gobiernos de facto que proscribieron al peronismo durante 18 años y aplicaron planes económicos propios, incluida la última dictadura.',
     },
@@ -38,7 +38,7 @@
       years: '1958–1966 · 1983–1989 · 1999–2001 · 2015–2019 · 2023–Hoy',
       approxYears: 22,
       pct: 28,
-      color: '#f0b94a',
+      color: '#c99a45',
       summary:
         'Presidencias radicales, desarrollistas, Cambiemos (Macri 2015–2019) y La Libertad Avanza (Milei 2023–presente), con programas muy distintos entre sí.',
     },
@@ -48,7 +48,7 @@
       years: '1989–1999',
       approxYears: 10,
       pct: 13,
-      color: '#94a3b8',
+      color: '#8a8f98',
       summary:
         'Gobierno electo por el PJ que aplicó privatizaciones, convertibilidad y apertura comercial — eje del debate sobre si rompió o no con la doctrina.',
     },
@@ -58,7 +58,7 @@
       years: '2001–2015 · 2019–2023',
       approxYears: 18,
       pct: 23,
-      color: '#38bdf8',
+      color: '#4f8db3',
       summary:
         'Incluye la transición de Duhalde, los tres mandatos de Néstor y Cristina (2003–2015) y el gobierno del Frente de Todos (Alberto Fernández, 2019–2023).',
     },
@@ -135,13 +135,11 @@
           style={`--seg-color: ${s.color}`}
           onclick={() => (selectedId = selectedId === s.id ? 'all' : s.id)}
         >
-          <div class="sc-top">
-            <span class="sc-dot" aria-hidden="true"></span>
-            <span class="sc-years">{s.years}</span>
-            <strong class="sc-num">~{s.approxYears} años</strong>
-          </div>
+          <span class="sc-dot" aria-hidden="true"></span>
+          <span class="sc-years">{s.years}</span>
           <h3>{s.label}</h3>
           <p>{s.summary}</p>
+          <strong class="sc-num">~{s.approxYears} años</strong>
         </button>
       {/each}
     </div>
@@ -169,9 +167,11 @@
 
 <style>
   .seventy-section {
-    padding: 4.5rem 0;
-    border-top: 1px solid rgba(247, 243, 235, 0.12);
-    background: rgba(9, 13, 20, 0.94);
+    padding: 4.8rem 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
   }
 
   .seventy-head {
@@ -185,7 +185,7 @@
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #f0b94a;
+    color: var(--accent-gold);
     margin-bottom: 0.4rem;
   }
 
@@ -194,13 +194,13 @@
     font-size: clamp(1.85rem, 3.6vw, 2.8rem);
     line-height: 1.08;
     margin: 0 0 0.75rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
   }
 
   .seventy-lead {
     font-family: var(--font-serif);
     font-size: 1.06rem;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     margin: 0;
     line-height: 1.55;
   }
@@ -208,74 +208,70 @@
   .myth-score-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+    border-top: 1px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.75rem;
   }
 
   .mss-item {
-    padding: 0.85rem 1rem;
-    border-radius: 10px;
-    background: rgba(13, 18, 28, 0.92);
-    border: 1px solid rgba(247, 243, 235, 0.12);
+    padding: 1.25rem 1.35rem;
+    border-right: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.3rem;
+  }
+
+  .mss-item:first-child {
+    padding-left: 0;
+  }
+
+  .mss-item:last-child {
+    border-right: none;
+    padding-right: 0;
   }
 
   .mss-item strong {
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.15;
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    line-height: 1.05;
   }
 
   .mss-item span {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: #c2cbd8;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
     line-height: 1.35;
   }
 
-  .mss-nonperonist {
-    border-left: 3px solid #f0b94a;
-  }
-
   .mss-nonperonist strong {
-    color: #f0b94a;
-  }
-
-  .mss-neoliberal {
-    border-left: 3px solid #94a3b8;
+    color: var(--accent-gold);
   }
 
   .mss-neoliberal strong {
-    color: #94a3b8;
-  }
-
-  .mss-peronist {
-    border-left: 3px solid #5cc0ff;
+    color: var(--accent-slate);
   }
 
   .mss-peronist strong {
-    color: #5cc0ff;
+    color: var(--accent-celeste);
   }
 
   .seventy-bar-wrap {
-    margin-bottom: 1.6rem;
+    margin-bottom: 1.85rem;
   }
 
   .seventy-bar {
     display: flex;
-    height: 44px;
-    border-radius: 10px;
+    height: 54px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    border: 1px solid rgba(247, 243, 235, 0.16);
-    background: #06090e;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-deep);
   }
 
   .bar-seg {
     border: none;
     background: var(--seg-color);
-    color: #060a10;
+    color: #090a0c;
     font-family: var(--font-mono);
     font-size: 0.74rem;
     font-weight: 700;
@@ -283,7 +279,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-right: 1px solid rgba(6, 10, 16, 0.45);
+    border-right: 1px solid rgba(9, 10, 12, 0.5);
     transition: opacity 0.25s ease, filter 0.25s ease;
   }
 
@@ -296,7 +292,7 @@
   }
 
   .bar-seg:hover {
-    filter: brightness(1.1);
+    filter: brightness(1.08);
   }
 
   .bar-caption {
@@ -306,14 +302,14 @@
     margin-top: 0.55rem;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #8492a6;
+    color: var(--text-muted);
   }
 
   .reset-btn {
     background: transparent;
-    border: 1px solid rgba(92, 192, 255, 0.4);
-    color: #5cc0ff;
-    border-radius: 999px;
+    border: 1px solid var(--border-accent);
+    color: var(--accent-celeste);
+    border-radius: var(--radius-sm);
     padding: 0.18rem 0.65rem;
     font-family: var(--font-mono);
     font-size: 0.68rem;
@@ -321,119 +317,146 @@
   }
 
   .slices-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 0.9rem;
-    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.65rem;
   }
 
   .slice-card {
     text-align: left;
-    padding: 1.05rem 1.1rem;
-    border-radius: 12px;
-    background: rgba(13, 18, 28, 0.92);
-    border: 1px solid rgba(247, 243, 235, 0.12);
+    padding: 1rem 0.75rem;
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: border-color 0.2s ease, opacity 0.25s ease, transform 0.2s ease;
+    display: grid;
+    grid-template-columns: 8px 180px 210px 1fr auto;
+    align-items: baseline;
+    gap: 1rem 1.25rem;
+    transition: background-color 0.2s ease, opacity 0.25s ease;
+  }
+
+  .slice-card:last-child {
+    border-bottom: none;
   }
 
   .slice-card:hover,
   .slice-card.active {
-    border-color: var(--seg-color);
-    transform: translateY(-2px);
+    background: var(--bg-midnight);
   }
 
   .slice-card.dimmed {
-    opacity: 0.42;
-  }
-
-  .sc-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
+    opacity: 0.36;
   }
 
   .sc-dot {
     width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    height: 14px;
+    border-radius: 1px;
     background: var(--seg-color);
-    flex-shrink: 0;
+    align-self: center;
   }
 
   .sc-years {
-    color: #8492a6;
-    flex-grow: 1;
-  }
-
-  .sc-num {
-    color: var(--seg-color);
-    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
   }
 
   .slice-card h3 {
     font-family: var(--font-display);
-    font-size: 1.08rem;
-    margin: 0 0 0.4rem;
-    color: #f7f3eb;
+    font-size: 1.06rem;
+    margin: 0;
+    color: var(--text-primary);
     line-height: 1.2;
   }
 
   .slice-card p {
     margin: 0;
-    font-size: 0.82rem;
-    color: #c2cbd8;
-    line-height: 1.42;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.44;
+  }
+
+  .sc-num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--seg-color);
+    white-space: nowrap;
   }
 
   .slice-focus-banner {
     padding: 0.85rem 1.1rem;
-    border-radius: 10px;
-    background: rgba(92, 192, 255, 0.08);
-    border-left: 3px solid #5cc0ff;
+    background: var(--bg-midnight);
+    border-left: 2px solid var(--accent-celeste);
     font-size: 0.9rem;
-    color: #f7f3eb;
+    color: var(--text-primary);
     margin-bottom: 1.25rem;
   }
 
   .seventy-balance {
     margin: 0;
-    padding: 1rem 1.2rem;
-    border-radius: 10px;
-    background: rgba(247, 243, 235, 0.03);
-    border: 1px solid rgba(247, 243, 235, 0.1);
-    font-size: 0.9rem;
-    color: #c2cbd8;
-    line-height: 1.5;
+    padding: 0.25rem 0 0.25rem 1.1rem;
+    border-left: 2px solid var(--accent-gold);
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
   }
 
   .seventy-balance strong {
-    color: #f0b94a;
+    color: var(--accent-gold);
+  }
+
+  @media (max-width: 860px) {
+    .slice-card {
+      grid-template-columns: 8px 1fr auto;
+      gap: 0.45rem 0.75rem;
+      padding: 1rem 0.5rem;
+    }
+
+    .sc-years {
+      grid-column: 2;
+    }
+
+    .sc-num {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .slice-card h3 {
+      grid-column: 2 / -1;
+    }
+
+    .slice-card p {
+      grid-column: 2 / -1;
+    }
   }
 
   @media (max-width: 640px) {
     .seventy-section {
-      padding: 3.2rem 0;
+      padding: 3.4rem 0;
     }
 
     .myth-score-strip {
       grid-template-columns: 1fr;
     }
 
+    .mss-item {
+      padding: 1rem 0;
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mss-item:last-child {
+      border-bottom: none;
+    }
+
     .bar-caption {
       flex-wrap: wrap;
       gap: 0.45rem;
-    }
-  }
-
-  @media (max-width: 520px) {
-    .slices-grid {
-      grid-template-columns: 1fr;
     }
   }
 

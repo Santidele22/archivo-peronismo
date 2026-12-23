@@ -18,10 +18,6 @@
   let menuOpen = $state(false);
   let cleanupFn: (() => void) | null = null;
 
-  const activeChapter = $derived(
-    chapters.find((c) => c.id === activeId) ?? chapters[0]
-  );
-
   function openArchiveModal() {
     menuOpen = false;
     window.dispatchEvent(new CustomEvent('open-archive-modal'));
@@ -157,14 +153,6 @@
   {/if}
 </header>
 
-{#if activeChapter}
-  <div class="floating-indicator" aria-live="polite">
-    <span class="ind-code">{activeChapter.catalogCode}</span>
-    <span class="ind-label">{activeChapter.eraLabel}</span>
-    <span class="ind-years">{activeChapter.years}</span>
-  </div>
-{/if}
-
 <style>
   .top-nav {
     position: fixed;
@@ -172,9 +160,9 @@
     left: 0;
     right: 0;
     z-index: 30;
-    background: rgba(12, 17, 24, 0.84);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(243, 237, 226, 0.1);
+    background: rgba(9, 10, 12, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .nav-progress {
@@ -182,7 +170,7 @@
     bottom: 0;
     left: 0;
     height: 2px;
-    background: linear-gradient(90deg, #d8a64a, #6cb4e8);
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-celeste));
     transition: width 0.1s linear;
   }
 
@@ -201,18 +189,18 @@
     align-items: center;
     gap: 0.65rem;
     text-decoration: none;
-    color: #f3ede2;
+    color: var(--text-primary);
     white-space: nowrap;
   }
 
   .brand-code {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 0.2rem 0.45rem;
-    border-radius: 4px;
-    background: rgba(108, 180, 232, 0.14);
-    color: #6cb4e8;
-    border: 1px solid rgba(108, 180, 232, 0.3);
+    font-size: 0.7rem;
+    padding: 0.18rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: rgba(111, 168, 201, 0.12);
+    color: var(--accent-celeste);
+    border: 1px solid rgba(111, 168, 201, 0.32);
   }
 
   .brand-title {
@@ -224,7 +212,7 @@
   .era-pills {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.2rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -237,40 +225,39 @@
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    padding: 0.28rem 0.5rem;
-    border-radius: 999px;
-    color: #8492a6;
-    border: 1px solid transparent;
+    padding: 0.45rem 0.45rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
     white-space: nowrap;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
   .era-pill:hover {
-    color: #f3ede2;
+    color: var(--text-primary);
   }
 
   .era-pill.active {
-    color: #f3ede2;
-    border-color: var(--pill-accent, #6cb4e8);
-    background: rgba(243, 237, 226, 0.06);
+    color: var(--text-primary);
+    border-bottom-color: var(--pill-accent, var(--accent-gold));
   }
 
   .archive-btn {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     padding: 0.42rem 0.85rem;
-    border-radius: 6px;
-    border: 1px solid rgba(216, 166, 74, 0.45);
-    background: rgba(216, 166, 74, 0.1);
-    color: #f3ede2;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(201, 154, 69, 0.45);
+    background: rgba(201, 154, 69, 0.08);
+    color: var(--text-primary);
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
   .archive-btn:hover {
-    background: rgba(216, 166, 74, 0.22);
-    border-color: #d8a64a;
+    background: rgba(201, 154, 69, 0.18);
+    border-color: var(--accent-gold);
   }
 
   .nav-actions {
@@ -285,10 +272,10 @@
     justify-content: center;
     width: 40px;
     height: 38px;
-    border-radius: 6px;
-    border: 1px solid rgba(243, 237, 226, 0.2);
-    background: rgba(243, 237, 226, 0.06);
-    color: #f3ede2;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: rgba(242, 236, 225, 0.05);
+    color: var(--text-primary);
     font-size: 1rem;
     cursor: pointer;
   }
@@ -302,8 +289,8 @@
     flex-direction: column;
     gap: 0.35rem;
     padding: 0.75rem 1.5rem 1rem;
-    border-top: 1px solid rgba(243, 237, 226, 0.1);
-    background: rgba(8, 11, 16, 0.96);
+    border-top: 1px solid var(--border-subtle);
+    background: rgba(9, 10, 12, 0.98);
     max-height: calc(100dvh - 56px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -315,51 +302,24 @@
     gap: 0.75rem;
     min-height: 44px;
     padding: 0.55rem 0.75rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     text-decoration: none;
-    color: #c2cbd8;
+    color: var(--text-secondary);
     font-size: 0.88rem;
     border: 1px solid transparent;
   }
 
   .mobile-link.active {
-    color: #f3ede2;
-    border-color: var(--pill-accent, #6cb4e8);
-    background: rgba(243, 237, 226, 0.06);
+    color: var(--text-primary);
+    border-color: var(--pill-accent, var(--accent-celeste));
+    background: rgba(242, 236, 225, 0.05);
   }
 
   .ml-code {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #d8a64a;
+    color: var(--accent-gold);
     min-width: 78px;
-  }
-
-  .floating-indicator {
-    position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    z-index: 25;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    background: rgba(12, 17, 24, 0.88);
-    border: 1px solid rgba(243, 237, 226, 0.14);
-    backdrop-filter: blur(8px);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: #b9c2cf;
-    pointer-events: none;
-  }
-
-  .ind-code {
-    color: #d8a64a;
-  }
-
-  .ind-label {
-    color: #f3ede2;
   }
 
   @media (max-width: 1060px) {
@@ -376,18 +336,11 @@
       position: fixed;
       inset: 0;
       z-index: 29;
-      background: rgba(5, 8, 13, 0.62);
-      backdrop-filter: blur(3px);
+      background: rgba(9, 10, 12, 0.68);
     }
 
     .mobile-drawer {
       display: flex;
-    }
-
-    .floating-indicator {
-      right: 1rem;
-      bottom: 1rem;
-      font-size: 0.68rem;
     }
   }
 
@@ -403,14 +356,6 @@
     .archive-btn {
       font-size: 0.7rem;
       padding: 0.36rem 0.65rem;
-    }
-
-    .floating-indicator {
-      display: none;
-    }
-
-    .ind-years {
-      display: none;
     }
   }
 

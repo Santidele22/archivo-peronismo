@@ -88,8 +88,8 @@
     position: fixed;
     inset: 0;
     z-index: 60;
-    background: rgba(6, 9, 14, 0.82);
-    backdrop-filter: blur(8px);
+    background: rgba(9, 10, 12, 0.85);
+    backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -103,12 +103,12 @@
     max-height: 90dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: #101722;
-    border: 1px solid rgba(108, 180, 232, 0.3);
-    border-radius: 14px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
     padding: 2rem;
-    color: #f3ede2;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    color: var(--text-primary);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   }
 
   .modal-head {
@@ -124,7 +124,7 @@
     font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #d8a64a;
+    color: var(--accent-gold);
     display: block;
     margin-bottom: 0.3rem;
   }
@@ -136,10 +136,10 @@
   }
 
   .close-btn {
-    background: rgba(243, 237, 226, 0.08);
-    border: 1px solid rgba(243, 237, 226, 0.16);
-    color: #f3ede2;
-    border-radius: 8px;
+    background: rgba(242, 236, 225, 0.06);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
     width: 36px;
     height: 36px;
     cursor: pointer;
@@ -147,12 +147,12 @@
   }
 
   .close-btn:hover {
-    background: rgba(243, 237, 226, 0.16);
+    background: rgba(242, 236, 225, 0.14);
   }
 
   .modal-intro {
     font-family: var(--font-serif);
-    color: #b9c2cf;
+    color: var(--text-secondary);
     margin: 0 0 1.5rem;
   }
 
@@ -166,23 +166,23 @@
     display: flex;
     flex-direction: column;
     padding: 1.15rem;
-    border-radius: 10px;
-    background: rgba(243, 237, 226, 0.03);
-    border: 1px solid rgba(243, 237, 226, 0.12);
+    border-radius: var(--radius-sm);
+    background: rgba(242, 236, 225, 0.025);
+    border: 1px solid var(--border-subtle);
     text-decoration: none;
     color: inherit;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
   .portal-item:hover {
-    border-color: #6cb4e8;
-    background: rgba(108, 180, 232, 0.08);
+    border-color: var(--accent-celeste);
+    background: rgba(111, 168, 201, 0.08);
   }
 
   .portal-inst {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    color: #6cb4e8;
+    color: var(--accent-celeste);
     margin-bottom: 0.35rem;
   }
 
@@ -194,7 +194,7 @@
 
   .portal-focus {
     font-size: 0.85rem;
-    color: #b9c2cf;
+    color: var(--text-secondary);
     margin: 0 0 0.7rem;
   }
 
@@ -202,14 +202,14 @@
     margin: 0 0 1rem;
     padding-left: 1.1rem;
     font-size: 0.82rem;
-    color: #8492a6;
+    color: var(--text-muted);
     flex-grow: 1;
   }
 
   .portal-cta {
     font-family: var(--font-mono);
     font-size: 0.76rem;
-    color: #d8a64a;
+    color: var(--accent-gold);
   }
 
   @media (max-width: 640px) {
